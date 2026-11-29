@@ -65,6 +65,7 @@
   "screen.physical_camera.settings.capture_cpu": "Capture CPU: %s (%s threads)",
   "screen.physical_camera.settings.touch_focus": "Touch focus: %s",
   "screen.physical_camera.settings.starlight": "Starlight view: %s",
+  "screen.physical_camera.settings.exif": "Write photo metadata (EXIF): %s",
   "screen.physical_camera.settings.render.viewport": "Game viewport",
   "screen.physical_camera.settings.render.native": "High resolution (vanilla)",
   "screen.physical_camera.settings.render.iris": "High resolution (Iris)",

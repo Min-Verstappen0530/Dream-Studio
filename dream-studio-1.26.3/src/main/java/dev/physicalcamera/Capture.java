@@ -1,10 +1,13 @@
 package dev.physicalcamera;
 
 import java.awt.image.BufferedImage;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Random;
+import java.util.zip.CRC32;
 import javax.imageio.ImageIO;
 
 final class Capture {
@@ -87,17 +90,71 @@ final class Capture {
     }
 
     void writeCmosFiles(Path png, Path dng, int cmosIso) throws IOException {
+        writeCmosFiles(png,dng,cmosIso,null);
+    }
+
+    void writeCmosFiles(Path png, Path dng, int cmosIso, PhotoExif exif) throws IOException {
         if (pixel != width*height) {
             throw new IllegalStateException("Exposure is still in progress.");
         }
         var mosaic = RecordingMedia.cmosMosaic(exposure,width,height,seconds,cmosIso,new Random(seed ^ 19));
-        writeImage(RecordingMedia.demosaic(mosaic,width,height,false),png);
-        RawDng.write(dng,width,height,mosaic);
+        writeImage(RecordingMedia.demosaic(mosaic,width,height,false),png,exif);
+        RawDng.write(dng,width,height,mosaic,SensorFormat.Z8_FX,exif);
     }
 
     static void writeImage(BufferedImage image, Path path) throws IOException {
-        if (!ImageIO.write(image,"png",path.toFile())) {
+        writeImage(image,path,null);
+    }
+
+    static void writeImage(BufferedImage image, Path path, PhotoExif exif) throws IOException {
+        var buffer = new ByteArrayOutputStream();
+        if (!ImageIO.write(image,"png",buffer)) {
             throw new IOException("No PNG writer available.");
         }
+        Files.write(path,exif == null ? buffer.toByteArray() : withMetadata(buffer.toByteArray(),exif));
+    }
+
+    /**
+     * Inserts the EXIF and XMP chunks directly after IHDR, where PNG readers expect them and
+     * ahead of the image data. Adobe takes the lens identity from the XMP packet.
+     */
+    private static byte[] withMetadata(byte[] png, PhotoExif exif) {
+        if (png.length < 8) return png;
+        int length = ((png[8]&0xff)<<24)|((png[9]&0xff)<<16)|((png[10]&0xff)<<8)|(png[11]&0xff);
+        int split = 8+12+length;
+        if (split >= png.length) return png;
+        var extras = new ByteArrayOutputStream();
+        writeChunk(extras,"eXIf",exif.standalone());
+        writeChunk(extras,"iTXt",xmpText(exif.xmp()));
+        byte[] inserted = extras.toByteArray();
+        byte[] out = new byte[png.length+inserted.length];
+        System.arraycopy(png,0,out,0,split);
+        System.arraycopy(inserted,0,out,split,inserted.length);
+        System.arraycopy(png,split,out,split+inserted.length,png.length-split);
+        return out;
+    }
+
+    /** International text chunk carrying an uncompressed XMP packet. */
+    private static byte[] xmpText(String xmp) {
+        byte[] keyword = "XML:com.adobe.xmp".getBytes(StandardCharsets.US_ASCII);
+        byte[] text = xmp.getBytes(StandardCharsets.UTF_8);
+        var data = java.nio.ByteBuffer.allocate(keyword.length+5+text.length);
+        // keyword, NUL, compression flag, compression method, empty language, empty translated keyword
+        data.put(keyword).put((byte)0).put((byte)0).put((byte)0).put((byte)0).put((byte)0).put(text);
+        return data.array();
+    }
+
+    private static void writeChunk(ByteArrayOutputStream out, String type, byte[] data) {
+        byte[] name = type.getBytes(StandardCharsets.US_ASCII);
+        var crc = new CRC32();
+        crc.update(name);
+        crc.update(data);
+        int crcValue = (int)crc.getValue();
+        byte[] header = {(byte)(data.length>>>24),(byte)(data.length>>>16),(byte)(data.length>>>8),(byte)data.length};
+        byte[] trailer = {(byte)(crcValue>>>24),(byte)(crcValue>>>16),(byte)(crcValue>>>8),(byte)crcValue};
+        out.write(header,0,4);
+        out.write(name,0,4);
+        out.write(data,0,data.length);
+        out.write(trailer,0,4);
     }
 }

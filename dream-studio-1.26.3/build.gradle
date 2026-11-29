@@ -27,3 +27,7 @@ tasks.register('cameraCheck', JavaExec) {
 tasks.named('check') {
     dependsOn cameraCheck
 }
+
+tasks.named('test') {
+    failOnNoDiscoveredTests = false
+}
