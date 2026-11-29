@@ -12,6 +12,11 @@ public record SensorFormat(double widthMm, double heightMm, int columns, int row
     int rawBits() { return this == X2D_II ? 16 : RawDng.BITS; }
     String rawModel() { return this == X2D_II ? "Simulated X2D II 100C Sensor" : "Simulated RGB Sensor"; }
 
+    /** Camera the photographs are labelled with, so viewers group them under a real body. */
+    String cameraMake() { return this == X2D_II ? "Hasselblad" : "Nikon"; }
+
+    String cameraModel() { return this == X2D_II ? "X2D II 100C" : "Z 8"; }
+
     RecordingMedia.SensorResponse response(Z8PhotoSize size) {
         // Reduced resolutions pool native photosites in the active sensor crop.
         double area = columns == size.width && rows == size.height ? pixelArea()

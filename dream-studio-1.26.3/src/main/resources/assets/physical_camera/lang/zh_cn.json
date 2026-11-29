@@ -65,6 +65,7 @@
   "screen.physical_camera.settings.capture_cpu": "拍摄 CPU：%s（%s 线程）",
   "screen.physical_camera.settings.touch_focus": "触屏对焦：%s",
   "screen.physical_camera.settings.starlight": "星光取景：%s",
+  "screen.physical_camera.settings.exif": "写入拍摄信息（EXIF）：%s",
   "screen.physical_camera.settings.render.viewport": "游戏视口",
   "screen.physical_camera.settings.render.native": "原版高分辨率",
   "screen.physical_camera.settings.render.iris": "Iris 高分辨率",

@@ -17,6 +17,8 @@ final class CameraPreferences {
     boolean allCores = true;
     boolean touchFocus = true;
     boolean extendedIso, starlightView;
+    /** Whether exported files carry camera and lens metadata. */
+    boolean exif = true;
     RenderMode renderMode = RenderMode.NATIVE;
     IrisCaptureProfile.Selection irisHistory = IrisCaptureProfile.Selection.AUTO;
 
@@ -30,6 +32,7 @@ final class CameraPreferences {
             allCores = Boolean.parseBoolean(values.getProperty("allCores", "true"));
             extendedIso = Boolean.parseBoolean(values.getProperty("extendedIso","false"));
             starlightView = Boolean.parseBoolean(values.getProperty("starlightView","false"));
+            exif = Boolean.parseBoolean(values.getProperty("exif","true"));
             setSamples(Integer.parseInt(values.getProperty("apertureSamples", "24")));
             setPreviewThreadLimit(Integer.parseInt(values.getProperty("previewThreads","0")));
             String savedMode = values.getProperty("renderMode",RenderMode.NATIVE.name());
@@ -60,6 +63,7 @@ final class CameraPreferences {
         values.setProperty("touchFocus",Boolean.toString(touchFocus));
         values.setProperty("extendedIso",Boolean.toString(extendedIso));
         values.setProperty("starlightView",Boolean.toString(starlightView));
+        values.setProperty("exif",Boolean.toString(exif));
         values.setProperty("renderMode",renderMode.name());
         values.setProperty("irisHistory",irisHistory.name());
         try (var output = Files.newOutputStream(file)) {

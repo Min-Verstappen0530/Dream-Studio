@@ -37,7 +37,7 @@ final class CameraSettingsScreen extends Screen {
         }
         int w = Math.min(width-16,300), x = (width-w)/2;
         boolean iris = settings.renderMode == CameraPreferences.RenderMode.IRIS;
-        int lastRow = iris ? 8 : 7;
+        int lastRow = (iris ? 8 : 7) + 1;
         int spacing = Math.clamp((height-51)/lastRow,20,24);
         int y = Math.max(30,(height-lastRow*spacing-20)/2);
         addSamplingControls(x,y,w);
@@ -63,6 +63,8 @@ final class CameraSettingsScreen extends Screen {
             button(Component.translatable("screen.physical_camera.settings.iris_history", settings.irisHistory.label(profile)),x,y+6*spacing,w,
                     () -> { settings.irisHistory = settings.irisHistory.next(); save(); });
         }
+        button(Component.translatable("screen.physical_camera.settings.exif", onOff(settings.exif)),x,y+(iris ? 7 : 6)*spacing,w,
+                () -> { settings.exif = !settings.exif; save(); });
         button(Component.translatable("screen.physical_camera.settings.language"),x,y+(lastRow-1)*spacing,w,() -> {
             if (valuesChanged) persist();
             minecraft.gui.setScreen(new LanguageSelectScreen(this,minecraft.options,minecraft.getLanguageManager()));

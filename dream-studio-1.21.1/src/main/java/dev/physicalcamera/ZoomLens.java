@@ -22,6 +22,21 @@ enum ZoomLens {
     final int wide, tele;
     ZoomLens(int wide, int tele) { this.wide = wide; this.tele = tele; }
 
+    /** Product name written to the EXIF {@code LensModel} tag. */
+    String displayName() {
+        return switch (this) {
+            case Z24_120 -> "NIKKOR Z 24-120mm f/4 S";
+            case Z100_400 -> "NIKKOR Z 100-400mm f/4.5-5.6 VR S";
+            case Z58_NOCT -> "NIKKOR Z 58mm f/0.95 S Noct";
+            case Z600_TC -> "NIKKOR Z 600mm f/4 TC VR S";
+            case Z14_24 -> "NIKKOR Z 14-24mm f/2.8 S";
+            case XCD35_100 -> "XCD 35-100mm f/2.8-4";
+        };
+    }
+
+    /** Manufacturer written to the EXIF {@code LensMake} tag. */
+    String maker() { return this == XCD35_100 ? "Hasselblad" : "Nikon"; }
+
     static ZoomLens fromMountedFocal(int focal) {
         return switch (focal) {
             case 14 -> Z14_24;

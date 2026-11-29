@@ -50,10 +50,11 @@ public final class CameraClient implements ClientModInitializer {
     private record Shot(Capture capture, ClientLevel level, int cmosIso, LocalDateTime time) {}
     private record RenderedShot(ClientLevel level, Z24120Optics.Exposure optics, SensorFormat sensor,
                                 double nativeHalfTan, boolean irisPhoto, double seconds, int iso, Z8PhotoSize size,
-                                int samples, int workers, boolean openMount, PhotoFormat format, LocalDateTime time) {
+                                int samples, int workers, boolean openMount, PhotoFormat format, LocalDateTime time,
+                                Z8Settings.Mode mode, Z8Settings.Meter meter) {
         boolean rawOnly() { return optics == null && !openMount; }
         RenderedShot usingViewport() {
-            return new RenderedShot(level,optics,sensor,0,false,seconds,iso,size,samples,workers,openMount,format,time);
+            return new RenderedShot(level,optics,sensor,0,false,seconds,iso,size,samples,workers,openMount,format,time,mode,meter);
         }
     }
     private record ColourFrame(int width, int height, int[] pixels) {}
@@ -356,7 +357,8 @@ public final class CameraClient implements ClientModInitializer {
             message(client,Component.translatable("screen.physical_camera.capture.render_size", Z8PhotoSize.MF_UHD.label, settings.photoSize.label));
         }
         waitingFrame = new RenderedShot(client.level,optics,settings.photoSize.sensor(),nativeHalfTan,irisPhoto,exposure.seconds(),exposure.iso(),
-                settings.photoSize,preferences.samples(),preferences.workers(),openMount,settings.photoFormat,LocalDateTime.now());
+                settings.photoSize,preferences.samples(),preferences.workers(),openMount,settings.photoFormat,LocalDateTime.now(),
+                settings.mode,settings.meter);
         shutterWindow = new ExposureWindow(waitingFrame,preferences.irisHistory);
         return true;
     }
@@ -408,7 +410,8 @@ public final class CameraClient implements ClientModInitializer {
         waitingFrame = new RenderedShot(client.level,null,SensorFormat.FULL_FRAME_45MP,
                 mode == CameraPreferences.RenderMode.VIEWPORT ? 0 : halfTan,
                 mode == CameraPreferences.RenderMode.IRIS,1.0/60,
-                RecordingMedia.BASE_ISO,size,preferences.samples(),preferences.workers(),false,PhotoFormat.RAW,LocalDateTime.now());
+                RecordingMedia.BASE_ISO,size,preferences.samples(),preferences.workers(),false,PhotoFormat.RAW,LocalDateTime.now(),
+                null,null);
         shutterWindow = new ExposureWindow(waitingFrame,preferences.irisHistory);
         source.sendFeedback(Component.translatable("screen.physical_camera.capture.raw_start"));
         return 1;
@@ -533,9 +536,10 @@ public final class CameraClient implements ClientModInitializer {
             } catch (IOException error) {
                 return CompletableFuture.<Path>failedFuture(error);
             }
+            var exif = metadata(request);
             var raw = request.format().raw ? writeAsync(workers,() -> RawDng.write(photoFile(stem,"dng"),
-                    request.size().width,request.size().height,image.mosaic(),request.sensor())) : CompletableFuture.completedFuture(null);
-            var png = request.format().png ? writeAsync(workers,() -> Capture.writeImage(image.cmos(),photoFile(stem,"png")))
+                    request.size().width,request.size().height,image.mosaic(),request.sensor(),exif)) : CompletableFuture.completedFuture(null);
+            var png = request.format().png ? writeAsync(workers,() -> Capture.writeImage(image.cmos(),photoFile(stem,"png"),exif))
                     : CompletableFuture.completedFuture(null);
             return CompletableFuture.allOf(raw,png).thenApply(ignored -> stem);
         }).whenComplete((directory,error) -> {
@@ -555,6 +559,43 @@ public final class CameraClient implements ClientModInitializer {
         });
     }
 
+
+    /** Camera, lens and exposure values written into the DNG's Exif IFD and the PNG's eXIf chunk. */
+    private PhotoExif metadata(RenderedShot request) {
+        if (!preferences.exif) return null;
+        var optics = request.optics();
+        var sensor = request.sensor();
+        var exif = new PhotoExif(sensor.cameraMake(),sensor.cameraModel())
+                .captured(request.time())
+                .pixels(request.size().width,request.size().height)
+                .exposure(request.seconds(),optics == null ? 0 : optics.fNumber(),request.iso());
+        if (optics != null) {
+            // 35 mm equivalent scales by the diagonal ratio against a full-frame gate.
+            double crop = 43.2666/Math.hypot(sensor.widthMm(),sensor.heightMm());
+            exif.lens(optics.lens.displayName(),optics.lens.maker())
+                    .focal(optics.indicatedFocal(),Math.max(1,(int)Math.round(optics.indicatedFocal()*crop)))
+                    .subjectDistance(optics.focusMeters())
+                    .maxAperture(optics.lens.wideOpen(optics.indicatedFocal()))
+                    .lensSpecification(optics.lens.wide,optics.lens.tele,
+                            optics.lens.wideOpen(optics.lens.wide),optics.lens.wideOpen(optics.lens.tele));
+        }
+        if (request.mode() != null) {
+            exif.program(switch (request.mode()) {
+                case M -> 1;
+                case P -> 2;
+                case A -> 3;
+                case S -> 4;
+            }).exposureMode(request.mode() == Z8Settings.Mode.M ? 1 : 0);
+        }
+        if (request.meter() != null) {
+            exif.metering(switch (request.meter()) {
+                case MATRIX -> 5;
+                case CENTER -> 2;
+                case SPOT -> 3;
+            });
+        }
+        return exif;
+    }
 
     @FunctionalInterface
     private interface ImageWriter { void write() throws IOException; }

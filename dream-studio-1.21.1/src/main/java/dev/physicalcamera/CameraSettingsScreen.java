@@ -35,7 +35,7 @@ final class CameraSettingsScreen extends Screen {
             return;
         }
         int w = Math.min(width-16,300), x = (width-w)/2;
-        int lastRow = 7;
+        int lastRow = 8;
         int spacing = Math.clamp((height-51)/lastRow,20,24);
         int y = Math.max(30,(height-lastRow*spacing-20)/2);
         addSamplingControls(x,y,w);
@@ -56,6 +56,8 @@ final class CameraSettingsScreen extends Screen {
         });
         button(Component.translatable("screen.physical_camera.settings.starlight", onOff(settings.starlightView)),x,y+5*spacing,w,
                 () -> { settings.starlightView = !settings.starlightView; save(); });
+        button(Component.translatable("screen.physical_camera.settings.exif", onOff(settings.exif)),x,y+6*spacing,w,
+                () -> { settings.exif = !settings.exif; save(); });
         button(Component.translatable("screen.physical_camera.settings.language"),x,y+(lastRow-1)*spacing,w,() -> {
             if (valuesChanged) persist();
             minecraft.setScreen(new LanguageSelectScreen(this,minecraft.options,minecraft.getLanguageManager()));
