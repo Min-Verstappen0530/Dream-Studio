@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " P ",
+    "PHP",
+    " P "
+  ],
+  "key": {
+    "P": "minecraft:paper",
+    "H": "minecraft:honeycomb"
+  },
+  "result": {
+    "id": "physical_camera:photo_paper",
+    "count": 4
+  }
+}

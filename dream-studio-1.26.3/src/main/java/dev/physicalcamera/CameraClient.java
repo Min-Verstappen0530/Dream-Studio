@@ -6,10 +6,12 @@ import com.mojang.brigadier.arguments.DoubleArgumentType;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
+import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
@@ -18,17 +20,21 @@ import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Supplier;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.LinkedHashMap;
 import java.util.List;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.client.resources.language.I18n;
@@ -47,31 +53,37 @@ public final class CameraClient implements ClientModInitializer {
     private static final DateTimeFormatter PHOTO_TIME = DateTimeFormatter.ofPattern("yyyy-MM-dd_HH.mm.ss.SSS");
     private static final long NO_FRAME_TIMEOUT = 5_000_000_000L;
     private static boolean drawingDeferredHands;
-    private record Shot(Capture capture, ClientLevel level, int cmosIso, LocalDateTime time) {}
+    private record ShotOutput(ClientPacketListener connection, int albumResolution) {}
+    private record ExportedPhoto(Path stem, byte[] album) {}
+    private record Shot(Capture capture, ClientLevel level, PhotoExif exif, ShotOutput output) {}
     private record RenderedShot(ClientLevel level, Z24120Optics.Exposure optics, SensorFormat sensor,
                                 double nativeHalfTan, boolean irisPhoto, double seconds, int iso, Z8PhotoSize size,
-                                int samples, int workers, boolean openMount, PhotoFormat format, LocalDateTime time) {
+                                int samples, int workers, boolean openMount, PhotoFormat format, PhotoExif exif,
+                                ShotOutput output) {
         boolean rawOnly() { return optics == null && !openMount; }
         RenderedShot usingViewport() {
-            return new RenderedShot(level,optics,sensor,0,false,seconds,iso,size,samples,workers,openMount,format,time);
+            return new RenderedShot(level,optics,sensor,0,false,seconds,iso,size,samples,workers,openMount,format,exif,output);
         }
     }
     private record ColourFrame(int width, int height, int[] pixels) {}
-    private record TimedFrame(long time, CompletableFuture<ColourFrame> colour, SceneRadiometry scene) {}
+    private record TimedFrame(long time, CompletableFuture<ColourFrame> colour, SceneRadiometry scene,
+                              double halfTan, CompletableFuture<Z8Depth> depth, PhotoPathTracing lighting) {}
     private static final class ExposureWindow {
         final long opened = System.nanoTime();
         final long duration;
         final List<TimedFrame> frames = new ArrayList<>();
-        CompletableFuture<Z8Depth> depth;
         final IrisCaptureProfile profile;
         final IrisCaptureProfile.Selection historySelection;
         final int historyFrames;
+        final PhotoPathSettings pathSettings;
+        LabPbrMaterials pathMaterials;
         int historyRemaining;
         long lastRender = opened;
         double halfTan;
         int width, height;
-        ExposureWindow(RenderedShot request, IrisCaptureProfile.Selection selection) {
+        ExposureWindow(RenderedShot request, IrisCaptureProfile.Selection selection, PhotoPathSettings quality) {
             duration = Math.round(request.seconds()*1_000_000_000);
+            pathSettings = quality;
             profile = request.irisPhoto() ? IrisCompatibility.captureProfile() : IrisCaptureProfile.SINGLE;
             historySelection = selection;
             historyFrames = request.irisPhoto() ? selection.frames(profile) : 0;
@@ -105,6 +117,7 @@ public final class CameraClient implements ClientModInitializer {
     private boolean exporting;
     private final Z8Settings z8 = new Z8Settings();
     private final List<Path> photos = new ArrayList<>();
+    private int albumTicket;
     private boolean pendingZ8;
     private boolean pendingSettings;
     private int lastHeld = -1;
@@ -113,11 +126,36 @@ public final class CameraClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        FirstPersonCompatibility.install();
         instance = this;
+        net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback.EVENT.register((stack,context,flags,lines) -> {
+            if (!CameraEquipment.isBody(stack)) return;
+            var lens = CameraEquipment.fittedLens(stack);
+            if (lens.isEmpty()) return;
+            for (int i = 0; i < lines.size(); i++) {
+                if (lines.get(i).getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents text
+                        && text.getKey().equals("item.container.item_count")) {
+                    lines.set(i,lens.getHoverName());
+                    return;
+                }
+            }
+        });
         AssemblyScreen.register();
+        OpticalWorkbenchScreen.register();
+        GlassFurnaceScreen.register();
+        CoatingScreen.register();
+        GrindingScreen.register();
+        MetallurgyScreen.register();
+        PrinterScreen.register();
+        CastingScreen.register();
+        GrowthScreen.register();
+        CncScreen.register();
+        ElectronicsScreen.register();
+        WallPhotoRenderer.register();
         keys = new CameraKeys();
         preferences = new CameraPreferences(net.fabricmc.loader.api.FabricLoader.getInstance().getConfigDir()
                 .resolve("physical-camera.properties"));
+        if (preferences.pathTracing.enabled()) CudaPhotoBackend.availability();
         z8.setIsoExtension(preferences.extendedIso);
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, buildContext) ->
                 dispatcher.register(literal("physicalcamera")
@@ -140,11 +178,22 @@ public final class CameraClient implements ClientModInitializer {
                         .then(preset("standard", Optics.Lens.singlet(44, 0)))
                         .then(preset("wide", Optics.Lens.singlet(28, 0)))
                         .then(preset("scatter", Optics.Lens.singlet(44, 0.0025)))));
+        PlayerCameraPose.register();
+        ClientPlayConnectionEvents.DISCONNECT.register((handler,client) -> photos.clear());
+        ClientPlayNetworking.registerGlobalReceiver(CameraAlbumPacket.Page.TYPE,(page,context) -> {
+            if (CameraPlatform.screen(context.client()) instanceof Z8Screen view) view.showAlbumPhoto(page);
+        });
+        ClientPlayNetworking.registerGlobalReceiver(CameraAlbumPacket.Saved.TYPE,(saved,context) -> {
+            var client = context.client();
+            if (!saved.success()) message(client,Component.translatable("screen.physical_camera.capture.album_failed"));
+            else if (CameraPlatform.screen(client) instanceof Z8Screen view) view.albumSaved();
+        });
         ClientTickEvents.END_CLIENT_TICK.register(this::tick);
         UseItemCallback.EVENT.register((player, level, hand) -> {
             if (!(level instanceof ClientLevel) || player != Minecraft.getInstance().player) {
                 return InteractionResult.PASS;
             }
+            if (PhotoView.open(player.getItemInHand(hand))) return InteractionResult.SUCCESS;
             return useZ8(player.getItemInHand(hand));
         });
         UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
@@ -164,30 +213,24 @@ public final class CameraClient implements ClientModInitializer {
         return InteractionResult.FAIL;
     }
 
-    public static int focalOf(ItemStack item) {
-        if (CameraEquipment.isBody(item)) {
-            var lens = CameraEquipment.lensType(CameraEquipment.fittedLens(item));
-            return lens == null ? 0 : lens.wide;
-        }
-        return CameraEquipment.legacyFocal(item);
-    }
+    public static int focalOf(ItemStack item) { return CameraEquipment.focalOf(item); }
 
     static int heldCamera(Minecraft client) {
         return focalOf(heldCameraStack(client));
     }
 
-    private static ItemStack heldCameraStack(Minecraft client) {
+    static ItemStack heldCameraStack(Minecraft client) {
         if (client.player == null) return ItemStack.EMPTY;
         var main = client.player.getMainHandItem();
         return focalOf(main) >= 0 ? main : client.player.getOffhandItem();
     }
 
     public static boolean showZ8Monitor() {
-        return Minecraft.getInstance().gui.screen() instanceof Z8Screen view && view.monitor();
+        return CameraPlatform.screen(Minecraft.getInstance()) instanceof Z8Screen view && view.viewing() && view.monitor();
     }
 
     public static boolean hasZ8View() {
-        return Minecraft.getInstance().gui.screen() instanceof Z8Screen;
+        return CameraPlatform.screen(Minecraft.getInstance()) instanceof Z8Screen view && view.viewing();
     }
 
     public static boolean drawingDeferredHands() { return drawingDeferredHands; }
@@ -203,6 +246,8 @@ public final class CameraClient implements ClientModInitializer {
         return !stack.isEmpty() && (focalOf(stack) >= 0
                 || BuiltInRegistries.ITEM.getKey(stack.getItem()).getNamespace().equals("physical_camera"));
     }
+
+    public static boolean renderingShadowPass() { return IrisCompatibility.SHADOW_PASS.getAsBoolean(); }
 
     public static void drawDeferredHands(Runnable draw) {
         drawingDeferredHands = true;
@@ -244,7 +289,7 @@ public final class CameraClient implements ClientModInitializer {
             return shot.openMount() ? 0 : shot.size().viewportHalfTan(shot.optics().projectionFocal(),aspect);
         }
         if (instance != null && instance.busy()) return 0;
-        return Minecraft.getInstance().gui.screen() instanceof Z8Screen view ? view.projectionHalfTan(aspect) : 0;
+        return CameraPlatform.screen(Minecraft.getInstance()) instanceof Z8Screen view ? view.projectionHalfTan(aspect) : 0;
     }
 
     private static final ThreadLocal<Boolean> CLEAN_WORLD_PASS = new ThreadLocal<>();
@@ -276,10 +321,10 @@ public final class CameraClient implements ClientModInitializer {
 
     public static void onRenderedFrame(RenderTarget target, float farMetres, double worldHalfTan, boolean nativePhoto) {
         var client = Minecraft.getInstance();
-        if (client.level == null || !client.gameRenderer.mainCamera().isInitialized()) return;
-        float fov = client.gameRenderer.mainCamera().getFov();
+        if (client.level == null || !CameraPlatform.camera(client).isInitialized()) return;
+        float fov = CameraPlatform.camera(client).getFov();
         double halfTan = worldHalfTan > 0 ? worldHalfTan : Math.tan(Math.toRadians(Math.clamp(fov,10,170)/2));
-        if (client.gui.screen() instanceof Z8Screen view) {
+        if (CameraPlatform.screen(client) instanceof Z8Screen view) {
             view.worldRendered(target,halfTan,farMetres,nativePhoto);
         } else if (instance != null && instance.waitingFrame != null) {
             instance.recordFrame(client,target,halfTan,farMetres,nativePhoto);
@@ -287,11 +332,15 @@ public final class CameraClient implements ClientModInitializer {
     }
 
     public static float z8Lift() {
-        return Minecraft.getInstance().gui.screen() instanceof Z8Screen view ? view.lift() : 0;
+        return PlayerCameraPose.lift();
+    }
+
+    public static float z8Release() {
+        return PlayerCameraPose.release();
     }
 
     public static double zoomFraction(int defaultFocal) {
-        if (Minecraft.getInstance().gui.screen() instanceof Z8Screen view) {
+        if (CameraPlatform.screen(Minecraft.getInstance()) instanceof Z8Screen view) {
             return view.zoomFraction();
         }
         if (instance != null && instance.lastHeld == defaultFocal) {
@@ -301,6 +350,26 @@ public final class CameraClient implements ClientModInitializer {
     }
 
     List<Path> photos() { return photos; }
+    boolean usesWorldAlbum() { return ClientPlayNetworking.canSend(CameraAlbumPacket.Request.TYPE); }
+
+    boolean canDeleteAlbumPhoto() { return ClientPlayNetworking.canSend(CameraAlbumPacket.Delete.TYPE); }
+
+    int deleteAlbumPhoto(int shownTicket) {
+        int ticket = ++albumTicket;
+        ClientPlayNetworking.send(new CameraAlbumPacket.Delete(shownTicket,ticket));
+        return ticket;
+    }
+
+    int requestAlbumPhoto(int index) {
+        int ticket = ++albumTicket;
+        ClientPlayNetworking.send(new CameraAlbumPacket.Request(ticket,index));
+        return ticket;
+    }
+
+    private ShotOutput shotOutput(Minecraft client) {
+        return new ShotOutput(client.getConnection(),ClientPlayNetworking.canSend(CameraAlbumPacket.Store.TYPE)
+                ? preferences.albumResolution() : 0);
+    }
     boolean busy() { return shot != null || exporting || waitingFrame != null || renderedRows != null; }
     String progress() {
         if (waitingFrame != null) {
@@ -342,7 +411,7 @@ public final class CameraClient implements ClientModInitializer {
     }
 
     boolean shootZ8(Minecraft client, Z8Settings settings, Z8Settings.Exposure exposure) {
-        if (busy() || client.level == null || !client.gameRenderer.mainCamera().isInitialized()) {
+        if (busy() || client.level == null || !CameraPlatform.camera(client).isInitialized()) {
             return false;
         }
         boolean openMount = heldCamera(client) == 0;
@@ -355,9 +424,11 @@ public final class CameraClient implements ClientModInitializer {
         if (mode == CameraPreferences.RenderMode.NATIVE && settings.photoSize == Z8PhotoSize.MF_FULL) {
             message(client,Component.translatable("screen.physical_camera.capture.render_size", Z8PhotoSize.MF_UHD.label, settings.photoSize.label));
         }
+        var exif = shotExif(client,exposure.seconds(),exposure.iso(),optics == null ? 0 : exposure.aperture(),
+                optics == null ? 0 : optics.indicatedFocal(),optics == null ? 0 : optics.focusMeters());
         waitingFrame = new RenderedShot(client.level,optics,settings.photoSize.sensor(),nativeHalfTan,irisPhoto,exposure.seconds(),exposure.iso(),
-                settings.photoSize,preferences.samples(),preferences.workers(),openMount,settings.photoFormat,LocalDateTime.now());
-        shutterWindow = new ExposureWindow(waitingFrame,preferences.irisHistory);
+                settings.photoSize,preferences.samples(),preferences.workers(),openMount,settings.photoFormat,exif,shotOutput(client));
+        shutterWindow = new ExposureWindow(waitingFrame,preferences.irisHistory,preferences.pathTracing);
         return true;
     }
 
@@ -394,13 +465,13 @@ public final class CameraClient implements ClientModInitializer {
 
     private int queueRaw(FabricClientCommandSource source) {
         var client = source.getClient();
-        var view = client.gameRenderer.mainCamera();
+        var view = CameraPlatform.camera(client);
         if (busy() || client.level == null || !view.isInitialized()) {
             source.sendError(Component.translatable("screen.physical_camera.capture.raw_not_ready"));
             return 0;
         }
         var size = Z8PhotoSize.FULL;
-        var target = client.gameRenderer.mainRenderTarget();
+        var target = CameraPlatform.target(client);
         double aspect = target.width/(double)target.height;
         double halfTan = Math.tan(Math.toRadians(Math.clamp(view.getFov(),10,170)/2))
                 * Math.min(1,aspect/size.aspect());
@@ -408,8 +479,8 @@ public final class CameraClient implements ClientModInitializer {
         waitingFrame = new RenderedShot(client.level,null,SensorFormat.FULL_FRAME_45MP,
                 mode == CameraPreferences.RenderMode.VIEWPORT ? 0 : halfTan,
                 mode == CameraPreferences.RenderMode.IRIS,1.0/60,
-                RecordingMedia.BASE_ISO,size,preferences.samples(),preferences.workers(),false,PhotoFormat.RAW,LocalDateTime.now());
-        shutterWindow = new ExposureWindow(waitingFrame,preferences.irisHistory);
+                RecordingMedia.BASE_ISO,size,preferences.samples(),preferences.workers(),false,PhotoFormat.RAW,shotExif(client,1.0/60,RecordingMedia.BASE_ISO,0,0,0),shotOutput(client));
+        shutterWindow = new ExposureWindow(waitingFrame,preferences.irisHistory,preferences.pathTracing);
         source.sendFeedback(Component.translatable("screen.physical_camera.capture.raw_start"));
         return 1;
     }
@@ -422,7 +493,7 @@ public final class CameraClient implements ClientModInitializer {
     private void useViewport(Minecraft client, Throwable error) {
         if (waitingFrame == null || waitingFrame.nativeHalfTan() <= 0) return;
         waitingFrame = waitingFrame.usingViewport();
-        shutterWindow = new ExposureWindow(waitingFrame,preferences.irisHistory);
+        shutterWindow = new ExposureWindow(waitingFrame,preferences.irisHistory,shutterWindow.pathSettings);
         LOGGER.warn("Native photo target unavailable. Using the viewport for this exposure.",error);
         message(client,Component.translatable("screen.physical_camera.capture.buffer_fallback"));
     }
@@ -441,20 +512,19 @@ public final class CameraClient implements ClientModInitializer {
         }
         try {
             if (window.readyToSample(now,target.width,target.height)) {
-                if (window.frames.isEmpty()) {
+                boolean first = window.frames.isEmpty();
+                if (first) {
                     window.width = target.width;
                     window.height = target.height;
                     window.halfTan = halfTan;
-                    window.depth = request.rawOnly() || request.openMount() ? CompletableFuture.completedFuture(null)
-                            : Z8Depth.capture(target,farMetres).exceptionally(error -> {
-                        LOGGER.warn("Could not read the game depth buffer. Using the focus plane for this exposure.",error);
-                        return null;
-                    });
                 }
+                double aspect = target.width/(double)target.height;
+                var lighting = capturePathSurfaces(client,window,halfTan,aspect);
+                var depth = lighting != null || first && !request.rawOnly() && !request.openMount()
+                        ? captureExposureDepth(target,farMetres) : CompletableFuture.<Z8Depth>completedFuture(null);
                 var colour = new CompletableFuture<ColourFrame>();
-                var scene = SceneRadiometry.measure(client.level,client.gameRenderer.mainCamera(),halfTan,
-                        target.width/(double)target.height);
-                window.frames.add(new TimedFrame(now,colour,scene));
+                var scene = SceneRadiometry.measure(client.level,CameraPlatform.camera(client),halfTan,aspect);
+                window.frames.add(new TimedFrame(now,colour,scene,halfTan,depth,lighting));
                 Screenshot.takeScreenshot(target,image -> {
                     try (image) {
                         colour.complete(new ColourFrame(image.getWidth(),image.getHeight(),image.getPixels()));
@@ -468,7 +538,34 @@ public final class CameraClient implements ClientModInitializer {
             }
         } catch (RuntimeException error) {
             clearShutter();
-            finishRendered(client,null,error);
+            finishRendered(client,request,null,error);
+        }
+    }
+
+    private static PhotoPathTracing capturePathSurfaces(Minecraft client, ExposureWindow window,
+                                                        double halfTan, double aspect) {
+        if (!window.pathSettings.enabled() || window.pathSettings.strength() == 0) return null;
+        try {
+            if (window.pathMaterials == null) {
+                window.pathMaterials = new LabPbrMaterials(client.getResourceManager(),
+                        client.getModelManager().getBlockStateModelSet());
+            }
+            return PhotoPathTracing.capture(client.level,CameraPlatform.camera(client),halfTan,aspect,window.pathMaterials);
+        } catch (RuntimeException error) {
+            LOGGER.debug("Photo path surface lookup skipped",error);
+            return null;
+        }
+    }
+
+    private static CompletableFuture<Z8Depth> captureExposureDepth(RenderTarget target, float farMetres) {
+        try {
+            return Z8Depth.capture(target,farMetres).exceptionally(error -> {
+                LOGGER.warn("Could not read the game depth buffer for an exposure sample",error);
+                return null;
+            });
+        } catch (RuntimeException error) {
+            LOGGER.warn("Could not queue depth readback for an exposure sample",error);
+            return CompletableFuture.completedFuture(null);
         }
     }
 
@@ -484,30 +581,63 @@ public final class CameraClient implements ClientModInitializer {
             LOGGER.info("Iris capture history: {} frames (profile {}, setting {})",
                     window.historyFrames,window.profile.name(),window.historySelection);
         }
-        var pending = window.frames.stream().map(TimedFrame::colour).toArray(CompletableFuture<?>[]::new);
-        CompletableFuture.allOf(pending).thenCombine(window.depth,(ignored,z) -> z)
-                .whenComplete((z,error) -> {
+        var pending = new CompletableFuture<?>[2*window.frames.size()];
+        for (int i = 0; i < window.frames.size(); i++) {
+            pending[2*i] = window.frames.get(i).colour();
+            pending[2*i+1] = window.frames.get(i).depth();
+        }
+        CompletableFuture.allOf(pending).whenComplete((ignored,error) -> {
                     if (error == null) {
-                        writeRendered(client,request,() -> exposedFrame(window,z,request.nativeHalfTan()>0),rows);
+                        writeRendered(client,request,() -> exposedFrame(window,request.nativeHalfTan()>0),rows);
                     } else {
-                        client.execute(() -> finishRendered(client,null,error));
+                        client.execute(() -> finishRendered(client,request,null,error));
                     }
                 });
     }
 
-    private static Z8Frame exposedFrame(ExposureWindow window, Z8Depth depth, boolean nativePhoto) {
+    private static Z8Frame exposedFrame(ExposureWindow window, boolean nativePhoto) {
         int[][] frames = new int[window.frames.size()][];
+        SceneRadiometry[] scenes = new SceneRadiometry[frames.length];
+        var outcomes = new LinkedHashMap<String,Integer>();
+        long changedPixels = 0;
+        int changedFrames = 0;
         for (int i = 0; i < frames.length; i++) {
-            var colour = window.frames.get(i).colour().join();
+            var sample = window.frames.get(i);
+            var colour = sample.colour().join();
             if (colour.width() != window.width || colour.height() != window.height) {
                 throw new IllegalStateException("Unexpected photo source size");
             }
             frames[i] = colour.pixels();
+            scenes[i] = sample.scene();
+            if (window.pathSettings.enabled()) {
+                var result = traceSample(sample,colour,nativePhoto,window.pathSettings);
+                outcomes.merge(result.status(),1,Integer::sum);
+                changedPixels += result.changedPixels();
+                if (result.changedPixels() > 0) changedFrames++;
+            }
         }
-        SceneRadiometry[] scenes = window.frames.stream().map(TimedFrame::scene).toArray(SceneRadiometry[]::new);
+        if (window.pathSettings.enabled()) {
+            LOGGER.info("Photo path tracing: {}/{} exposure samples changed, {} source pixels changed, {}",
+                    changedFrames,frames.length,changedPixels,outcomes);
+        }
         float[] integrated = frames.length == 1 ? null
                 : Z8Frame.integrateFrames(window.width,window.height,frames,window.weights(),scenes);
-        return new Z8Frame(window.width,window.height,frames[0],window.halfTan,depth,nativePhoto,scenes[0],integrated);
+        return new Z8Frame(window.width,window.height,frames[0],window.halfTan,window.frames.getFirst().depth().join(),
+                nativePhoto,scenes[0],integrated);
+    }
+
+    private static PhotoPathTracing.Result traceSample(TimedFrame sample, ColourFrame colour, boolean nativePhoto,
+                                                      PhotoPathSettings quality) {
+        if (quality.strength() == 0) return new PhotoPathTracing.Result(0,"enhancement strength is zero");
+        if (sample.lighting() == null) return new PhotoPathTracing.Result(0,"no supported surface");
+        var frame = new Z8Frame(colour.width(),colour.height(),colour.pixels(),sample.halfTan(),sample.depth().join(),
+                nativePhoto,sample.scene(),null);
+        try {
+            return sample.lighting().apply(frame,quality);
+        } catch (RuntimeException error) {
+            LOGGER.warn("Photo path tracing skipped for an exposure sample",error);
+            return new PhotoPathTracing.Result(0,"path tracing error");
+        }
     }
 
     private void writeRendered(Minecraft client, RenderedShot request, Supplier<Z8Frame> snapshot, AtomicInteger rows) {
@@ -516,7 +646,7 @@ public final class CameraClient implements ClientModInitializer {
         long started = System.nanoTime();
         var render = CompletableFuture.supplyAsync(() -> {
             var frame = snapshot.get();
-            LOGGER.info("Camera source {}×{}, photo {}×{}{}",frame.width(),frame.height(),
+            LOGGER.info("Camera source {}脳{}, photo {}脳{}{}",frame.width(),frame.height(),
                     request.size().width,request.size().height,
                     request.rawOnly() ? " RAW" : request.openMount() ? " (open mount)" : " at "+request.optics().focalLength()+" mm");
             return Z8ImageProcessor.expose(frame,request.optics(),request.size(),request.sensor(),
@@ -529,29 +659,25 @@ public final class CameraClient implements ClientModInitializer {
             }
             Path stem;
             try {
-                stem = photoStem(client,request.time());
+                stem = photoStem(client,request.exif().time().toLocalDateTime());
             } catch (IOException error) {
-                return CompletableFuture.<Path>failedFuture(error);
+                return CompletableFuture.<ExportedPhoto>failedFuture(error);
             }
             var raw = request.format().raw ? writeAsync(workers,() -> RawDng.write(photoFile(stem,"dng"),
-                    request.size().width,request.size().height,image.mosaic(),request.sensor())) : CompletableFuture.completedFuture(null);
-            var png = request.format().png ? writeAsync(workers,() -> Capture.writeImage(image.cmos(),photoFile(stem,"png")))
+                    request.size().width,request.size().height,image.mosaic(),request.sensor(),request.exif())) : CompletableFuture.completedFuture(null);
+            var png = request.format().png ? writeAsync(workers,() -> Capture.writeImage(image.cmos(),photoFile(stem,"png"),request.exif()))
                     : CompletableFuture.completedFuture(null);
-            return CompletableFuture.allOf(raw,png).thenApply(ignored -> stem);
-        }).whenComplete((directory,error) -> {
+            var copy = CompletableFuture.supplyAsync(() -> encodeAlbum(request.output(),() ->
+                    AlbumPhoto.fromMosaic(image.mosaic(),request.size().width,request.size().height,image.white(),
+                            request.output().albumResolution())),workers);
+            return CompletableFuture.allOf(raw,png,copy).thenApply(ignored -> new ExportedPhoto(stem,copy.join()));
+        }).whenComplete((photo,error) -> {
             workers.shutdown();
             if (error == null && !request.rawOnly() && !request.openMount()) {
                 LOGGER.info("Camera CPU: {} samples, {} workers, {} ms including file export",
                         request.samples(),request.workers(),(System.nanoTime()-started)/1_000_000);
             }
-            client.execute(() -> {
-                if (request.rawOnly() && error == null) {
-                    renderedRows = null;
-                    message(client,Component.translatable("screen.physical_camera.capture.raw_saved", photoFile(directory,"dng").toAbsolutePath()));
-                } else {
-                    finishRendered(client,directory,error);
-                }
-            });
+            client.execute(() -> finishRendered(client,request,photo,error));
         });
     }
 
@@ -569,9 +695,37 @@ public final class CameraClient implements ClientModInitializer {
         },pool);
     }
 
-    private void finishRendered(Minecraft client, Path directory, Throwable error) {
+    private static byte[] encodeAlbum(ShotOutput output, Supplier<BufferedImage> photo) {
+        if (output.albumResolution() == 0) return null;
+        try {
+            return AlbumPhoto.encode(photo.get());
+        } catch (IOException | RuntimeException error) {
+            LOGGER.warn("Could not create the world album copy",error);
+            return null;
+        }
+    }
+
+    private static void storeAlbum(Minecraft client, ShotOutput output, byte[] jpeg) {
+        if (output.albumResolution() == 0 || output.connection() != client.getConnection()) return;
+        if (jpeg == null || !ClientPlayNetworking.canSend(CameraAlbumPacket.Store.TYPE)) {
+            message(client,Component.translatable("screen.physical_camera.capture.album_failed"));
+            return;
+        }
+        for (int offset = 0, part = 0; offset < jpeg.length; part++) {
+            int end = Math.min(offset+CameraAlbumPacket.CHUNK_BYTES,jpeg.length);
+            ClientPlayNetworking.send(new CameraAlbumPacket.Store(part,end == jpeg.length,Arrays.copyOfRange(jpeg,offset,end)));
+            offset = end;
+        }
+    }
+
+    private void finishRendered(Minecraft client, RenderedShot request, ExportedPhoto photo, Throwable error) {
         renderedRows = null;
-        finishWriting(client,directory,error);
+        if (request.rawOnly() && error == null) {
+            message(client,Component.translatable("screen.physical_camera.capture.raw_saved", photoFile(photo.stem(),"dng").toAbsolutePath()));
+            storeAlbum(client,request.output(),photo.album());
+        } else {
+            finishWriting(client,request.output(),photo,error);
+        }
     }
 
     private LiteralArgumentBuilder<FabricClientCommandSource> preset(String name, Optics.Lens lens) {
@@ -607,7 +761,7 @@ public final class CameraClient implements ClientModInitializer {
         if (busy()) {
             return "screen.physical_camera.capture.busy";
         }
-        var view = client.gameRenderer.mainCamera();
+        var view = CameraPlatform.camera(client);
         if (client.level == null || !view.isInitialized()) {
             return "screen.physical_camera.capture.no_world";
         }
@@ -615,11 +769,13 @@ public final class CameraClient implements ClientModInitializer {
         var scene = new WorldScene(client.level, view);
         long seed = ThreadLocalRandom.current().nextLong();
         var capture = new Capture(optics,scene,96,64,12,seconds,seed);
-        shot = new Shot(capture,client.level,cmosIso,LocalDateTime.now());
+        shot = new Shot(capture,client.level,shotExif(client,seconds,cmosIso,fNumber,lens.focalLength(),focusMeters),shotOutput(client));
         return null;
     }
 
     private void tick(Minecraft client) {
+        HdLensMesh.trim();
+        CameraPlatform.trimItemBuffers();
         if (waitingFrame != null && waitingFrame.level() != client.level) {
             clearShutter();
         } else if (waitingFrame != null && shutterWindow.frames.isEmpty()
@@ -637,27 +793,26 @@ public final class CameraClient implements ClientModInitializer {
             z8.setLens(ZoomLens.fromMountedFocal(held),held);
         }
         lastHeld = held;
+        if (client.player != null) PlayerCameraPose.sync(held,held > 0 ? zoomFraction(held) : 0);
         if (pendingZ8) {
             pendingZ8 = false;
-            if (held >= 0 && client.level != null && client.gui.screen() == null) {
-                client.gui.setScreen(new Z8Screen(this,z8,false));
+            if (held >= 0 && client.level != null && CameraPlatform.screen(client) == null) {
+                CameraPlatform.show(client,new Z8Screen(this,z8,false));
             }
         }
-        boolean canOpen = held >= 0 && client.level != null && client.gui.screen() == null;
+        boolean canOpen = held >= 0 && client.level != null && CameraPlatform.screen(client) == null;
         boolean raise = keys.get(RAISE).consumeClick();
         boolean view = keys.get(VIEW).consumeClick();
         boolean openSettings = keys.get(SETTINGS).consumeClick();
         boolean assembly = keys.get(ASSEMBLY).consumeClick();
-        for (var action : CameraKeys.Action.values()) {
-            while (keys.get(action).consumeClick()) {}
-        }
-        if ((pendingSettings && client.gui.screen() == null) || (canOpen && openSettings)) {
+        keys.clearClicks();
+        if ((pendingSettings && CameraPlatform.screen(client) == null) || (canOpen && openSettings)) {
             pendingSettings = false;
-            client.gui.setScreen(new CameraSettingsScreen(this,null));
+            CameraPlatform.show(client,new CameraSettingsScreen(this,null));
         } else if (canOpen && assembly) {
             openAssembly(client);
         } else if (canOpen && (raise || view)) {
-            client.gui.setScreen(new Z8Screen(this,z8,view));
+            CameraPlatform.show(client,new Z8Screen(this,z8,view));
         }
         Shot current = shot;
         if (current == null) {
@@ -676,16 +831,21 @@ public final class CameraClient implements ClientModInitializer {
         exporting = true;
         CompletableFuture.supplyAsync(() -> {
             try {
-                Path destination = photoStem(client,current.time());
-                current.capture().writeCmosFiles(photoFile(destination,"png"),photoFile(destination,"dng"),current.cmosIso());
-                return destination;
+                Path destination = photoStem(client,current.exif().time().toLocalDateTime());
+                var preview = current.capture().writeCmosFiles(photoFile(destination,"png"),photoFile(destination,"dng"),
+                        current.exif().iso(),current.output().albumResolution(),current.exif());
+                return new ExportedPhoto(destination,encodeAlbum(current.output(),() -> preview));
             } catch (IOException exception) {
                 throw new java.io.UncheckedIOException(exception);
             }
-        }).whenComplete((destination, error) -> client.execute(() -> {
+        }).whenComplete((photo, error) -> client.execute(() -> {
             exporting = false;
-            finishWriting(client,destination,error);
+            finishWriting(client,current.output(),photo,error);
         }));
+    }
+
+    private static PhotoExif shotExif(Minecraft client,double seconds,int iso,double aperture,double focal,double focus) {
+        return new PhotoExif(OffsetDateTime.now(),client.getUser().getName(),seconds,iso,aperture,focal,focus);
     }
 
     private static Path photoStem(Minecraft client, LocalDateTime time) throws IOException {
@@ -700,10 +860,11 @@ public final class CameraClient implements ClientModInitializer {
 
     static Path photoFile(Path stem, String extension) { return stem.resolveSibling(stem.getFileName()+"."+extension); }
 
-    private void finishWriting(Minecraft client, Path destination, Throwable error) {
+    private void finishWriting(Minecraft client, ShotOutput output, ExportedPhoto photo, Throwable error) {
         if (error == null) {
-            photos.add(destination);
-            message(client,Component.translatable("screen.physical_camera.capture.saved", destination.toAbsolutePath()));
+            if (output.connection() == client.getConnection()) photos.add(photo.stem());
+            message(client,Component.translatable("screen.physical_camera.capture.saved", photo.stem().toAbsolutePath()));
+            storeAlbum(client,output,photo.album());
         } else {
             LOGGER.error("Could not save camera images",error);
             message(client,Component.translatable("screen.physical_camera.capture.save_failed"));

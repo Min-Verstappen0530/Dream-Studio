@@ -146,6 +146,28 @@ final class Z24120Mtf {
         }
     }
 
+    static double ultrawideContrast30(double markedFocal, double height, boolean radial) {
+        int high = 1;
+        while (high < HEIGHT_MM.length-1 && height > HEIGHT_MM[high]) high++;
+        int low = high-1;
+        double field = Math.clamp((height-HEIGHT_MM[low])/(HEIGHT_MM[high]-HEIGHT_MM[low]),0,1);
+        return mtf(ULTRAWIDE_WIDE,ULTRAWIDE_TELE,radial ? 3 : 2,low,high,field,
+                ZoomLens.Z14_24.fraction(markedFocal),1);
+    }
+
+    static double superteleContrast30(double mark, double height, double aperture, double inverse, boolean radial) {
+        int high = 1;
+        while (high < HEIGHT_MM.length-1 && height > HEIGHT_MM[high]) high++;
+        int low = high-1;
+        double field = Math.clamp((height-HEIGHT_MM[low])/(HEIGHT_MM[high]-HEIGHT_MM[low]),0,1);
+        var lens = ZoomLens.Z600_TC;
+        double zoom = lens.fraction(mark);
+        double stops = Math.max(0,2*Math.log(aperture/lens.wideOpen(mark))/Math.log(2));
+        double close = lens.converterEngaged(mark) ? .80*Math.pow(4.3*inverse,2)*Math.exp(-1.4*stops) : 0;
+        return Math.clamp(mtf(SUPERTELE,SUPERTELE_TC,radial ? 3 : 2,low,high,field,zoom,
+                aberrationResidual(lens,zoom,height,stops)+close),.6,.998);
+    }
+
     private static double aberrationResidual(ZoomLens lens, double zoom, double height, double stops) {
         double field = Math.clamp(height/21.6,0,1);
         // Fit only the relative stop-down trend seen in OpticalLimits (24–120) and the

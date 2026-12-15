@@ -1,0 +1,33 @@
+{
+  "type": "physical_camera:electronics_assembly",
+  "category": "misc",
+  "pattern": [
+    "GLG",
+    "ESE",
+    "DQD"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "L": {
+      "item": "physical_camera:ed_glass"
+    },
+    "E": {
+      "item": "physical_camera:electronic_components"
+    },
+    "S": {
+      "item": "minecraft:nether_star"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "Q": {
+      "item": "physical_camera:high_purity_quartz_crystal"
+    }
+  },
+  "result": {
+    "id": "physical_camera:medium_format_4433_cmos",
+    "count": 1
+  }
+}

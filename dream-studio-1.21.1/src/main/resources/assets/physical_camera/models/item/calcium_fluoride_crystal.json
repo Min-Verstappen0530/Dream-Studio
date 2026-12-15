@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "physical_camera:item/calcium_fluoride_crystal"
+  }
+}

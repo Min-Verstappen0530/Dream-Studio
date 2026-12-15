@@ -1,0 +1,184 @@
+{
+  "variants": {
+    "facing=north,part=0,heat=0": {
+      "model": "physical_camera:block/optical_glass_furnace_0_cold"
+    },
+    "facing=north,part=0,heat=1": {
+      "model": "physical_camera:block/optical_glass_furnace_0_hot"
+    },
+    "facing=north,part=0,heat=2": {
+      "model": "physical_camera:block/optical_glass_furnace_0_firing"
+    },
+    "facing=east,part=0,heat=0": {
+      "model": "physical_camera:block/optical_glass_furnace_0_cold",
+      "y": 90
+    },
+    "facing=east,part=0,heat=1": {
+      "model": "physical_camera:block/optical_glass_furnace_0_hot",
+      "y": 90
+    },
+    "facing=east,part=0,heat=2": {
+      "model": "physical_camera:block/optical_glass_furnace_0_firing",
+      "y": 90
+    },
+    "facing=south,part=0,heat=0": {
+      "model": "physical_camera:block/optical_glass_furnace_0_cold",
+      "y": 180
+    },
+    "facing=south,part=0,heat=1": {
+      "model": "physical_camera:block/optical_glass_furnace_0_hot",
+      "y": 180
+    },
+    "facing=south,part=0,heat=2": {
+      "model": "physical_camera:block/optical_glass_furnace_0_firing",
+      "y": 180
+    },
+    "facing=west,part=0,heat=0": {
+      "model": "physical_camera:block/optical_glass_furnace_0_cold",
+      "y": 270
+    },
+    "facing=west,part=0,heat=1": {
+      "model": "physical_camera:block/optical_glass_furnace_0_hot",
+      "y": 270
+    },
+    "facing=west,part=0,heat=2": {
+      "model": "physical_camera:block/optical_glass_furnace_0_firing",
+      "y": 270
+    },
+    "facing=north,part=1,heat=0": {
+      "model": "physical_camera:block/optical_glass_furnace_1_cold"
+    },
+    "facing=north,part=1,heat=1": {
+      "model": "physical_camera:block/optical_glass_furnace_1_hot"
+    },
+    "facing=north,part=1,heat=2": {
+      "model": "physical_camera:block/optical_glass_furnace_1_firing"
+    },
+    "facing=east,part=1,heat=0": {
+      "model": "physical_camera:block/optical_glass_furnace_1_cold",
+      "y": 90
+    },
+    "facing=east,part=1,heat=1": {
+      "model": "physical_camera:block/optical_glass_furnace_1_hot",
+      "y": 90
+    },
+    "facing=east,part=1,heat=2": {
+      "model": "physical_camera:block/optical_glass_furnace_1_firing",
+      "y": 90
+    },
+    "facing=south,part=1,heat=0": {
+      "model": "physical_camera:block/optical_glass_furnace_1_cold",
+      "y": 180
+    },
+    "facing=south,part=1,heat=1": {
+      "model": "physical_camera:block/optical_glass_furnace_1_hot",
+      "y": 180
+    },
+    "facing=south,part=1,heat=2": {
+      "model": "physical_camera:block/optical_glass_furnace_1_firing",
+      "y": 180
+    },
+    "facing=west,part=1,heat=0": {
+      "model": "physical_camera:block/optical_glass_furnace_1_cold",
+      "y": 270
+    },
+    "facing=west,part=1,heat=1": {
+      "model": "physical_camera:block/optical_glass_furnace_1_hot",
+      "y": 270
+    },
+    "facing=west,part=1,heat=2": {
+      "model": "physical_camera:block/optical_glass_furnace_1_firing",
+      "y": 270
+    },
+    "facing=north,part=2,heat=0": {
+      "model": "physical_camera:block/optical_glass_furnace_2_cold"
+    },
+    "facing=north,part=2,heat=1": {
+      "model": "physical_camera:block/optical_glass_furnace_2_hot"
+    },
+    "facing=north,part=2,heat=2": {
+      "model": "physical_camera:block/optical_glass_furnace_2_firing"
+    },
+    "facing=east,part=2,heat=0": {
+      "model": "physical_camera:block/optical_glass_furnace_2_cold",
+      "y": 90
+    },
+    "facing=east,part=2,heat=1": {
+      "model": "physical_camera:block/optical_glass_furnace_2_hot",
+      "y": 90
+    },
+    "facing=east,part=2,heat=2": {
+      "model": "physical_camera:block/optical_glass_furnace_2_firing",
+      "y": 90
+    },
+    "facing=south,part=2,heat=0": {
+      "model": "physical_camera:block/optical_glass_furnace_2_cold",
+      "y": 180
+    },
+    "facing=south,part=2,heat=1": {
+      "model": "physical_camera:block/optical_glass_furnace_2_hot",
+      "y": 180
+    },
+    "facing=south,part=2,heat=2": {
+      "model": "physical_camera:block/optical_glass_furnace_2_firing",
+      "y": 180
+    },
+    "facing=west,part=2,heat=0": {
+      "model": "physical_camera:block/optical_glass_furnace_2_cold",
+      "y": 270
+    },
+    "facing=west,part=2,heat=1": {
+      "model": "physical_camera:block/optical_glass_furnace_2_hot",
+      "y": 270
+    },
+    "facing=west,part=2,heat=2": {
+      "model": "physical_camera:block/optical_glass_furnace_2_firing",
+      "y": 270
+    },
+    "facing=north,part=3,heat=0": {
+      "model": "physical_camera:block/optical_glass_furnace_3_cold"
+    },
+    "facing=north,part=3,heat=1": {
+      "model": "physical_camera:block/optical_glass_furnace_3_hot"
+    },
+    "facing=north,part=3,heat=2": {
+      "model": "physical_camera:block/optical_glass_furnace_3_firing"
+    },
+    "facing=east,part=3,heat=0": {
+      "model": "physical_camera:block/optical_glass_furnace_3_cold",
+      "y": 90
+    },
+    "facing=east,part=3,heat=1": {
+      "model": "physical_camera:block/optical_glass_furnace_3_hot",
+      "y": 90
+    },
+    "facing=east,part=3,heat=2": {
+      "model": "physical_camera:block/optical_glass_furnace_3_firing",
+      "y": 90
+    },
+    "facing=south,part=3,heat=0": {
+      "model": "physical_camera:block/optical_glass_furnace_3_cold",
+      "y": 180
+    },
+    "facing=south,part=3,heat=1": {
+      "model": "physical_camera:block/optical_glass_furnace_3_hot",
+      "y": 180
+    },
+    "facing=south,part=3,heat=2": {
+      "model": "physical_camera:block/optical_glass_furnace_3_firing",
+      "y": 180
+    },
+    "facing=west,part=3,heat=0": {
+      "model": "physical_camera:block/optical_glass_furnace_3_cold",
+      "y": 270
+    },
+    "facing=west,part=3,heat=1": {
+      "model": "physical_camera:block/optical_glass_furnace_3_hot",
+      "y": 270
+    },
+    "facing=west,part=3,heat=2": {
+      "model": "physical_camera:block/optical_glass_furnace_3_firing",
+      "y": 270
+    }
+  }
+}

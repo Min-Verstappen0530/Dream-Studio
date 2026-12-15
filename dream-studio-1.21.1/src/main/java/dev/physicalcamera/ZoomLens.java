@@ -52,7 +52,8 @@ enum ZoomLens {
             case Z100_400 -> .002*2.09/Math.max(1.3,metres);
             case Z58_NOCT -> .16*.79/Math.max(.5,metres);
             case Z600_TC -> .16*6.1/Math.max(4.3,metres);
-            case Z14_24 -> 0;
+            // CameraLabs measured -1% at 14 mm and -2% at 24 mm from infinity to 0.35 m.
+            case Z14_24 -> -.0035*(1+fraction(focal))/Math.max(.28,metres);
             // Estimate near-limit breathing from the datasheet's 1:8 and
             // 1:4 reproduction ratios and 0.40/0.50 m subject distances.
             case XCD35_100 -> (.10-.275*fraction(focal))*minFocus(focal)/Math.max(minFocus(focal),metres);
@@ -82,19 +83,19 @@ enum ZoomLens {
         return 0;
     }
 
-    double fraction(double focal) { return zoomable() ? Math.clamp((focal-wide)/(tele-wide),0,1) : 0; }
+    double fraction(double focal) { return zoomable() ? CameraMath.clamp((focal-wide)/(tele-wide),0,1) : 0; }
     private static final int[] LONG_ZOOM_STOPS = java.util.stream.IntStream.concat(
             java.util.stream.IntStream.rangeClosed(100,200),
             java.util.stream.IntStream.concat(java.util.stream.IntStream.rangeClosed(41,60).map(i -> i*5),
                     java.util.stream.IntStream.rangeClosed(31,40).map(i -> i*10))).toArray();
 
     double focal(double fraction) {
-        return snapFocal(Math.fma(tele-wide,Math.clamp(fraction,0,1),wide));
+        return snapFocal(Math.fma(tele-wide,CameraMath.clamp(fraction,0,1),wide));
     }
 
     int snapFocal(double focal) {
         if (hasBuiltInConverter()) return converterEngaged(focal) ? tele : wide;
-        int rounded = (int)Math.round(Math.clamp(focal,wide,tele));
+        int rounded = (int)Math.round(CameraMath.clamp(focal,wide,tele));
         if (this != Z100_400) return rounded;
         int i = java.util.Arrays.binarySearch(LONG_ZOOM_STOPS,rounded);
         if (i >= 0) return rounded;
@@ -106,9 +107,9 @@ enum ZoomLens {
     int stepFocal(double focal, int direction) {
         int current = snapFocal(focal);
         if (hasBuiltInConverter()) return direction > 0 ? tele : direction < 0 ? wide : current;
-        if (this != Z100_400) return Math.clamp(current+direction,wide,tele);
+        if (this != Z100_400) return CameraMath.clamp(current+direction,wide,tele);
         int index = java.util.Arrays.binarySearch(LONG_ZOOM_STOPS,current);
-        return LONG_ZOOM_STOPS[Math.clamp(index+direction,0,LONG_ZOOM_STOPS.length-1)];
+        return LONG_ZOOM_STOPS[CameraMath.clamp(index+direction,0,LONG_ZOOM_STOPS.length-1)];
     }
 
     double minFocus(double focal) {
@@ -187,7 +188,7 @@ enum ZoomLens {
     private static double interpolate(double value, double[] marks, double[] data) {
         int i = 0;
         while (i+2 < marks.length && value > marks[i+1]) i++;
-        double t = Math.clamp((value-marks[i])/(marks[i+1]-marks[i]),0,1);
+        double t = CameraMath.clamp((value-marks[i])/(marks[i+1]-marks[i]),0,1);
         return Math.fma(data[i+1]-data[i],t,data[i]);
     }
 }

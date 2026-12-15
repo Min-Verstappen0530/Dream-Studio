@@ -24,7 +24,7 @@ final class OpenMount {
                     double radius = mountRadius*Math.sqrt((r+.5)/16);
                     for (int angle = 0; angle < 48; angle++) {
                         double d2 = distance*distance+radius*radius+offset*offset
-                                -2*radius*offset*Math.cos(Math.TAU*angle/48);
+                                -2*radius*offset*Math.cos(CameraMath.TAU*angle/48);
                         irradiance += distance*distance/(d2*d2);
                     }
                 }
@@ -34,7 +34,7 @@ final class OpenMount {
 
         double at(double u, double v) {
             double radius = Math.hypot((u-.5)*sensor.widthMm(),(v-.5)*sensor.heightMm());
-            double index = Math.clamp(radius/edge*SAMPLES,0,SAMPLES);
+            double index = CameraMath.clamp(radius/edge*SAMPLES,0,SAMPLES);
             int low = Math.min((int)index,SAMPLES-1);
             return Math.fma(index-low,throughput[low+1]-throughput[low],throughput[low]);
         }

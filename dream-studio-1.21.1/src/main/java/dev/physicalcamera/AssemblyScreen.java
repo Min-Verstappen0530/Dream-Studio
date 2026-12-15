@@ -91,29 +91,40 @@ public final class AssemblyScreen extends AbstractContainerScreen<AssemblyMenu> 
         graphics.drawString(font,menu.mediumFormat() ? Component.translatable("item.physical_camera.hasselblad_x2d_ii") : title,8,6,INK,false);
         graphics.drawString(font,playerInventoryTitle,8,143,INK,false);
         drawPreview(graphics,lens);
-        ResourceLocation plan = switch (lens) {
+        ResourceLocation plan = lens == null
+                ? (menu.mediumFormat() ? CameraEquipment.id("textures/gui/x2d_ii_body_plan.png") : BODY)
+                : switch (lens) {
             case Z24_120 -> MOUNTED;
             case Z100_400 -> LONG_MOUNTED;
             case Z58_NOCT -> NOCT_MOUNTED;
             case Z600_TC -> superteleConverterEngaged() ? SUPERTELE_TC_MOUNTED : SUPERTELE_MOUNTED;
             case Z14_24 -> CameraEquipment.id("textures/gui/z8_with_14_24_plan.png");
             case XCD35_100 -> CameraEquipment.id("textures/gui/x2d_ii_xcd35_100_plan.png");
-            case null -> menu.mediumFormat() ? CameraEquipment.id("textures/gui/x2d_ii_body_plan.png") : BODY;
         };
         graphics.blit(plan,182,21,112,112,0f,0f,448,448,448,448);
         drawParameters(graphics,lens);
     }
 
     private void drawPreview(GuiGraphics g, ZoomLens lens) {
-        ResourceLocation preview = switch (lens) {
+        ResourceLocation preview = lens == null
+                ? (menu.mediumFormat() ? CameraEquipment.id("textures/gui/assembly_preview_x2d_ii.png") : BODY_PREVIEW)
+                : switch (lens) {
             case Z24_120 -> MOUNTED_PREVIEW;
             case Z100_400 -> LONG_PREVIEW;
             case Z58_NOCT -> NOCT_PREVIEW;
             case Z600_TC -> SUPERTELE_PREVIEW;
             case Z14_24 -> CameraEquipment.id("textures/gui/assembly_preview_14_24.png");
             case XCD35_100 -> CameraEquipment.id("textures/gui/assembly_preview_xcd35_100.png");
-            case null -> menu.mediumFormat() ? CameraEquipment.id("textures/gui/assembly_preview_x2d_ii.png") : BODY_PREVIEW;
         };
+        if (menu.hdBody()) {
+            var settings=CameraClient.assemblySettings();
+            boolean hd=CameraEquipment.isHdLens(menu.getSlot(0).getItem());
+            int focal=lens==null ? 0 : !hd && settings.lens==lens && settings.focalLength()==lens.tele && lens!=ZoomLens.Z14_24 ? lens.tele : lens.wide;
+            String suffix=lens==null ? "" : "_"+focal+(hd ? "_lens_hd" : "");
+            preview=CameraEquipment.id("textures/gui/assembly_preview_z8_hd"+suffix+".png");
+        } else if (lens != null && CameraEquipment.isHdLens(menu.getSlot(0).getItem())) {
+            preview = CameraEquipment.id("textures/gui/assembly_preview_hd_"+lens.wide+".png");
+        }
         g.blit(preview,9,21,160,88,0f,0f,640,352,640,352);
     }
 
@@ -135,7 +146,7 @@ public final class AssemblyScreen extends AbstractContainerScreen<AssemblyMenu> 
         boolean fixedAperture = settings.mode == Z8Settings.Mode.M || settings.mode == Z8Settings.Mode.A;
         var aperture = mounted ? metered || fixedAperture
                 ? Component.literal(Z8Settings.apertureLabel(current ? exposure.aperture()
-                        : Math.clamp(settings.lens.apertures()[settings.apertureIndex()],lens.wideOpen(lens.wide),
+                        : CameraMath.clamp(settings.lens.apertures()[settings.apertureIndex()],lens.wideOpen(lens.wide),
                                 lens.apertures()[lens.lastAperture(lens.wide)])))
                 : auto : missing;
         boolean fixedShutter = settings.mode == Z8Settings.Mode.M || settings.mode == Z8Settings.Mode.S;

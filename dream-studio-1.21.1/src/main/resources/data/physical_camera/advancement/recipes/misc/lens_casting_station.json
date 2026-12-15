@@ -1,0 +1,25 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_optical_glass": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "physical_camera:optical_glass"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_optical_glass"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "physical_camera:lens_casting_station"
+    ]
+  }
+}

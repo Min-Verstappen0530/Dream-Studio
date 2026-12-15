@@ -164,24 +164,53 @@ final class RecordingMedia {
     }
 
     static BufferedImage demosaic(short[] mosaic, int width, int height, boolean parallel, int white) {
-        var raster = Raster.createInterleavedRaster(DataBuffer.TYPE_USHORT,width,height,3,null);
         var color = new ComponentColorModel(ColorSpace.getInstance(ColorSpace.CS_sRGB),false,false,
                 Transparency.OPAQUE,DataBuffer.TYPE_USHORT);
-        short[] pixels = ((java.awt.image.DataBufferUShort)raster.getDataBuffer()).getData();
+        var raster = demosaicRows(mosaic,width,height,0,height,parallel,srgbTable(white));
+        return new BufferedImage(color,raster,false,null);
+    }
+
+    static short[] srgbTable(int white) {
         short[] srgb = new short[white+1];
         for (int code = 0; code <= white; code++) {
             srgb[code] = (short)Math.round(65535.0*encodeSrgb(code/(double)white,white)/white);
         }
-        var rows = java.util.stream.IntStream.range(0,height);
+        return srgb;
+    }
+
+    static java.awt.image.WritableRaster demosaicRows(short[] mosaic, int width, int height, int first,
+                                                       int count, boolean parallel, short[] srgb) {
+        var raster = Raster.createInterleavedRaster(DataBuffer.TYPE_USHORT,width,count,3,new java.awt.Point(0,first));
+        short[] pixels = ((java.awt.image.DataBufferUShort)raster.getDataBuffer()).getData();
+        var rows = java.util.stream.IntStream.range(first,first+count);
         (parallel ? rows.parallel() : rows).forEach(y -> {
-            for (int x = 0; x < width; x++) {
-                for (int band = 0; band < 3; band++) {
-                    int code = (int)Math.round(interpolate(mosaic,width,height,x,y,band));
-                    pixels[(y*width+x)*3+band] = srgb[code];
+            int out = (y-first)*width*3;
+            for (int x = 0; x < width; x++, out += 3) {
+                if (x == 0 || x == width-1 || y == 0 || y == height-1) {
+                    for (int band = 0; band < 3; band++) {
+                        pixels[out+band] = srgb[(int)Math.round(interpolate(mosaic,width,height,x,y,band))];
+                    }
+                    continue;
+                }
+                // RGGB interior: the missing channels have exactly two or four contributors.
+                // All codes are unsigned, so adding half the divisor preserves Math.round.
+                int i = y*width+x, band = filter(x,y);
+                pixels[out+band] = srgb[mosaic[i]&0xffff];
+                int horizontal = (mosaic[i-1]&0xffff)+(mosaic[i+1]&0xffff);
+                int vertical = (mosaic[i-width]&0xffff)+(mosaic[i+width]&0xffff);
+                if (band == 1) {
+                    int alongRow = (y & 1)*2;
+                    pixels[out+alongRow] = srgb[(horizontal+1)/2];
+                    pixels[out+2-alongRow] = srgb[(vertical+1)/2];
+                } else {
+                    int diagonal = (mosaic[i-width-1]&0xffff)+(mosaic[i-width+1]&0xffff)
+                            +(mosaic[i+width-1]&0xffff)+(mosaic[i+width+1]&0xffff);
+                    pixels[out+1] = srgb[(horizontal+vertical+2)/4];
+                    pixels[out+2-band] = srgb[(diagonal+2)/4];
                 }
             }
         });
-        return new BufferedImage(color,raster,false,null);
+        return raster;
     }
 
     static int cmosCode(double meanElectrons, double analogGain, Random random) {

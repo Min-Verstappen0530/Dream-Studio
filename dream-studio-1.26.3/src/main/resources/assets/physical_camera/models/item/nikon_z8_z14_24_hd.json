@@ -1,0 +1,124 @@
+{
+  "textures": {
+    "dream_studio_hd_lens": "physical_camera:item/z14_hd",
+    "dream_studio_hd_glass": "physical_camera:item/z14_hd_glass",
+    "dream_studio_hd_mount": "#dream_studio_hd_lens"
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        24,
+        150,
+        0
+      ],
+      "translation": [
+        1.208309,
+        2.034811,
+        0.0
+      ],
+      "scale": [
+        0.852752,
+        0.852752,
+        0.852752
+      ]
+    },
+    "ground": {
+      "translation": [
+        0.0,
+        2.500404,
+        2.250248
+      ],
+      "scale": [
+        0.4004,
+        0.4004,
+        0.4004
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        -0.0,
+        0.09691,
+        -6.442135
+      ],
+      "scale": [
+        1.292135,
+        1.292135,
+        1.292135
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        -90,
+        180,
+        180
+      ],
+      "translation": [
+        0,
+        2.1,
+        0
+      ],
+      "scale": [
+        0.51,
+        0.51,
+        0.51
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        -90,
+        180,
+        180
+      ],
+      "translation": [
+        0,
+        2.1,
+        0
+      ],
+      "scale": [
+        0.51,
+        0.51,
+        0.51
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "parent": "physical_camera:item/nikon_z8"
+}

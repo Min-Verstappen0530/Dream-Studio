@@ -19,7 +19,7 @@ final class LiveViewMeter {
                 double weight = weight(mode,u,v,focusU,focusV,aspect);
                 if (weight == 0) continue;
                 double value = Math.max(0,luminance.applyAsDouble(u,v));
-                int bin = value > 0 ? Math.clamp(1+(int)Math.floor(8*(Math.log(value)*INVERSE_LOG_2+25)),1,BINS-1) : 0;
+                int bin = value > 0 ? CameraMath.clamp(1+(int)Math.floor(8*(Math.log(value)*INVERSE_LOG_2+25)),1,BINS-1) : 0;
                 weights[bin] += weight;
                 totals[bin] += weight*value;
                 totalWeight += weight;
@@ -29,7 +29,7 @@ final class LiveViewMeter {
         double high = percentile(weights,totals,totalWeight*.95);
         double sum = 0;
         for (int bin = 0; bin < BINS; bin++) {
-            if (weights[bin] > 0) sum += weights[bin]*Math.clamp(totals[bin]/weights[bin],low,high);
+            if (weights[bin] > 0) sum += weights[bin]*CameraMath.clamp(totals[bin]/weights[bin],low,high);
         }
         return sum/totalWeight;
     }

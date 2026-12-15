@@ -1,0 +1,5471 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "machine": "physical_camera:block/photo_printer",
+    "particle": "#machine"
+  },
+  "elements": [
+    {
+      "name": "RF rubber pad",
+      "from": [
+        1.86,
+        0.07,
+        5.12
+      ],
+      "to": [
+        4.17,
+        0.68,
+        7.52
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.125,
+            0.125,
+            0.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            0.125,
+            0.125,
+            0.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            0.125,
+            0.125,
+            0.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            0.125,
+            0.125,
+            0.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            0.125,
+            0.125,
+            0.375,
+            0.375
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            0.125,
+            0.125,
+            0.375,
+            0.375
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "LF rubber pad",
+      "from": [
+        11.83,
+        0.07,
+        5.12
+      ],
+      "to": [
+        14.14,
+        0.68,
+        7.52
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.125,
+            0.125,
+            0.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            0.125,
+            0.125,
+            0.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            0.125,
+            0.125,
+            0.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            0.125,
+            0.125,
+            0.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            0.125,
+            0.125,
+            0.375,
+            0.375
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            0.125,
+            0.125,
+            0.375,
+            0.375
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "RR rubber pad",
+      "from": [
+        1.89,
+        0.07,
+        12.58
+      ],
+      "to": [
+        4.18,
+        0.68,
+        14.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.125,
+            0.125,
+            0.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            0.125,
+            0.125,
+            0.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            0.125,
+            0.125,
+            0.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            0.125,
+            0.125,
+            0.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            0.125,
+            0.125,
+            0.375,
+            0.375
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            0.125,
+            0.125,
+            0.375,
+            0.375
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "LR rubber pad",
+      "from": [
+        11.82,
+        0.07,
+        12.58
+      ],
+      "to": [
+        14.11,
+        0.68,
+        14.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.125,
+            0.125,
+            0.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            0.125,
+            0.125,
+            0.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            0.125,
+            0.125,
+            0.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            0.125,
+            0.125,
+            0.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            0.125,
+            0.125,
+            0.375,
+            0.375
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            0.125,
+            0.125,
+            0.375,
+            0.375
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Lower chassis",
+      "from": [
+        0.96,
+        0.66,
+        4.62
+      ],
+      "to": [
+        15.04,
+        1.47,
+        14.87
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.125,
+            0.125,
+            5.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            4.125,
+            0.125,
+            5.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            4.125,
+            0.125,
+            5.0,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            4.125,
+            0.125,
+            5.0,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            4.125,
+            0.125,
+            5.375,
+            1.0
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            4.125,
+            0.125,
+            5.375,
+            1.0
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Lower nose trim",
+      "from": [
+        1.34,
+        1.45,
+        4.22
+      ],
+      "to": [
+        14.66,
+        2.09,
+        14.58
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.125,
+            0.125,
+            9.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            8.125,
+            0.125,
+            9.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            8.125,
+            0.125,
+            9.0,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            8.125,
+            0.125,
+            9.0,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            8.125,
+            0.125,
+            9.375,
+            1.0
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            8.125,
+            0.125,
+            9.375,
+            1.0
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Recessed gallery base",
+      "from": [
+        1.34,
+        1.99,
+        4.38
+      ],
+      "to": [
+        14.67,
+        2.49,
+        14.84
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.125,
+            0.125,
+            3.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            2.125,
+            0.125,
+            3.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            2.125,
+            0.125,
+            3.0,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            2.125,
+            0.125,
+            3.0,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            2.125,
+            0.125,
+            3.375,
+            1.0
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            2.125,
+            0.125,
+            3.375,
+            1.0
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Right short buttress",
+      "from": [
+        0.57,
+        1.37,
+        5.0
+      ],
+      "to": [
+        3.1,
+        6.71,
+        14.57
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.125,
+            0.125,
+            6.375,
+            0.625
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            6.125,
+            0.125,
+            6.375,
+            0.625
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            6.125,
+            0.125,
+            7.0,
+            0.625
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            6.125,
+            0.125,
+            7.0,
+            0.625
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            6.125,
+            0.125,
+            6.375,
+            1.0
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            6.125,
+            0.125,
+            6.375,
+            1.0
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Left short buttress",
+      "from": [
+        12.9,
+        1.37,
+        5.0
+      ],
+      "to": [
+        15.43,
+        6.71,
+        14.57
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.125,
+            0.125,
+            6.375,
+            0.625
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            6.125,
+            0.125,
+            6.375,
+            0.625
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            6.125,
+            0.125,
+            7.0,
+            0.625
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            6.125,
+            0.125,
+            7.0,
+            0.625
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            6.125,
+            0.125,
+            6.375,
+            1.0
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            6.125,
+            0.125,
+            6.375,
+            1.0
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Rear molded shell",
+      "from": [
+        0.98,
+        1.47,
+        12.19
+      ],
+      "to": [
+        15.02,
+        7.3,
+        15.34
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.125,
+            0.125,
+            7.375,
+            0.625
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            6.125,
+            0.125,
+            7.375,
+            0.625
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            6.125,
+            0.125,
+            6.375,
+            0.625
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            6.125,
+            0.125,
+            6.375,
+            0.625
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            6.125,
+            0.125,
+            7.375,
+            0.375
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            6.125,
+            0.125,
+            7.375,
+            0.375
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Right rounded nose step",
+      "from": [
+        1.04,
+        2.33,
+        4.43
+      ],
+      "to": [
+        3.14,
+        5.88,
+        5.15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.125,
+            0.125,
+            8.375,
+            0.5
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            8.125,
+            0.125,
+            8.375,
+            0.5
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            8.125,
+            0.125,
+            8.25,
+            0.5
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            8.125,
+            0.125,
+            8.25,
+            0.5
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            8.125,
+            0.125,
+            8.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            8.125,
+            0.125,
+            8.375,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Left rounded nose step",
+      "from": [
+        12.86,
+        2.33,
+        4.43
+      ],
+      "to": [
+        14.96,
+        5.88,
+        5.15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.125,
+            0.125,
+            8.375,
+            0.5
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            8.125,
+            0.125,
+            8.375,
+            0.5
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            8.125,
+            0.125,
+            8.25,
+            0.5
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            8.125,
+            0.125,
+            8.25,
+            0.5
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            8.125,
+            0.125,
+            8.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            8.125,
+            0.125,
+            8.375,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Right nose bevel return",
+      "from": [
+        0.79,
+        3.03,
+        4.77
+      ],
+      "to": [
+        1.24,
+        6.32,
+        6.35
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.375
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.375
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.375
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.375
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Left nose bevel return",
+      "from": [
+        14.76,
+        3.03,
+        4.77
+      ],
+      "to": [
+        15.21,
+        6.32,
+        6.35
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.375
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.375
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.375
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.375
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Upper bridge",
+      "from": [
+        0.74,
+        4.66,
+        4.62
+      ],
+      "to": [
+        15.26,
+        6.87,
+        12.66
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.125,
+            0.125,
+            7.375,
+            0.375
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            6.125,
+            0.125,
+            7.375,
+            0.375
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            6.125,
+            0.125,
+            6.875,
+            0.375
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            6.125,
+            0.125,
+            6.875,
+            0.375
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            6.125,
+            0.125,
+            7.375,
+            0.875
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            6.125,
+            0.125,
+            7.375,
+            0.875
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Fascia leading edge",
+      "from": [
+        1.19,
+        5.03,
+        4.23
+      ],
+      "to": [
+        14.81,
+        6.54,
+        4.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.125,
+            0.125,
+            5.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            4.125,
+            0.125,
+            5.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            4.125,
+            0.125,
+            5.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            4.125,
+            0.125,
+            5.375,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Upper fascia thin lip",
+      "from": [
+        1.55,
+        6.25,
+        4.14
+      ],
+      "to": [
+        14.44,
+        6.58,
+        4.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.125,
+            0.125,
+            9.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            8.125,
+            0.125,
+            9.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            8.125,
+            0.125,
+            8.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            8.125,
+            0.125,
+            8.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            8.125,
+            0.125,
+            9.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            8.125,
+            0.125,
+            9.25,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Chassis crown",
+      "from": [
+        0.94,
+        6.82,
+        4.91
+      ],
+      "to": [
+        15.06,
+        7.43,
+        14.61
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.125,
+            0.125,
+            9.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            8.125,
+            0.125,
+            9.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            8.125,
+            0.125,
+            9.0,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            8.125,
+            0.125,
+            9.0,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            8.125,
+            0.125,
+            9.375,
+            1.0
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            8.125,
+            0.125,
+            9.375,
+            1.0
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Inset top cover perimeter seal",
+      "from": [
+        1.31,
+        7.42,
+        5.22
+      ],
+      "to": [
+        14.69,
+        7.7,
+        12.01
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.125,
+            2.125,
+            7.375,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            6.125,
+            2.125,
+            7.375,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            6.125,
+            2.125,
+            6.75,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            6.125,
+            2.125,
+            6.75,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            6.125,
+            2.125,
+            7.375,
+            2.75
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            6.125,
+            2.125,
+            7.375,
+            2.75
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Front service lid",
+      "from": [
+        1.61,
+        7.63,
+        5.56
+      ],
+      "to": [
+        14.39,
+        8.04,
+        10.76
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.125,
+            0.125,
+            7.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            6.125,
+            0.125,
+            7.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            6.125,
+            0.125,
+            6.625,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            6.125,
+            0.125,
+            6.625,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            6.125,
+            0.125,
+            7.25,
+            0.625
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            6.125,
+            0.125,
+            7.25,
+            0.625
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Lid finger access step",
+      "from": [
+        6.25,
+        7.78,
+        5.19
+      ],
+      "to": [
+        9.75,
+        8.1,
+        5.61
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.125,
+            0.125,
+            10.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            10.125,
+            0.125,
+            10.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            10.125,
+            0.125,
+            10.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            10.125,
+            0.125,
+            10.375,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Main cover side emboss",
+      "from": [
+        14.4,
+        6.03,
+        6.47
+      ],
+      "to": [
+        15.05,
+        6.29,
+        11.62
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.125,
+            0.125,
+            2.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            2.125,
+            0.125,
+            2.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            2.125,
+            0.125,
+            2.625,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            2.125,
+            0.125,
+            2.625,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            2.125,
+            0.125,
+            2.25,
+            0.625
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            2.125,
+            0.125,
+            2.25,
+            0.625
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Recessed paper path backplate",
+      "from": [
+        3.13,
+        2.34,
+        7.43
+      ],
+      "to": [
+        12.87,
+        4.64,
+        7.96
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.125,
+            2.125,
+            7.0,
+            2.375
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            6.125,
+            2.125,
+            7.0,
+            2.375
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            6.125,
+            2.125,
+            6.25,
+            2.375
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            6.125,
+            2.125,
+            6.25,
+            2.375
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            6.125,
+            2.125,
+            7.0,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            6.125,
+            2.125,
+            7.0,
+            2.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Recessed paper path ceiling",
+      "from": [
+        3.06,
+        4.19,
+        4.7
+      ],
+      "to": [
+        12.94,
+        4.71,
+        7.48
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.125,
+            0.125,
+            3.0,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            2.125,
+            0.125,
+            3.0,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            2.125,
+            0.125,
+            2.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            2.125,
+            0.125,
+            2.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            2.125,
+            0.125,
+            3.0,
+            0.375
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            2.125,
+            0.125,
+            3.0,
+            0.375
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Recessed upper output lip",
+      "from": [
+        3.01,
+        4.31,
+        4.25
+      ],
+      "to": [
+        12.99,
+        4.75,
+        4.65
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.125,
+            0.125,
+            11.0,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            10.125,
+            0.125,
+            11.0,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            10.125,
+            0.125,
+            11.0,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            10.125,
+            0.125,
+            11.0,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Right exit roller guide",
+      "from": [
+        3.03,
+        2.35,
+        4.46
+      ],
+      "to": [
+        3.87,
+        4.3,
+        7.01
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            4.125,
+            0.125,
+            4.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            4.125,
+            0.125,
+            4.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.375
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.375
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Left exit roller guide",
+      "from": [
+        12.13,
+        2.35,
+        4.46
+      ],
+      "to": [
+        12.97,
+        4.3,
+        7.01
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            4.125,
+            0.125,
+            4.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            4.125,
+            0.125,
+            4.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.375
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.375
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Output tray hinge bar",
+      "from": [
+        3.11,
+        1.56,
+        4.11
+      ],
+      "to": [
+        12.89,
+        2.18,
+        5.53
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.125,
+            2.125,
+            7.0,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            6.125,
+            2.125,
+            7.0,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            6.125,
+            2.125,
+            6.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            6.125,
+            2.125,
+            6.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            6.125,
+            2.125,
+            7.0,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            6.125,
+            2.125,
+            7.0,
+            2.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Primary output tray",
+      "from": [
+        3.0,
+        1.73,
+        2.06
+      ],
+      "to": [
+        13.0,
+        2.13,
+        5.91
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.125,
+            0.125,
+            5.0,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            4.125,
+            0.125,
+            5.0,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            4.125,
+            0.125,
+            4.5,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            4.125,
+            0.125,
+            4.5,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            4.125,
+            0.125,
+            5.0,
+            0.5
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            4.125,
+            0.125,
+            5.0,
+            0.5
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Extended receiver tray",
+      "from": [
+        3.65,
+        1.6,
+        0.49
+      ],
+      "to": [
+        12.35,
+        1.92,
+        2.76
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.125,
+            0.125,
+            8.875,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            8.125,
+            0.125,
+            8.875,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            8.125,
+            0.125,
+            8.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            8.125,
+            0.125,
+            8.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            8.125,
+            0.125,
+            8.875,
+            0.375
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            8.125,
+            0.125,
+            8.875,
+            0.375
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Photo receiving rib right",
+      "from": [
+        4.27,
+        1.88,
+        0.74
+      ],
+      "to": [
+        4.6,
+        2.15,
+        4.71
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.125,
+            0.125,
+            6.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            6.125,
+            0.125,
+            6.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            6.125,
+            0.125,
+            6.5,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            6.125,
+            0.125,
+            6.5,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            6.125,
+            0.125,
+            6.25,
+            0.5
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            6.125,
+            0.125,
+            6.25,
+            0.5
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Photo receiving rib left",
+      "from": [
+        11.4,
+        1.88,
+        0.74
+      ],
+      "to": [
+        11.73,
+        2.15,
+        4.71
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.125,
+            0.125,
+            6.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            6.125,
+            0.125,
+            6.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            6.125,
+            0.125,
+            6.5,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            6.125,
+            0.125,
+            6.5,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            6.125,
+            0.125,
+            6.25,
+            0.5
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            6.125,
+            0.125,
+            6.25,
+            0.5
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Output tray pull tab",
+      "from": [
+        6.71,
+        1.56,
+        0.28
+      ],
+      "to": [
+        9.27,
+        2.05,
+        0.63
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.125,
+            0.125,
+            10.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            10.125,
+            0.125,
+            10.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            10.125,
+            0.125,
+            10.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            10.125,
+            0.125,
+            10.375,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Rear paper exit platen",
+      "from": [
+        3.88,
+        2.3,
+        5.95
+      ],
+      "to": [
+        12.12,
+        2.54,
+        7.55
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.125,
+            0.125,
+            4.875,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            4.125,
+            0.125,
+            4.875,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            4.125,
+            0.125,
+            4.875,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            4.125,
+            0.125,
+            4.875,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Exit pinch guide 0",
+      "from": [
+        4.239999999999999,
+        3.95,
+        5.08
+      ],
+      "to": [
+        4.62,
+        4.31,
+        5.66
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Exit pinch guide 1",
+      "from": [
+        5.72,
+        3.95,
+        5.08
+      ],
+      "to": [
+        6.1000000000000005,
+        4.31,
+        5.66
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Exit pinch guide 2",
+      "from": [
+        7.1899999999999995,
+        3.95,
+        5.08
+      ],
+      "to": [
+        7.57,
+        4.31,
+        5.66
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Exit pinch guide 3",
+      "from": [
+        8.66,
+        3.95,
+        5.08
+      ],
+      "to": [
+        9.04,
+        4.31,
+        5.66
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Exit pinch guide 4",
+      "from": [
+        10.13,
+        3.95,
+        5.08
+      ],
+      "to": [
+        10.51,
+        4.31,
+        5.66
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Exit pinch guide 5",
+      "from": [
+        11.31,
+        3.95,
+        5.08
+      ],
+      "to": [
+        11.69,
+        4.31,
+        5.66
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Partly ejected paper stock",
+      "from": [
+        4.21,
+        2.17,
+        0.86
+      ],
+      "to": [
+        11.79,
+        2.27,
+        6.82
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.125,
+            2.125,
+            4.75,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            4.125,
+            2.125,
+            4.75,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            4.125,
+            2.125,
+            4.625,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            4.125,
+            2.125,
+            4.625,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            4.125,
+            2.125,
+            4.75,
+            2.625
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            4.125,
+            2.125,
+            4.75,
+            2.625
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Exposed landscape print",
+      "from": [
+        4.21,
+        2.267,
+        0.86
+      ],
+      "to": [
+        11.79,
+        2.278,
+        4.13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.125,
+            2.125,
+            4.75,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            4.125,
+            2.125,
+            4.75,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            4.125,
+            2.125,
+            4.375,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            4.125,
+            2.125,
+            4.375,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            10.25,
+            8.125,
+            15.5,
+            11.875
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            4.125,
+            2.125,
+            4.75,
+            2.375
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Rear feed deck",
+      "from": [
+        0.99,
+        7.1,
+        11.38
+      ],
+      "to": [
+        15.01,
+        7.72,
+        15.12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.125,
+            0.125,
+            5.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            4.125,
+            0.125,
+            5.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            4.125,
+            0.125,
+            4.5,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            4.125,
+            0.125,
+            4.5,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            4.125,
+            0.125,
+            5.375,
+            0.5
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            4.125,
+            0.125,
+            5.375,
+            0.5
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Paper feed throat",
+      "from": [
+        3.87,
+        7.5,
+        11.12
+      ],
+      "to": [
+        12.13,
+        7.74,
+        13.24
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.125,
+            2.125,
+            6.875,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            6.125,
+            2.125,
+            6.875,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            6.125,
+            2.125,
+            6.375,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            6.125,
+            2.125,
+            6.375,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            6.125,
+            2.125,
+            6.875,
+            2.375
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            6.125,
+            2.125,
+            6.875,
+            2.375
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Front paper feed lip",
+      "from": [
+        3.54,
+        7.69,
+        10.91
+      ],
+      "to": [
+        12.46,
+        7.96,
+        11.38
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.125,
+            0.125,
+            8.875,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            8.125,
+            0.125,
+            8.875,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            8.125,
+            0.125,
+            8.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            8.125,
+            0.125,
+            8.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            8.125,
+            0.125,
+            8.875,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            8.125,
+            0.125,
+            8.875,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Rear paper hinge saddle",
+      "from": [
+        3.75,
+        7.56,
+        12.69
+      ],
+      "to": [
+        12.25,
+        8.04,
+        13.48
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.125,
+            0.125,
+            4.875,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            4.125,
+            0.125,
+            4.875,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            4.125,
+            0.125,
+            4.875,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            4.125,
+            0.125,
+            4.875,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Paper guide left slider",
+      "from": [
+        11.51,
+        7.78,
+        11.09
+      ],
+      "to": [
+        12.04,
+        8.33,
+        12.81
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Paper guide right slider",
+      "from": [
+        3.96,
+        7.78,
+        11.09
+      ],
+      "to": [
+        4.49,
+        8.33,
+        12.81
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Rack outer telescopic panel",
+      "from": [
+        3.72,
+        7.68,
+        12.48
+      ],
+      "to": [
+        12.28,
+        11.86,
+        13.07
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.125,
+            0.125,
+            6.875,
+            0.5
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            6.125,
+            0.125,
+            6.875,
+            0.5
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            6.125,
+            0.125,
+            6.25,
+            0.5
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            6.125,
+            0.125,
+            6.25,
+            0.5
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            6.125,
+            0.125,
+            6.875,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            6.125,
+            0.125,
+            6.875,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          7.35,
+          11.73
+        ],
+        "axis": "x",
+        "angle": 22.5,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Rack inner telescopic panel",
+      "from": [
+        4.37,
+        11.48,
+        12.59
+      ],
+      "to": [
+        11.63,
+        13.28,
+        13.02
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.125,
+            0.125,
+            8.75,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            8.125,
+            0.125,
+            8.75,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            8.125,
+            0.125,
+            8.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            8.125,
+            0.125,
+            8.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            8.125,
+            0.125,
+            8.75,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            8.125,
+            0.125,
+            8.75,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          7.35,
+          11.73
+        ],
+        "axis": "x",
+        "angle": 22.5,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Rack leading slot trim",
+      "from": [
+        4.12,
+        11.02,
+        12.37
+      ],
+      "to": [
+        11.88,
+        11.4,
+        12.61
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.125,
+            0.125,
+            10.875,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            10.125,
+            0.125,
+            10.875,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            10.125,
+            0.125,
+            10.875,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            10.125,
+            0.125,
+            10.875,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          7.35,
+          11.73
+        ],
+        "axis": "x",
+        "angle": 22.5,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Right rack strengthening rib",
+      "from": [
+        4.11,
+        8.14,
+        13.02
+      ],
+      "to": [
+        4.53,
+        11.79,
+        13.38
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.5
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.5
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.5
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.5
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          7.35,
+          11.73
+        ],
+        "axis": "x",
+        "angle": 22.5,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Left rack strengthening rib",
+      "from": [
+        11.48,
+        8.14,
+        13.02
+      ],
+      "to": [
+        11.9,
+        11.79,
+        13.38
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.5
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.5
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.5
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.5
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          7.35,
+          11.73
+        ],
+        "axis": "x",
+        "angle": 22.5,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Back of paper stock",
+      "from": [
+        4.78,
+        7.82,
+        12.07
+      ],
+      "to": [
+        11.22,
+        12.18,
+        12.49
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.125,
+            2.125,
+            10.75,
+            2.5
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            10.125,
+            2.125,
+            10.75,
+            2.5
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            10.125,
+            2.125,
+            10.25,
+            2.5
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            10.125,
+            2.125,
+            10.25,
+            2.5
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            10.125,
+            2.125,
+            10.75,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            10.125,
+            2.125,
+            10.75,
+            2.25
+          ],
+          "texture": "#machine"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          7.35,
+          11.73
+        ],
+        "axis": "x",
+        "angle": 22.5,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Paper stock layer rear",
+      "from": [
+        4.67,
+        7.89,
+        11.96
+      ],
+      "to": [
+        11.33,
+        12.0,
+        12.1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            14.125,
+            0.125,
+            14.75,
+            0.5
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            14.125,
+            0.125,
+            14.75,
+            0.5
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            14.125,
+            0.125,
+            14.25,
+            0.5
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            14.125,
+            0.125,
+            14.25,
+            0.5
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            14.125,
+            0.125,
+            14.75,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            14.125,
+            0.125,
+            14.75,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          7.35,
+          11.73
+        ],
+        "axis": "x",
+        "angle": 22.5,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Loaded paper front sheet",
+      "from": [
+        4.61,
+        7.91,
+        11.83
+      ],
+      "to": [
+        11.39,
+        11.78,
+        12.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.125,
+            2.125,
+            4.75,
+            2.5
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            4.125,
+            2.125,
+            4.75,
+            2.5
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            4.125,
+            2.125,
+            4.25,
+            2.5
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            4.125,
+            2.125,
+            4.25,
+            2.5
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            4.125,
+            2.125,
+            4.75,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            4.125,
+            2.125,
+            4.75,
+            2.25
+          ],
+          "texture": "#machine"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          7.35,
+          11.73
+        ],
+        "axis": "x",
+        "angle": 22.5,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Operator pad pocket",
+      "from": [
+        1.84,
+        6.63,
+        4.57
+      ],
+      "to": [
+        5.68,
+        7.38,
+        6.26
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.125,
+            4.125,
+            0.5,
+            4.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            0.125,
+            4.125,
+            0.5,
+            4.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            0.125,
+            4.125,
+            0.25,
+            4.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            0.125,
+            4.125,
+            0.25,
+            4.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            0.125,
+            4.125,
+            0.5,
+            4.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            0.125,
+            4.125,
+            0.5,
+            4.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Panel outer slope step",
+      "from": [
+        1.95,
+        7.12,
+        4.77
+      ],
+      "to": [
+        5.57,
+        7.57,
+        5.98
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.125,
+            0.125,
+            4.5,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            4.125,
+            0.125,
+            4.5,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            4.125,
+            0.125,
+            4.5,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            4.125,
+            0.125,
+            4.5,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Power button seat",
+      "from": [
+        2.29,
+        7.53,
+        4.96
+      ],
+      "to": [
+        3.35,
+        7.73,
+        5.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.125,
+            2.125,
+            6.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            6.125,
+            2.125,
+            6.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            6.125,
+            2.125,
+            6.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            6.125,
+            2.125,
+            6.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            6.125,
+            2.125,
+            6.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            6.125,
+            2.125,
+            6.25,
+            2.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Power button top",
+      "from": [
+        2.43,
+        7.72,
+        5.09
+      ],
+      "to": [
+        3.2,
+        7.82,
+        5.57
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.125,
+            2.125,
+            0.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            0.125,
+            2.125,
+            0.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            0.125,
+            2.125,
+            0.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            0.125,
+            2.125,
+            0.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            0.125,
+            2.125,
+            0.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            0.125,
+            2.125,
+            0.25,
+            2.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Power status dot",
+      "from": [
+        2.62,
+        7.81,
+        5.2
+      ],
+      "to": [
+        2.98,
+        7.855,
+        5.39
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.125,
+            2.125,
+            12.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            12.125,
+            2.125,
+            12.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            12.125,
+            2.125,
+            12.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            12.125,
+            2.125,
+            12.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            12.125,
+            2.125,
+            12.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            12.125,
+            2.125,
+            12.25,
+            2.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Resume button",
+      "from": [
+        3.64,
+        7.54,
+        5.13
+      ],
+      "to": [
+        4.18,
+        7.66,
+        5.55
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Ink status strip",
+      "from": [
+        4.48,
+        7.53,
+        5.1
+      ],
+      "to": [
+        5.25,
+        7.62,
+        5.58
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.125,
+            2.125,
+            6.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            6.125,
+            2.125,
+            6.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            6.125,
+            2.125,
+            6.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            6.125,
+            2.125,
+            6.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            6.125,
+            2.125,
+            6.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            6.125,
+            2.125,
+            6.25,
+            2.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Status indicator inset",
+      "from": [
+        4.75,
+        7.62,
+        5.22
+      ],
+      "to": [
+        5.08,
+        7.655,
+        5.44
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.125,
+            2.125,
+            12.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            12.125,
+            2.125,
+            12.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            12.125,
+            2.125,
+            12.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            12.125,
+            2.125,
+            12.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            12.125,
+            2.125,
+            12.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            12.125,
+            2.125,
+            12.25,
+            2.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Front printer badge relief",
+      "from": [
+        9.73,
+        5.42,
+        4.18
+      ],
+      "to": [
+        12.37,
+        5.69,
+        4.24
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.125,
+            0.125,
+            10.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            10.125,
+            0.125,
+            10.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            10.125,
+            0.125,
+            10.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            10.125,
+            0.125,
+            10.375,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Rear I/O service inset",
+      "from": [
+        1.93,
+        2.16,
+        15.25
+      ],
+      "to": [
+        6.72,
+        4.54,
+        15.56
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.125,
+            4.125,
+            0.5,
+            4.375
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            0.125,
+            4.125,
+            0.5,
+            4.375
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            0.125,
+            4.125,
+            0.25,
+            4.375
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            0.125,
+            4.125,
+            0.25,
+            4.375
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            0.125,
+            4.125,
+            0.5,
+            4.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            0.125,
+            4.125,
+            0.5,
+            4.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Rear power inlet rim",
+      "from": [
+        2.54,
+        2.73,
+        15.5
+      ],
+      "to": [
+        4.19,
+        3.8,
+        15.68
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Rear power inlet black slot",
+      "from": [
+        2.78,
+        2.92,
+        15.66
+      ],
+      "to": [
+        3.98,
+        3.57,
+        15.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.125,
+            0.125,
+            2.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            2.125,
+            0.125,
+            2.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            2.125,
+            0.125,
+            2.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            2.125,
+            0.125,
+            2.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            2.125,
+            0.125,
+            2.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            2.125,
+            0.125,
+            2.25,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Rear data socket",
+      "from": [
+        4.59,
+        2.87,
+        15.52
+      ],
+      "to": [
+        5.97,
+        3.57,
+        15.69
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Rear upper maintenance panel",
+      "from": [
+        7.48,
+        2.22,
+        15.27
+      ],
+      "to": [
+        14.04,
+        6.44,
+        15.61
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.125,
+            0.125,
+            4.75,
+            0.5
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            4.125,
+            0.125,
+            4.75,
+            0.5
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.5
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.5
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            4.125,
+            0.125,
+            4.75,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            4.125,
+            0.125,
+            4.75,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Rear maintenance latch",
+      "from": [
+        10.19,
+        5.64,
+        15.56
+      ],
+      "to": [
+        11.33,
+        6.07,
+        15.82
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Side intake well",
+      "from": [
+        0.31,
+        2.55,
+        8.27
+      ],
+      "to": [
+        0.62,
+        4.62,
+        13.14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.125,
+            2.125,
+            6.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            6.125,
+            2.125,
+            6.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            6.125,
+            2.125,
+            6.5,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            6.125,
+            2.125,
+            6.5,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            6.125,
+            2.125,
+            6.25,
+            2.5
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            6.125,
+            2.125,
+            6.25,
+            2.5
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Side intake rear rail",
+      "from": [
+        0.26,
+        2.59,
+        12.85
+      ],
+      "to": [
+        0.61,
+        4.57,
+        13.26
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Side cooling rib 0",
+      "from": [
+        0.21,
+        2.74,
+        8.45
+      ],
+      "to": [
+        0.44,
+        4.41,
+        8.819999999999999
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Side cooling rib 1",
+      "from": [
+        0.21,
+        2.74,
+        9.389999999999999
+      ],
+      "to": [
+        0.44,
+        4.41,
+        9.759999999999998
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Side cooling rib 2",
+      "from": [
+        0.21,
+        2.74,
+        10.329999999999998
+      ],
+      "to": [
+        0.44,
+        4.41,
+        10.699999999999998
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Side cooling rib 3",
+      "from": [
+        0.21,
+        2.74,
+        11.27
+      ],
+      "to": [
+        0.44,
+        4.41,
+        11.639999999999999
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Side cooling rib 4",
+      "from": [
+        0.21,
+        2.74,
+        12.209999999999999
+      ],
+      "to": [
+        0.44,
+        4.41,
+        12.579999999999998
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    }
+  ]
+}

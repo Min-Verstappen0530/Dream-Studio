@@ -39,11 +39,11 @@ final class CameraPreferences {
     }
 
     int samples() { return apertureSamples; }
-    void setSamples(int value) { apertureSamples = Math.clamp(value,MIN_SAMPLES,MAX_SAMPLES); }
-    static int availableProcessors() { return Math.clamp(Runtime.getRuntime().availableProcessors(),1,32767); }
+    void setSamples(int value) { apertureSamples = CameraMath.clamp(value,MIN_SAMPLES,MAX_SAMPLES); }
+    static int availableProcessors() { return CameraMath.clamp(Runtime.getRuntime().availableProcessors(),1,32767); }
     int workers() { return allCores ? availableProcessors() : Math.max(1,availableProcessors()-1); }
     int previewThreadLimit() { return Math.min(previewThreadLimit,availableProcessors()); }
-    void setPreviewThreadLimit(int limit) { previewThreadLimit = Math.clamp(limit,0,availableProcessors()); }
+    void setPreviewThreadLimit(int limit) { previewThreadLimit = CameraMath.clamp(limit,0,availableProcessors()); }
     int previewWorkers() {
         int limit = previewThreadLimit();
         return limit == 0 ? Math.max(1,availableProcessors()/4) : limit;

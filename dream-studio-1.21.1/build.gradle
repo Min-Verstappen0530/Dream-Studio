@@ -2,25 +2,205 @@ plugins {
     id 'fabric-loom' version '1.15.5'
 }
 
-version = '1.0.2'
+version = '2.0.1'
 group = 'dev.physicalcamera'
 
 def javaRtx = providers.gradleProperty('javaRtx').map { it.toBoolean() }.orElse(false).get()
-base.archivesName = javaRtx ? 'dream-studio-for-java-rtx' : 'dream-studio-for-1.21.1'
+def gameVersion = providers.gradleProperty('gameVersion').orElse('1.21.1').get()
+def targets = [
+    '1.20': [java: 17, api: '0.83.0+1.20'],
+    '1.20.1': [java: 17, api: '0.92.12+1.20.1'],
+    '1.20.2': [java: 17, api: '0.91.6+1.20.2'],
+    '1.20.3': [java: 17, api: '0.91.1+1.20.3'],
+    '1.20.4': [java: 17, api: '0.97.3+1.20.4'],
+    '1.20.5': [java: 21, api: '0.97.8+1.20.5'],
+    '1.20.6': [java: 21, api: '0.100.8+1.20.6'],
+    '1.21': [java: 21, api: '0.102.0+1.21'],
+    '1.21.1': [java: 21, api: '0.116.10+1.21.1'],
+    '1.21.2': [java: 21, api: '0.106.1+1.21.2'],
+    '1.21.3': [java: 21, api: '0.114.1+1.21.3'],
+    '1.21.4': [java: 21, api: '0.119.4+1.21.4'],
+    '1.21.5': [java: 21, api: '0.128.2+1.21.5'],
+    '1.21.6': [java: 21, api: '0.128.2+1.21.6'],
+    '1.21.7': [java: 21, api: '0.129.0+1.21.7'],
+    '1.21.8': [java: 21, api: '0.136.1+1.21.8'],
+    '1.21.9': [java: 21, api: '0.134.1+1.21.9'],
+    '1.21.10': [java: 21, api: '0.138.4+1.21.10'],
+    '1.21.11': [java: 21, api: '0.141.6+1.21.11']
+]
+def target = targets[gameVersion]
+if (target == null || (javaRtx && gameVersion != '1.21.1')) {
+    throw new GradleException("Unsupported build target: ${gameVersion}, Java RTX=${javaRtx}")
+}
+def isLegacy = target.java == 17
+def hasRecipeViewers = gameVersion in ['1.20.1', '1.21.1']
+def pre121 = gameVersion.startsWith('1.20')
+def transitional = gameVersion in ['1.20.5', '1.20.6']
+def usesUpdatedCuboidModels = gameVersion == '1.21.11'
+def usesDeferredEntities = gameVersion in ['1.21.9', '1.21.10'] || usesUpdatedCuboidModels
+def usesGuiRenderState = gameVersion in ['1.21.6', '1.21.7', '1.21.8'] || usesDeferredEntities
+def usesGpuTargets = gameVersion == '1.21.5' || usesGuiRenderState
+def usesItemModelDefinitions = gameVersion == '1.21.4' || usesGpuTargets
+def usesRenderState = gameVersion in ['1.21.2', '1.21.3'] || usesItemModelDefinitions
+base.archivesName = javaRtx ? 'dream-studio-for-java-rtx' : "dream-studio-for-${gameVersion}"
+
+if (isLegacy) {
+    def overrides = file('src/mc1201/java')
+    def usesNewMenus = gameVersion in ['1.20.2', '1.20.3', '1.20.4']
+    def menuOverrides = usesNewMenus ? file('src/mc1202/java') : null
+    def sharedScreens = usesNewMenus ? [
+        'dev/physicalcamera/AssemblyScreen.java',
+        'dev/physicalcamera/CncScreen.java',
+        'dev/physicalcamera/OpticalWorkbenchScreen.java'
+    ] : []
+    def portSources = tasks.register('prepareLegacySources', Sync) {
+        inputs.property('gameVersion', gameVersion)
+        if (usesNewMenus) from(menuOverrides)
+        from(overrides) {
+            exclude { details -> sharedScreens.contains(details.path) ||
+                    (usesNewMenus && new File(menuOverrides, details.path).isFile()) }
+        }
+        from('src/main/java') {
+            exclude { details -> (usesNewMenus && new File(menuOverrides, details.path).isFile()) ||
+                    (!sharedScreens.contains(details.path) && new File(overrides, details.path).isFile()) }
+        }
+        if (!hasRecipeViewers) {
+            exclude 'dev/physicalcamera/DreamStudioJei.java', 'dev/physicalcamera/DreamStudioRei.java'
+        }
+        into layout.buildDirectory.dir('generated/mc1201/java')
+    }
+    sourceSets.main.java.setSrcDirs([])
+    sourceSets.main.java.srcDir(portSources)
+} else if (transitional || usesRenderState) {
+    def portName = transitional ? 'mc1205' : 'mc1212'
+    def layers = [portName]
+    if (usesItemModelDefinitions) layers.add(0, 'mc1214')
+    if (usesGpuTargets) layers.add(0, 'mc1215')
+    if (usesGuiRenderState) layers.add(0, 'mc1216')
+    if (usesDeferredEntities) layers.add(0, 'mc1219')
+    if (usesUpdatedCuboidModels) layers.add(0, 'mc12111')
+    def inputsByPriority = layers.collect { file("src/${it}/java") } + [file('src/main/java')]
+    def portSources = tasks.register('prepareVersionSources', Sync) {
+        inputsByPriority.eachWithIndex { source, index ->
+            from(source) {
+                exclude { entry -> inputsByPriority.take(index).any { new File(it, entry.path).isFile() } }
+            }
+        }
+        exclude 'dev/physicalcamera/DreamStudioJei.java', 'dev/physicalcamera/DreamStudioRei.java'
+        exclude 'dev/physicalcamera/HeldCameraBuffers.java', 'dev/physicalcamera/HeldVertexUpload.java'
+        if (usesGpuTargets) exclude 'dev/physicalcamera/mixin/HdInventoryItemModelMixin.java',
+                'dev/physicalcamera/mixin/HdLensGlassRendererMixin.java', 'dev/physicalcamera/mixin/RemixItemRendererMixin.java'
+        into layout.buildDirectory.dir("generated/${layers.first()}/java")
+    }
+    sourceSets.main.java.setSrcDirs([])
+    sourceSets.main.java.srcDir(portSources)
+} else if (!hasRecipeViewers) {
+    sourceSets.main.java.exclude 'dev/physicalcamera/DreamStudioJei.java', 'dev/physicalcamera/DreamStudioRei.java'
+}
 
 tasks.named('processResources') {
     inputs.property('javaRtx', javaRtx)
+    inputs.property('gameVersion', gameVersion)
     exclude 'assets/physical_camera/items/**', 'assets/physical_camera/shaders/core/viewfinder_copy.fsh'
+    if (isLegacy) exclude 'data/physical_camera/painting_variant/**'
+    if (pre121) {
+        eachFile { entry ->
+            entry.path = entry.path
+                    .replaceFirst('^data/physical_camera/recipe/', 'data/physical_camera/recipes/')
+                    .replaceFirst('^data/physical_camera/loot_table/', 'data/physical_camera/loot_tables/')
+                    .replaceFirst('^data/physical_camera/advancement/', 'data/physical_camera/advancements/')
+        }
+    }
     doLast {
         def metadata = destinationDir.toPath().resolve('fabric.mod.json').toFile()
         def mod = new groovy.json.JsonSlurper().parse(metadata, 'UTF-8')
         def mixinFile = destinationDir.toPath().resolve('physical_camera.mixins.json').toFile()
         def mixins = new groovy.json.JsonSlurper().parse(mixinFile, 'UTF-8')
+        mod.depends.minecraft = gameVersion
+        mod.depends.java = ">=${target.java}"
+        mod.depends['fabric-api'] = ">=${target.api}"
+        mixins.compatibilityLevel = "JAVA_${target.java}"
+        if (usesRenderState) mixins.client.add('PlayerCameraStateMixin')
+        if (usesItemModelDefinitions) {
+            if (!usesDeferredEntities) mixins.client.add('CameraEquipmentRenderStateMixin')
+            if (usesUpdatedCuboidModels) {
+                mixins.client.add('BlockModelWrapperAccess')
+                mixins.client.remove('Z8ModelRotationMixin')
+            }
+            if (usesGpuTargets) {
+                mixins.client.remove('HdLensGlassRendererMixin')
+                mixins.mixins = (mixins.mixins ?: []) + ['PhotoPaintingAccess']
+            } else {
+                mixins.client.add('HdInventoryItemModelMixin')
+            }
+            def assets = destinationDir.toPath().resolve('assets/physical_camera')
+            def itemDefinitions = assets.resolve('items').toFile()
+            itemDefinitions.mkdirs()
+            fileTree(assets.resolve('models/item')).matching { include '*.json' }.each { file ->
+                def name = file.name - '.json'
+                def model = new groovy.json.JsonSlurper().parse(file, 'UTF-8')
+                def definition = [type: 'minecraft:model', model: "physical_camera:item/${name}"]
+                if (model.overrides) {
+                    definition = [
+                        type: 'minecraft:range_dispatch',
+                        property: 'minecraft:custom_model_data',
+                        index: 0,
+                        fallback: definition,
+                        entries: model.overrides.collect { override -> [
+                            threshold: override.predicate.custom_model_data,
+                            model: [type: 'minecraft:model', model: override.model]
+                        ] }
+                    ]
+                }
+                new File(itemDefinitions, file.name).setText(
+                        groovy.json.JsonOutput.toJson([model: definition]) + '\n', 'UTF-8')
+            }
+        }
+        if (!hasRecipeViewers) {
+            mod.entrypoints.remove('jei_mod_plugin')
+            mod.entrypoints.remove('rei_client')
+        }
+        if (gameVersion != '1.21.1') mod.remove('suggests')
+        if (isLegacy) {
+            mixins.mixins = ['SimpleContainerAccess']
+            fileTree(destinationDir).matching { include 'data/physical_camera/recipes/**/*.json' }.each { file ->
+                def data = new groovy.json.JsonSlurper().parse(file, 'UTF-8')
+                if (data.result instanceof Map && data.result.containsKey('id')) {
+                    data.result.item = data.result.remove('id')
+                    file.setText(groovy.json.JsonOutput.toJson(data) + '\n', 'UTF-8')
+                }
+            }
+            fileTree(destinationDir).matching { include 'data/physical_camera/advancements/**/*.json' }.each { file ->
+                def data = new groovy.json.JsonSlurper().parse(file, 'UTF-8')
+                data.criteria?.values()?.each { criterion ->
+                    if (criterion.trigger == 'minecraft:inventory_changed') {
+                        criterion.conditions?.items?.each { predicate ->
+                            if (predicate.items instanceof String) predicate.items = [predicate.items]
+                        }
+                    }
+                }
+                file.setText(groovy.json.JsonOutput.toJson(data) + '\n', 'UTF-8')
+            }
+        }
+        if (usesRenderState) {
+            fileTree(destinationDir).matching { include 'data/physical_camera/recipe/**/*.json' }.each { file ->
+                def recipe = new groovy.json.JsonSlurper().parse(file, 'UTF-8')
+                if (recipe.key instanceof Map) {
+                    recipe.key.replaceAll { symbol, ingredient ->
+                        if (ingredient instanceof Map && ingredient.containsKey('item')) return ingredient.item
+                        if (ingredient instanceof Map && ingredient.containsKey('tag')) return "#${ingredient.tag}"
+                        return ingredient
+                    }
+                    file.setText(groovy.json.JsonOutput.toJson(recipe) + '\n', 'UTF-8')
+                }
+            }
+        }
         if (javaRtx) {
             mod.depends['rtx-remix-renderer'] = '0.1.1-202611060211-7d2ba9f'
             mod.breaks = [iris: '*', sodium: '*']
             mod.remove('suggests')
             mixins.client.remove('Z8IrisHandPassMixin')
+            mixins.client.remove('IrisRayWorkstationLightingMixin')
             mixins.client.addAll(['RemixFrameMixin', 'RemixColourMixin',
                     'RemixItemRendererMixin', 'RemixCameraVerticesMixin', 'RemixCameraShellMixin'])
         } else {
@@ -31,6 +211,14 @@ tasks.named('processResources') {
         }.each { file ->
             def model = new groovy.json.JsonSlurper().parse(file, 'UTF-8')
             boolean changed = false
+            if (gameVersion in ['1.20.1', '1.21.1']) {
+                // Attach the same inventory sprites used by the display-context selector on 26.3.
+                def sprite = 'lens_icon_' + (file.name - '.json')
+                if (destinationDir.toPath().resolve("assets/physical_camera/textures/item/${sprite}.png").toFile().isFile()) {
+                    model.textures.dream_studio_hd_icon = "physical_camera:item/${sprite}"
+                    changed = true
+                }
+            }
             model.elements?.each { element ->
                 def rotation = element.rotation
                 if (rotation != null && !(rotation.angle == 0 || rotation.angle.abs() in [22.5, 45])) {
@@ -45,17 +233,36 @@ tasks.named('processResources') {
     }
 }
 
+repositories {
+    maven { url = 'https://api.modrinth.com/maven' }
+    maven { url = 'https://maven.blamejared.com' }
+    maven { url = 'https://maven.shedaniel.me' }
+    maven { url = 'https://maven.architectury.dev' }
+}
+
 dependencies {
-    minecraft 'com.mojang:minecraft:1.21.1'
+    if (gameVersion == '1.20.1') {
+        compileOnly (findProperty('basicMathJar') ? files(property('basicMathJar')) : 'me.shedaniel.cloth:basic-math:0.6.1')
+        modCompileOnly (findProperty('jeiJar') ? files(property('jeiJar')) : 'maven.modrinth:jei:WZJ35YxL')
+        modCompileOnly (findProperty('reiJar') ? files(property('reiJar')) : 'maven.modrinth:rei:nYcMSS03')
+        modCompileOnly (findProperty('architecturyJar') ? files(property('architecturyJar')) : 'maven.modrinth:architectury-api:WbL7MStR')
+    } else if (gameVersion == '1.21.1') {
+        compileOnly (findProperty('basicMathJar') ? files(property('basicMathJar')) : 'me.shedaniel.cloth:basic-math:0.6.1')
+        compileOnly (findProperty('jeiJar') ? files(property('jeiJar')) : 'mezz.jei:jei-1.21.1-common-api:19.76.1.481')
+        modCompileOnly (findProperty('reiJar') ? files(property('reiJar')) : 'me.shedaniel:RoughlyEnoughItems-fabric:16.0.799')
+        modCompileOnly (findProperty('architecturyJar') ? files(property('architecturyJar')) : 'dev.architectury:architectury-fabric:13.0.12')
+    }
+    minecraft "com.mojang:minecraft:${gameVersion}"
     mappings loom.officialMojangMappings()
     modImplementation 'net.fabricmc:fabric-loader:0.16.5'
-    modImplementation 'net.fabricmc.fabric-api:fabric-api:0.116.10+1.21.1'
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${target.api}"
     compileOnly 'io.github.llamalad7:mixinextras-common:0.4.1'
 }
 
 tasks.withType(JavaCompile).configureEach {
-    options.release = 21
+    options.release = target.java
     options.encoding = 'UTF-8'
+    if (isLegacy) options.compilerArgs.addAll(['-Xmaxerrs', '1000'])
 }
 
 tasks.register('cameraCheck', JavaExec) {

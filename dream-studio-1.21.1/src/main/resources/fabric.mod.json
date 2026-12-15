@@ -1,15 +1,17 @@
 {
   "schemaVersion": 1,
   "id": "physical_camera",
-  "version": "1.0.2",
+  "version": "2.0.1",
   "name": "梦幻摄影 / Dream Studio",
-  "description": "Take photos in Minecraft. Set exposure and focus, simulate how a lens and sensor form an image, and save editable DNG RAW files.",
+  "description": "Take photos in Minecraft. Set exposure and focus, simulate how a lens and sensor form an image, and save editable DNG RAW files.\n\nDream Studio is an independent, unofficial Minecraft mod. Nikon, Hasselblad, Mojang, Microsoft, NVIDIA, and other referenced brand owners have not authorized, sponsored, or endorsed this project. Under the applicable Minecraft terms, selling, paid downloads, and direct monetization of this mod are prohibited. To the extent permitted by applicable law, the original author assumes no liability for third-party modifications or the distribution of those modified versions. See DISCLAIMER.md in the JAR for the full notice.",
   "icon": "assets/physical_camera/icon.png",
   "environment": "*",
   "mixins": [
     "physical_camera.mixins.json"
   ],
   "entrypoints": {
+    "jei_mod_plugin": ["dev.physicalcamera.DreamStudioJei"],
+    "rei_client": ["dev.physicalcamera.DreamStudioRei"],
     "main": [
       "dev.physicalcamera.CameraEquipment"
     ],

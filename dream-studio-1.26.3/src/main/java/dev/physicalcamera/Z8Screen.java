@@ -19,6 +19,8 @@ import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.FontDescription;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
@@ -37,10 +39,40 @@ final class Z8Screen extends Screen {
     private static final int UI_HEIGHT = 204;
     private static final int MAX_FOCUS_RANGE = 512;
     private static final double FINITE_FOCUS_RAIL = .985;
-    private static final long LIFT_NANOS = 240_000_000L;
     private static final Identifier PLAYBACK = Identifier.fromNamespaceAndPath("physical_camera", "z8_playback");
     private static final List<String> COMPENSATIONS = labels(19,i -> evLabel((i-9)/3.0));
     private static final List<String> FORMATS = labels(PhotoFormat.values().length,i -> PhotoFormat.values()[i].label);
+
+    private static final FontDescription Z8_FONT = new FontDescription.Resource(Identifier.fromNamespaceAndPath("physical_camera","z8_readout"));
+    private static final FontDescription Z8_BOLD_FONT = new FontDescription.Resource(
+            Identifier.fromNamespaceAndPath("physical_camera","z8_readout_bold"));
+
+    private enum Page { LIVE, QUICK }
+
+    private static final IEntry[] I_MENU = IEntry.values();
+
+    private enum IEntry {
+        PICTURE("PC","--"), WB("WB","--"), QUALITY("QUAL",Parameter.FORMAT), SIZE("SIZE",Parameter.SIZE),
+        AF_AREA("AF","--"), FOCUS("",Parameter.FOCUS), TONE("TONE","SDR"), VR("VR","--"),
+        BANK("BANK","--"), CUSTOM("CUSTOM","f2"), AIR("AIR","--"), CARD("CARD","--");
+
+        final String mark, fixedValue;
+        final Parameter parameter;
+
+        IEntry(String mark, String value) {
+            this(mark,value,null);
+        }
+
+        IEntry(String mark, Parameter parameter) {
+            this(mark,"",parameter);
+        }
+
+        IEntry(String mark, String value, Parameter parameter) {
+            this.mark = mark;
+            this.fixedValue = value;
+            this.parameter = parameter;
+        }
+    }
 
     enum Parameter {
         MODE, SHUTTER, APERTURE, ISO, FOCUS, DISTANCE, METER, FOCAL, COMPENSATION, GRID, LEVEL, SIZE, FORMAT;
@@ -81,8 +113,10 @@ final class Z8Screen extends Screen {
     private final Z8Settings settings;
     private final Z8FrameBuffer frame = new Z8FrameBuffer();
     private boolean evf;
-    private long liftStart = System.nanoTime();
     private Parameter openList;
+    private Page page = Page.LIVE;
+    private long iOpened;
+    private int quickSelection, choiceIndex;
     private boolean draggingView, draggingZoom, draggingFocus, movedView;
     private double pressX, pressY, focusU = .5, focusV = .5;
     private int scroll, statusTicks;
@@ -95,6 +129,12 @@ final class Z8Screen extends Screen {
     private ToneHistogram photoHistogram;
     private int photoIndex, playbackWidth, playbackHeight, lastCount;
     private boolean rawPlayback;
+    private int albumTicket, albumCount;
+    private boolean albumLoading, albumError;
+    private final InspectionCrop liveCrop = new InspectionCrop(), photoCrop = new InspectionCrop();
+    private Z8RearButton pressedRear, flashedRear;
+    private long flashUntil;
+    private boolean confirmDelete;
 
     Z8Screen(CameraClient controller, Z8Settings settings, boolean evf) {
         super(Component.translatable(settings.mediumFormat() ? "item.physical_camera.hasselblad_x2d_ii" : "item.physical_camera.nikon_z8"));
@@ -104,11 +144,12 @@ final class Z8Screen extends Screen {
         lastCount = controller.photos().size();
     }
 
-    boolean monitor() { return !evf; }
+    boolean viewing() { return minecraft.options.getCameraType().isFirstPerson(); }
+    boolean monitor() { return !evf || lift() < 1; }
 
 
     private boolean hasLens() { return CameraClient.heldCamera(minecraft) > 0; }
-    double projectionHalfTan(double aspect) { return hasLens() ? settings.photoSize.viewportHalfTan(settings.projectionFocal(),aspect) : 0; }
+    double projectionHalfTan(double aspect) { return viewing() && hasLens() ? settings.photoSize.viewportHalfTan(settings.projectionFocal(),aspect) : 0; }
     private Z8Settings.Exposure exposure() {
         frame.prepareMeter();
         boolean attached = hasLens();
@@ -118,10 +159,7 @@ final class Z8Screen extends Screen {
         return result;
     }
 
-    float lift() {
-        float t = Math.clamp((System.nanoTime()-liftStart)/(float)LIFT_NANOS,0,1);
-        return t*t*(3-2*t);
-    }
+    float lift() { return PlayerCameraPose.lift(); }
 
     @Override public boolean isPauseScreen() { return false; }
     @Override public boolean isInGameUi() { return true; }
@@ -129,27 +167,36 @@ final class Z8Screen extends Screen {
 
     @Override public void added() {
         super.added();
+        PlayerCameraPose.aim(true);
         oldCameraType = minecraft.options.getCameraType();
-        minecraft.options.setCameraType(CameraType.FIRST_PERSON);
-        restoreHud = !minecraft.gui.hud.isHidden();
+        restoreHud = !CameraPlatform.hudHidden(minecraft);
         if (restoreHud) {
-            minecraft.gui.hud.toggle();
+            CameraPlatform.toggleHud(minecraft);
+        }
+        if (playback) {
+            if (controller.usesWorldAlbum()) requestAlbum(photoIndex);
+            else loadPhoto();
         }
     }
 
     @Override public void removed() {
+        updateMovement(false);
+        pressedRear = flashedRear = null;
+        confirmDelete = false;
+        PlayerCameraPose.aim(false);
         clearPhoto();
         awaitingLight = false;
         controller.cancelPendingFrame();
         frame.close();
-        if (restoreHud && minecraft.gui.hud.isHidden()) {
-            minecraft.gui.hud.toggle();
+        if (restoreHud && CameraPlatform.hudHidden(minecraft)) {
+            CameraPlatform.toggleHud(minecraft);
         }
         minecraft.options.setCameraType(oldCameraType);
         super.removed();
     }
 
     void worldRendered(RenderTarget target, double halfTan, float farMetres, boolean nativePhoto) {
+        if (!viewing()) return;
         if (!nativePhoto && !playback && !controller.busy()) {
             frame.copy(target,halfTan,farMetres,minecraft,hasLens() ? settings.projectionFocal() : 0,settings.photoSize,monitor() ? 768 : 1152);
         }
@@ -160,10 +207,17 @@ final class Z8Screen extends Screen {
 
 
     @Override public void tick() {
+        updateMovement(allowMovement());
         if (minecraft.level == null || CameraClient.heldCamera(minecraft) < 0) {
             onClose();
             return;
         }
+        // From third person, show the player raising the rig before entering the optical view.
+        if (!viewing()) {
+            if (lift() < 1) return;
+            minecraft.options.setCameraType(CameraType.FIRST_PERSON);
+        }
+        if (settings.mediumFormat() && page != Page.LIVE) showPage(Page.LIVE);
         if (awaitingLight && !playback) {
             frame.prepareMeter();
             if (frame.hasMeterSample() || statusTicks == 0) {
@@ -177,7 +231,7 @@ final class Z8Screen extends Screen {
         int count = controller.photos().size();
         if (count > lastCount) {
             feedback(I18n.get("screen.physical_camera.viewfinder.saved"));
-            if (playback) {
+            if (playback && !controller.usesWorldAlbum()) {
                 photoIndex = count-1;
                 loadPhoto();
             }
@@ -186,14 +240,20 @@ final class Z8Screen extends Screen {
     }
 
     private View view() {
+        if (evf && !settings.mediumFormat()) {
+            double panelWidth = Math.min(width,4.0*height/3);
+            double contentHeight = panelWidth*2/3;
+            return new View(new Area((width-panelWidth)/2,(height-contentHeight)/2,panelWidth,contentHeight),306);
+        }
         if (evf) {
             double scale = Math.min(height/(double)UI_HEIGHT,width/272.0);
             double viewHeight = scale*UI_HEIGHT;
             return new View(new Area(0,(height-viewHeight)/2,width,viewHeight),(int)Math.round(width/scale));
         }
-        var camera = minecraft.gameRenderer.mainCamera();
+        var camera = CameraPlatform.camera(minecraft);
         float fov = ((Z8CameraFov)camera).physicalCamera$hudFov();
-        var glass = Z8Presentation.project(width,height,fov > 1 ? fov : 70,settings.photoSize.sensor());
+        boolean hdBody = CameraEquipment.isHdBody(CameraClient.heldCameraStack(minecraft));
+        var glass = Z8Presentation.project(width,height,fov > 1 ? fov : 70,settings.photoSize.sensor(),hdBody);
         var inset = new Area(glass.x()+1,glass.y()+1,glass.width()-2,glass.height()-2);
         return new View(inset,(int)Math.round(inset.width/(inset.height/UI_HEIGHT)));
     }
@@ -208,22 +268,23 @@ final class Z8Screen extends Screen {
     }
 
     private Area focalArea(int width) {
+        if (!settings.mediumFormat()) return slot(width,103,427,92,42);
         return readoutArea(width,.88,settings.mediumFormat() ? 19 : 34,width/24*5);
     }
 
     private List<Readout> readouts(int width, Z8Settings.Exposure exposure) {
         int unit = width/24;
         boolean lens = hasLens();
-        boolean medium = settings.mediumFormat();
+        if (!settings.mediumFormat()) return z8Readouts(width,exposure,lens);
         return List.of(
                 at(Parameter.MODE,settings.mode.toString(),.06,1,unit*2,width,true),
                 at(Parameter.FOCUS,lens ? settings.usesAutofocus() ? "AF-S" : "MF" : I18n.get("screen.physical_camera.viewfinder.body"),
-                        medium ? .20 : .29,1,unit*3,width,lens && settings.lens.supportsAutofocus()),
+                        .20,1,unit*3,width,lens && settings.lens.supportsAutofocus()),
                 at(Parameter.GRID,settings.grid ? "▦" : "⊞",.08,19,unit*3,width,true),
-                at(Parameter.SIZE,settings.photoSize.label,medium ? .52 : .83,medium ? 1 : 19,unit*8,width,true),
+                at(Parameter.SIZE,settings.photoSize.label,.52,1,unit*8,width,true),
                 at(Parameter.LEVEL,settings.horizon ? "⊕" : "⊖",.08,34,unit*3,width,true),
                 new Readout(Parameter.FOCAL,lens ? zoomLabel() : "-- mm",focalArea(width),lens && settings.lens.zoomable()),
-                at(Parameter.FORMAT,settings.photoFormat.label,.88,medium ? 1 : 49,unit*5,width,true),
+                at(Parameter.FORMAT,settings.photoFormat.label,.88,1,unit*5,width,true),
                 at(Parameter.DISTANCE,lens ? distanceLabel(settings.distance()) : "--",.50,UI_HEIGHT-38,unit*5,width,lens),
                 at(Parameter.METER,meterSymbol(),.066,UI_HEIGHT-15,unit*3,width,true),
                 at(Parameter.SHUTTER,Z8Settings.shutterLabel(exposure.seconds()),.223,UI_HEIGHT-15,unit*4,width,
@@ -235,12 +296,485 @@ final class Z8Screen extends Screen {
                 at(Parameter.ISO,(settings.autoIso ? "A " : "ISO ")+exposure.iso(),.75,UI_HEIGHT-15,unit*5,width,true));
     }
 
+    private static String ui(String key) {
+        return I18n.get("screen.physical_camera.z8."+key);
+    }
+
+    private static MutableComponent condensed(String value) {
+        return Component.literal(value).withStyle(style -> style.withFont(Z8_FONT));
+    }
+
+    // These rectangles use the photo monitor's 1024 × 680 reference canvas.
+    private static Area slot(int width, double x, double y, double w, double h) {
+        return new Area(x*width/1024,y*.3,w*width/1024,h*.3);
+    }
+
+    private static Area iButton(int width) { return slot(width,948,556,52,52); }
+    private static Area viewButton(int width) { return slot(width,28,60,54,31); }
+    private static Area iSet(int width) { return slot(width,870,646,130,28); }
+    private static Area iHelp(int width) { return slot(width,28,646,132,28); }
+
+    private static Area iCell(int width, int index) {
+        double columnWidth = 1024.0/6;
+        return slot(width,index%6*columnWidth,480+index/6*80,columnWidth,80);
+    }
+
+    private static String sizeMark(Z8PhotoSize size) {
+        return switch (size.sizeIndex()) {
+            case 0 -> "S";
+            case 1 -> "M";
+            default -> "L";
+        };
+    }
+
+    private static String qualityMark(PhotoFormat format) {
+        return format == PhotoFormat.BOTH ? "RAW+" : format.label;
+    }
+
+    private static String photoShutter(double seconds) {
+        return Z8Settings.shutterLabel(seconds).replace("s","\"");
+    }
+
+    private String photoFocus() {
+        return !hasLens() ? "" : settings.usesAutofocus() ? "AF-S" : "MF";
+    }
+
+    private List<Readout> z8Readouts(int width, Z8Settings.Exposure exp, boolean lens) {
+        boolean manual = settings.mode == Z8Settings.Mode.M;
+        return List.of(
+                new Readout(Parameter.MODE,settings.mode.name(),
+                        slot(width,28,0,62,52),true),
+                new Readout(Parameter.SHUTTER,photoShutter(exp.seconds()),slot(width,176,596,202,67),
+                        manual || settings.mode == Z8Settings.Mode.S),
+                new Readout(Parameter.APERTURE,lens ? Z8Settings.apertureLabel(exp.aperture()) : "F--",
+                        slot(width,390,596,150,66),lens && (manual || settings.mode == Z8Settings.Mode.A)),
+                new Readout(Parameter.ISO,Integer.toString(exp.iso()),slot(width,600,602,146,60),true),
+                new Readout(Parameter.COMPENSATION,evLabel(settings.compensationThirds/3.0),
+                        slot(width,550,412,374,53),!manual || settings.autoIso),
+                new Readout(Parameter.METER,meterLabel(),slot(width,23,592,49,48),true),
+                new Readout(Parameter.FOCUS,photoFocus(),slot(width,170,7,105,43),lens && settings.lens.supportsAutofocus()),
+                new Readout(Parameter.FOCAL,lens ? zoomLabel().replace(" ","") : "",focalArea(width),
+                        lens && settings.lens.zoomable()),
+                new Readout(Parameter.DISTANCE,lens ? distanceLabel(settings.distance()).replace(" ","") : "--",
+                        slot(width,441,465,155,25),lens),
+                new Readout(Parameter.SIZE,sizeMark(settings.photoSize),slot(width,812,2,44,44),true),
+                new Readout(Parameter.FORMAT,qualityMark(settings.photoFormat),slot(width,707,5,104,43),true),
+                new Readout(Parameter.GRID,onOff(settings.grid),slot(width,0,0,0,0),true),
+                new Readout(Parameter.LEVEL,onOff(settings.horizon),slot(width,0,0,0,0),true));
+    }
+
+    private static String onOff(boolean enabled) {
+        return I18n.get(enabled ? "options.on" : "options.off");
+    }
+
+    private String meterLabel() {
+        return I18n.get("screen.physical_camera.viewfinder."+settings.meter.name().toLowerCase(Locale.ROOT));
+    }
+
+    private static Readout readout(List<Readout> values, Parameter parameter) {
+        for (Readout value : values) {
+            if (value.parameter == parameter) return value;
+        }
+        return null;
+    }
+
+    private List<Readout> menuReadouts(List<Readout> values, int width) {
+        if (page != Page.QUICK || settings.mediumFormat()) return values;
+        var entries = I_MENU;
+        var result = new java.util.ArrayList<Readout>(3);
+        for (int i = 0; i < entries.length; i++) {
+            var value = readout(values,entries[i].parameter);
+            if (value != null) result.add(new Readout(value.parameter,value.label,iCell(width,i),value.enabled));
+        }
+        return result;
+    }
+
+    private static String iTitle(IEntry entry) {
+        return ui("i_"+entry.name().toLowerCase(Locale.ROOT));
+    }
+
+    private void openIMenu() {
+        if (page == Page.QUICK) {
+            showPage(Page.LIVE);
+        } else {
+            iOpened = System.nanoTime();
+            showPage(Page.QUICK);
+        }
+    }
+
+    private void selectIEntry(List<Readout> values) {
+        var entry = I_MENU[quickSelection];
+        if (entry == IEntry.CUSTOM) {
+            openList = null;
+            setDragging(false);
+            CameraPlatform.show(minecraft,new CameraSettingsScreen(controller,this,true));
+        } else {
+            var value = readout(values,entry.parameter);
+            if (value == null) feedback(ui("unavailable"));
+            else openChoice(value);
+        }
+    }
+
+    private boolean moveISelection(int key) {
+        int row = quickSelection/6, col = quickSelection%6;
+        switch (key) {
+            case InputConstants.KEY_LEFT -> col = Math.floorMod(col-1,6);
+            case InputConstants.KEY_RIGHT -> col = (col+1)%6;
+            case InputConstants.KEY_UP, InputConstants.KEY_DOWN -> row = 1-row;
+            default -> { return false; }
+        }
+        quickSelection = 6*row+col;
+        return true;
+    }
+
+    private boolean moveAfPoint(int key) {
+        if (settings.mediumFormat() || page != Page.LIVE || openList != null || playback || !hasLens()) return false;
+        switch (key) {
+            case InputConstants.KEY_LEFT -> focusU = Math.max(.02,focusU-.025);
+            case InputConstants.KEY_RIGHT -> focusU = Math.min(.98,focusU+.025);
+            case InputConstants.KEY_UP -> focusV = Math.max(.02,focusV-.025);
+            case InputConstants.KEY_DOWN -> focusV = Math.min(.98,focusV+.025);
+            default -> { return false; }
+        }
+        settings.clearFocus();
+        return true;
+    }
+
+    private void showPage(Page next) {
+        if (playback) togglePlayback();
+        page = next;
+        openList = null;
+        draggingView = draggingZoom = draggingFocus = false;
+        setDragging(false);
+    }
+
+    private void openChoice(Readout value) {
+        if (!value.enabled) {
+            if (!settings.mediumFormat()) {
+                feedback(switch (value.parameter) {
+                    case SHUTTER, APERTURE, COMPENSATION -> value.parameter == Parameter.APERTURE && !hasLens()
+                            ? ui("attach_lens") : ui("exposure_controls");
+                    case FOCAL, FOCUS, DISTANCE -> !hasLens() ? ui("attach_lens")
+                            : ui(value.parameter == Parameter.FOCAL ? "prime_lens" : "manual_lens");
+                    default -> ui("unavailable");
+                });
+            }
+            return;
+        }
+        openList = value.parameter;
+        if (openList != Parameter.FOCAL) {
+            var choices = options(value);
+            choiceIndex = choices.current;
+            scroll = Math.clamp(choiceIndex-Popup.VISIBLE/2,0,Math.max(0,choices.items.size()-Popup.VISIBLE));
+        }
+    }
+
+    private void toggleIsoExtension() {
+        try {
+            controller.setIsoExtension(!controller.preferences().extendedIso);
+        } catch (IOException error) {
+            feedback(I18n.get("screen.physical_camera.viewfinder.iso_save_failed"));
+        }
+        scroll = Math.clamp(scroll,0,Math.max(0,settings.isoCount()+1-Popup.VISIBLE));
+    }
+
+    private boolean menuKey(int key) {
+        if (settings.mediumFormat() || playback || controller.busy()) return false;
+        if (openList != null) {
+            boolean confirm = key == InputConstants.KEY_RETURN || key == InputConstants.KEY_J;
+            int delta = switch (key) {
+                case InputConstants.KEY_LEFT, InputConstants.KEY_UP -> -1;
+                case InputConstants.KEY_RIGHT, InputConstants.KEY_DOWN -> 1;
+                case InputConstants.KEY_PAGEUP -> -Popup.VISIBLE;
+                case InputConstants.KEY_PAGEDOWN -> Popup.VISIBLE;
+                default -> 0;
+            };
+            if (!confirm && delta == 0) return false;
+            var value = readout(readouts(view().width,exposure()),openList);
+            if (value == null || !value.enabled) {
+                openList = null;
+                return true;
+            }
+            if (openList == Parameter.FOCAL) {
+                if (!confirm) setZoom(settings.lens.stepFocal(settings.focal,Integer.signum(delta)));
+            } else {
+                var choices = options(value);
+                int first = openList == Parameter.ISO ? -1 : 0;
+                choiceIndex = Math.clamp(choiceIndex+delta,first,choices.items.size()-1);
+                if (confirm && choiceIndex == -1) {
+                    toggleIsoExtension();
+                    return true;
+                }
+                scroll = Math.clamp(Math.min(Math.max(scroll,choiceIndex-Popup.VISIBLE+1),choiceIndex),
+                        0,Math.max(0,choices.items.size()-Popup.VISIBLE));
+                if (confirm) select(openList,choiceIndex);
+            }
+            if (confirm) openList = null;
+            return true;
+        }
+        if (page != Page.QUICK) return false;
+        if (key == InputConstants.KEY_RETURN || key == InputConstants.KEY_J) {
+            selectIEntry(readouts(view().width,exposure()));
+            return true;
+        }
+        return moveISelection(key);
+    }
+
+    private void menuClick(double x, double y, int width, List<Readout> values) {
+        for (int i = 0; i < I_MENU.length; i++) {
+            if (iCell(width,i).contains(x,y)) {
+                if (quickSelection == i) selectIEntry(values);
+                quickSelection = i;
+                return;
+            }
+        }
+        if (iSet(width).contains(x,y)) selectIEntry(values);
+        else if (iHelp(width).contains(x,y)) feedback(iTitle(I_MENU[quickSelection]));
+        else if (slot(width,0,0,1024,434).contains(x,y)) openIMenu();
+    }
+
+    private static final int LCD_WHITE = 0xffffffff;
+    private static final int LCD_MUTED = 0xffaaaaaa;
+    private static final int LCD_YELLOW = 0xffffd400;
+    private static final int LCD_RED = 0xffe71f19;
+    private static final int LCD_GREEN = 0xff00c853;
+
+    private enum Align { LEFT, CENTER, RIGHT }
+
+    private void lcdText(GuiGraphicsExtractor g, String value, Area anchor, int size, Align alignment, int color,
+                         boolean outlined) {
+        if (value.isEmpty()) return;
+        var text = size >= 36 ? Component.literal(value).withStyle(style -> style.withFont(Z8_BOLD_FONT)) : condensed(value);
+        int width = font.width(text);
+        float scale = (float)Math.min(.3*size/10,anchor.width > 0 ? anchor.width/Math.max(1,width) : 100);
+        float x = (float)anchor.x;
+        if (alignment == Align.CENTER) x += ((float)anchor.width-width*scale)/2;
+        else if (alignment == Align.RIGHT) x += (float)anchor.width-width*scale;
+        float y = (float)(anchor.y+(anchor.height-8*scale)/2);
+        g.pose().pushMatrix();
+        g.pose().translate(x,y).scale(scale);
+        if (outlined) {
+            g.text(font,text,-1,0,BLACK,false);
+            g.text(font,text,1,0,BLACK,false);
+            g.text(font,text,0,-1,BLACK,false);
+            g.text(font,text,0,1,BLACK,false);
+        }
+        g.text(font,text,0,0,color,false);
+        g.pose().popMatrix();
+    }
+
+    private void lcdButton(GuiGraphicsExtractor g, Area bounds, String label, int size, boolean filled) {
+        fill(g,bounds,filled ? 0xffe8e8e8 : 0xcb000000);
+        outline(g,bounds,LCD_WHITE);
+        lcdText(g,label,bounds,size,Align.CENTER,filled ? 0xff000000 : LCD_WHITE,false);
+    }
+
+    private void pointIcon(GuiGraphicsExtractor g, Area box, int color) {
+        outline(g,box,color);
+        fill(g,new Area(box.x+box.width/2-1,box.y+box.height/2-1,2,2),color);
+    }
+
+    private void drawLiveZ8(GuiGraphicsExtractor g, int width, double mx, double my,
+                            Z8Settings.Exposure exp, List<Readout> values) {
+        boolean lens = hasLens(), af = lens && settings.usesAutofocus();
+        int focusColor = settings.confirmed() ? LCD_GREEN : af ? LCD_RED : LCD_WHITE;
+        Area image = sceneArea(width);
+        if (settings.grid) {
+            for (int i = 1; i <= 2; i++) {
+                int x = (int)(image.x+i*image.width/3), y = (int)(image.y+i*image.height/3);
+                g.fill(x,(int)image.y,x+1,(int)(image.y+image.height),0x4dffffff);
+                g.fill((int)image.x,y,(int)(image.x+image.width),y+1,0x4dffffff);
+            }
+        }
+        if (settings.horizon) {
+            int x = width/2, center = UI_HEIGHT/2;
+            float pitch = CameraPlatform.camera(minecraft).xRot();
+            int y = center-Math.clamp(Math.round(pitch),-32,32);
+            int color = Math.abs(pitch) < 2 ? LCD_GREEN : LCD_WHITE;
+            g.fill(x-38,center,x-25,center+1,0x8affffff);
+            g.fill(x+25,center,x+38,center+1,0x8affffff);
+            g.fill(x-26,y,x-9,y+1,color);
+            g.fill(x+9,y,x+26,y+1,color);
+        }
+        if (frame.histogram() != null) {
+            renderHistogram(g,frame.histogram(),width-86,29,33,LCD_WHITE);
+        }
+        if (af) drawAfBrackets(g,width,focusColor);
+        if (lens) {
+            drawLivePoint(g,image,focusColor);
+            drawFocusDistance(g,width,focusColor,readout(values,Parameter.DISTANCE).label);
+        }
+        for (var value : values) {
+            if (value.enabled && (value.area.contains(mx,my) && openList == null || openList == value.parameter)
+                    && value.parameter != Parameter.COMPENSATION) {
+                fill(g,value.area,0x4affffff);
+            }
+        }
+        lcdText(g,settings.mode.name(),readout(values,Parameter.MODE).area,52,Align.LEFT,LCD_WHITE,true);
+        lcdButton(g,slot(width,96,13,39,28),"S",28,false);
+        lcdText(g,photoFocus(),readout(values,Parameter.FOCUS).area,32,Align.LEFT,LCD_WHITE,true);
+        if (af) pointIcon(g,slot(width,286,11,29,24),LCD_WHITE);
+        if (!lens) lcdText(g,ui("no_lens"),slot(width,170,60,250,32),25,Align.LEFT,LCD_YELLOW,true);
+        if (settings.usesFocusLimit() && lens) {
+            var box = slot(width,500,58,66,34);
+            outline(g,box,LCD_WHITE);
+            lcdText(g,"FOCUS",slot(width,500,59,66,15),14,Align.CENTER,LCD_WHITE,true);
+            lcdText(g,"LIMIT",slot(width,500,75,66,15),14,Align.CENTER,LCD_WHITE,true);
+        }
+        if (lens && settings.lens.converterEngaged(settings.focal)) {
+            lcdButton(g,slot(width,28,104,33,26),"TC",17,false);
+        }
+        lcdText(g,qualityMark(settings.photoFormat),readout(values,Parameter.FORMAT).area,26,Align.RIGHT,LCD_WHITE,true);
+        if (settings.photoFormat.png) lcdButton(g,slot(width,815,13,32,25),sizeMark(settings.photoSize),24,false);
+        lcdButton(g,slot(width,855,13,39,25),"FX",20,false);
+        lcdButton(g,viewButton(width),"VIEW",17,false);
+        lcdButton(g,iButton(width),"i",43,false);
+        drawSettingsGear(g,width,mx,my,LCD_WHITE);
+        if (lens && af && controller.preferences().touchFocus) {
+            var touch = slot(width,28,470,58,36);
+            fill(g,touch,0xcb000000);
+            outline(g,touch,LCD_WHITE);
+            pointIcon(g,slot(width,38,479,15,14),LCD_WHITE);
+            lcdText(g,"AF",slot(width,55,479,21,18),15,Align.CENTER,LCD_WHITE,false);
+        }
+        lcdText(g,readout(values,Parameter.FOCAL).label,focalArea(width),17,Align.LEFT,LCD_WHITE,true);
+        lcdText(g,readout(values,Parameter.SHUTTER).label,readout(values,Parameter.SHUTTER).area,50,Align.LEFT,LCD_WHITE,true);
+        lcdText(g,readout(values,Parameter.APERTURE).label,readout(values,Parameter.APERTURE).area,48,Align.LEFT,LCD_WHITE,true);
+        drawIso(g,width,exp.iso(),600,602,146,60,46);
+        drawPhotoMeter(g,width,exp.ev());
+        drawMeterIcon(g,slot(width,28,603,32,32));
+        if (settings.confirmed() && lens && af) pointIcon(g,slot(width,83,608,23,23),LCD_GREEN);
+        if (settings.compensationThirds != 0 || openList == Parameter.COMPENSATION
+                || readout(values,Parameter.COMPENSATION).area.contains(mx,my)) {
+            drawCompensation(g,width,550,418);
+        }
+    }
+
+    private void drawLivePoint(GuiGraphicsExtractor g, Area image, int color) {
+        double u = liveCrop.displayX(focusU), v = liveCrop.displayY(focusV);
+        if (u < 0 || u > 1 || v < 0 || v > 1) return;
+        double x = image.x+image.width*u, y = image.y+image.height*v;
+        pointIcon(g,new Area(x-3,y-3,7,7),color);
+    }
+
+    private void drawAfBrackets(GuiGraphicsExtractor g, int width, int color) {
+        for (int x : new int[]{70,954}) {
+            for (int y : new int[]{150,560}) {
+                fill(g,slot(width,x == 70 ? x : x-34,y,34,4),color);
+                fill(g,slot(width,x,y == 150 ? y : y-34,4,34),color);
+            }
+        }
+    }
+
+    private void drawFocusDistance(GuiGraphicsExtractor g, int width, int color, String label) {
+        var rail = focusRail(width);
+        int x = (int)rail.x, y = (int)(rail.y+rail.height/2), end = (int)(rail.x+rail.width);
+        g.fill(x,y,end,y+1,LCD_WHITE);
+        g.fill(x,y-4,x+1,y+1,LCD_WHITE);
+        g.fill(end,y-4,end+1,y+1,LCD_WHITE);
+        double near = settings.lens.minFocus(settings.focal), distance = settings.distance();
+        double fraction = Double.isInfinite(distance) ? 1 : FINITE_FOCUS_RAIL
+                *Math.log(Math.clamp(distance,near,focusRailLimit())/near)/Math.log(focusRailLimit()/near);
+        int mark = (int)Math.round(x+(end-x)*fraction);
+        g.fill(mark-1,y-4,mark+2,y+1,color);
+        lcdText(g,label,slot(width,441,468,155,22),19,Align.CENTER,LCD_WHITE,true);
+        lcdText(g,"∞",slot(width,704,491,32,37),25,Align.LEFT,LCD_WHITE,true);
+    }
+
+    private void drawMeterIcon(GuiGraphicsExtractor g, Area bounds) {
+        outline(g,bounds,LCD_WHITE);
+        var inset = new Area(bounds.x+2,bounds.y+2,bounds.width-4,bounds.height-4);
+        switch (settings.meter) {
+            case MATRIX -> {
+                outline(g,inset,LCD_WHITE);
+                fill(g,new Area(inset.x+2,inset.y+2,2,2),LCD_WHITE);
+            }
+            case CENTER -> outline(g,inset,LCD_WHITE);
+            case SPOT -> fill(g,new Area(bounds.x+bounds.width/2-1,bounds.y+bounds.height/2-1,2,2),LCD_WHITE);
+        }
+    }
+
+    private void drawPhotoMeter(GuiGraphicsExtractor g, int width, double ev) {
+        int x = (int)slot(width,990,0,0,0).x;
+        int y = 72, steps = 18;
+        g.fill(x,y,x+1,y+73,LCD_WHITE);
+        for (int i = 0; i <= steps; i++) {
+            int length = i%3 == 0 ? 4 : 2;
+            g.fill(x,y+i*4,x+length,y+i*4+1,LCD_WHITE);
+        }
+        int mark = (int)Math.round(y+(3-Math.clamp(ev,-3,3))*12);
+        g.fill(x-4,mark-1,x,mark+2,LCD_WHITE);
+        lcdText(g,"+",slot(width,999,225,20,23),16,Align.LEFT,LCD_WHITE,true);
+        lcdText(g,"-",slot(width,999,459,20,22),16,Align.LEFT,LCD_WHITE,true);
+    }
+
+    private void drawIso(GuiGraphicsExtractor g, int width, int iso, int x, int y, int w, int h, int size) {
+        Area box = slot(width,x,y,w,h);
+        fill(g,box,0xe5000000);
+        outline(g,box,LCD_WHITE);
+        int labelWidth = h > 65 ? 46 : 36;
+        lcdText(g,"ISO",slot(width,x+8,y+3,labelWidth,h/2),17,Align.LEFT,LCD_WHITE,false);
+        if (settings.autoIso) {
+            lcdText(g,"AUTO",slot(width,x+8,y+h/2,labelWidth,h/2-3),15,Align.LEFT,LCD_WHITE,false);
+        }
+        lcdText(g,Integer.toString(iso),slot(width,x+labelWidth+6,y,w-labelWidth-14,h),size,Align.RIGHT,LCD_WHITE,false);
+    }
+
+    private void drawCompensation(GuiGraphicsExtractor g, int width, int x, int y) {
+        String label = evLabel(settings.compensationThirds/3.0).replace(" EV","");
+        lcdText(g,label,slot(width,x,y,70,32),24,Align.LEFT,LCD_WHITE,true);
+        int start = (int)slot(width,x+72,0,0,0).x, line = (int)((y+28)*.3);
+        int end = (int)slot(width,x+324,0,0,0).x;
+        g.fill(start,line,end+1,line+1,LCD_WHITE);
+        for (int i = 0; i <= 18; i++) {
+            int tick = start+(end-start)*i/18;
+            g.fill(tick,line-(i%3 == 0 ? 4 : 2),tick+1,line,LCD_WHITE);
+        }
+        int tick = start+(end-start)*(settings.compensationThirds+9)/18;
+        g.fill(tick-1,line-6,tick+2,line-3,LCD_WHITE);
+        lcdText(g,"-",slot(width,x+54,y+19,17,19),16,Align.CENTER,LCD_WHITE,true);
+        lcdText(g,"+",slot(width,x+327,y+19,19,19),16,Align.CENTER,LCD_WHITE,true);
+        lcdText(g,"0",slot(width,x+188,y-3,19,19),16,Align.CENTER,LCD_WHITE,true);
+    }
+
+    private void drawQuick(GuiGraphicsExtractor g, int width, double mx, double my, List<Readout> values) {
+        g.fill(0,0,width,UI_HEIGHT,0x8c000000);
+        float time = (float)Math.clamp((System.nanoTime()-iOpened)/120_000_000.0,0,1);
+        float slide = 21*(1-time)*(1-time);
+        g.pose().pushMatrix();
+        g.pose().translate(0,slide);
+        var entries = I_MENU;
+        fill(g,slot(width,0,434,1024,46),0xa8000000);
+        var selected = entries[quickSelection];
+        lcdText(g,iTitle(selected),slot(width,28,434,968,46),27,Align.CENTER,LCD_WHITE,true);
+        for (int i = 0; i < entries.length; i++) {
+            IEntry entry = entries[i];
+            Area cell = iCell(width,i);
+            var value = readout(values,entry.parameter);
+            boolean enabled = entry == IEntry.CUSTOM || value != null && value.enabled;
+            boolean active = quickSelection == i;
+            fill(g,cell,active ? LCD_YELLOW : 0xf0151515);
+            if (!active && cell.contains(mx,my) && openList == null) outline(g,cell,0xff666666);
+            int color = active ? enabled ? 0xff000000 : 0xff494000 : enabled ? LCD_WHITE : 0xff888888;
+            if (!entry.mark.isEmpty()) {
+                lcdText(g,entry.mark,new Area(cell.x,cell.y+4,cell.width,7),17,Align.CENTER,color,false);
+            }
+            String shown = value == null ? entry.fixedValue : value.label;
+            var valueArea = entry.mark.isEmpty() ? cell : new Area(cell.x,cell.y+11,cell.width,11);
+            lcdText(g,shown,valueArea,26,Align.CENTER,color,false);
+        }
+        fill(g,slot(width,0,640,1024,40),0xe0202020);
+        lcdText(g,ui("help"),iHelp(width),19,Align.LEFT,LCD_MUTED,false);
+        lcdText(g,ui("set"),iSet(width),19,Align.CENTER,LCD_WHITE,true);
+        g.pose().popMatrix();
+    }
+
     private Options options(Readout readout) {
         return switch (readout.parameter) {
             case MODE -> new Options(readout,List.of(I18n.get("screen.physical_camera.viewfinder.program"),I18n.get("screen.physical_camera.viewfinder.shutter_priority"),I18n.get("screen.physical_camera.viewfinder.aperture_priority"),I18n.get("screen.physical_camera.viewfinder.manual")),settings.mode.ordinal());
             case SHUTTER -> {
                 var steps = settings.shutterSteps();
-                yield new Options(readout,labels(steps.length,i -> Z8Settings.shutterLabel(steps[i])),settings.shutter);
+                yield new Options(readout,labels(steps.length,i -> settings.mediumFormat() ? Z8Settings.shutterLabel(steps[i]) : photoShutter(steps[i])),settings.shutter);
             }
             case APERTURE -> {
                 int first = settings.firstAperture();
@@ -276,7 +810,9 @@ final class Z8Screen extends Screen {
                 var sizes = Z8PhotoSize.forSensor(settings.photoSize.sensor());
                 yield new Options(readout,labels(sizes.length,i -> sizes[i].label),settings.photoSize.sizeIndex());
             }
-            case FORMAT -> new Options(readout,FORMATS,settings.photoFormat.ordinal());
+            case FORMAT -> new Options(readout,settings.mediumFormat() ? FORMATS
+                    : labels(PhotoFormat.values().length,i -> qualityMark(PhotoFormat.values()[i])),
+                    settings.photoFormat.ordinal());
         };
     }
 
@@ -292,14 +828,15 @@ final class Z8Screen extends Screen {
             int rows = Math.min(Popup.VISIBLE,choices.items.size());
             int labelWidth = choices.items.stream().mapToInt(font::width).max().orElse(0);
             labelWidth = Math.max(labelWidth,font.width(readout.parameter.label()));
-            int w = Math.max(81,Math.max(labelWidth,pinned == null ? 0 : font.width(pinned))+22);
+            int w = Math.min(width-4,Math.max(81,Math.max(labelWidth,pinned == null ? 0 : font.width(pinned))+22));
             int h = Popup.HEADER+(rows+(pinned == null ? 0 : 1))*Popup.ROW+3;
             int x = Math.clamp((int)(readout.area.x+readout.area.width/2)-w/2,2,width-w-2);
             int y = Math.clamp((int)(readout.area.y+readout.area.height+2),2,UI_HEIGHT-h-2);
             if (readout.area.y > UI_HEIGHT/2) {
                 y = Math.max(2,(int)readout.area.y-h-2);
             }
-            return new Popup(choices,scroll,x,y,w,rows,pinned);
+            int offset = Math.clamp(scroll,0,choices.items.size()-rows);
+            return new Popup(choices,offset,x,y,w,rows,pinned);
         }
         return null;
     }
@@ -337,13 +874,13 @@ final class Z8Screen extends Screen {
     }
 
     private void focus() {
-        var camera = minecraft.gameRenderer.mainCamera();
+        var camera = CameraPlatform.camera(minecraft);
         if (!hasLens() || !settings.lens.supportsAutofocus() || playback
                 || minecraft.level == null || !camera.isInitialized()) {
             return;
         }
         var origin = camera.position();
-        var viewport = minecraft.gameRenderer.mainRenderTarget();
+        var viewport = CameraPlatform.target(minecraft);
         var ray = frame.focusRay(camera,focusU,focusV,settings.photoSize,
                 viewport.width/(double)viewport.height);
         int focusRange = Math.clamp(16*minecraft.options.getEffectiveRenderDistance(),128,MAX_FOCUS_RANGE);
@@ -370,6 +907,7 @@ final class Z8Screen extends Screen {
     }
 
     private void shoot() {
+        if (!viewing() || lift() < 1) return;
         if (playback) {
             togglePlayback();
             return;
@@ -384,11 +922,12 @@ final class Z8Screen extends Screen {
             return;
         }
         awaitingLight = false;
-        openList = null;
+        showPage(Page.LIVE);
         if (settings.usesAutofocus() && !settings.confirmed()) {
             focus();
         }
         if (controller.shootZ8(minecraft,settings,captureExposure)) {
+            PlayerCameraPose.shutter();
             frame.close();
         } else {
             feedback(I18n.get("screen.physical_camera.viewfinder.unavailable"));
@@ -397,7 +936,55 @@ final class Z8Screen extends Screen {
 
     private void feedback(String text) { status = text; statusTicks = 65; }
 
+    private boolean allowMovement() {
+        return minecraft.isWindowActive() && !playback && page == Page.LIVE && openList == null;
+    }
+
+    private net.minecraft.client.KeyMapping[] moveKeys;
+    private net.minecraft.client.KeyMapping[] movementKeys() {
+        if (moveKeys == null) {
+            var options = minecraft.options;
+            moveKeys = new net.minecraft.client.KeyMapping[]{options.keyUp,options.keyDown,options.keyLeft,options.keyRight};
+        }
+        return moveKeys;
+    }
+
+    private void updateMovement(boolean enabled) {
+        for (var binding : movementKeys()) {
+            if (enabled) CameraPlatform.syncMovement(minecraft,binding);
+            else binding.setDown(false);
+        }
+    }
+
+    @Override public boolean keyReleased(KeyEvent event) {
+        for (var binding : movementKeys()) {
+            if (binding.matches(event)) binding.setDown(false);
+        }
+        return super.keyReleased(event);
+    }
+
     @Override public boolean keyPressed(KeyEvent event) {
+        if (allowMovement()) {
+            for (var binding : movementKeys()) {
+                if (binding.matches(event)) { binding.setDown(true); return true; }
+            }
+        }
+        if (!settings.mediumFormat() && controller.busy() && event.key() != InputConstants.KEY_ESCAPE) return true;
+        if (menuKey(event.key())) return true;
+        if (hasRearControls() && (playback || liveCrop.enlarged()) && !event.hasShiftDown()) {
+            var direction = switch (event.key()) {
+                case InputConstants.KEY_LEFT -> Z8RearButton.LEFT;
+                case InputConstants.KEY_RIGHT -> Z8RearButton.RIGHT;
+                case InputConstants.KEY_UP -> Z8RearButton.UP;
+                case InputConstants.KEY_DOWN -> Z8RearButton.DOWN;
+                default -> null;
+            };
+            if (direction != null) {
+                if (available(direction)) pressRear(direction);
+                return true;
+            }
+        }
+        if (event.hasShiftDown() && !controller.busy() && moveAfPoint(event.key())) return true;
         if (event.key() != InputConstants.KEY_ESCAPE) {
             for (var action : CameraKeys.Action.values()) {
                 if (controller.keys().get(action).matches(event) && useShortcut(action)) return true;
@@ -409,6 +996,8 @@ final class Z8Screen extends Screen {
                     openList = null;
                 } else if (playback) {
                     togglePlayback();
+                } else if (page == Page.QUICK) {
+                    openIMenu();
                 } else {
                     onClose();
                 }
@@ -421,17 +1010,28 @@ final class Z8Screen extends Screen {
     }
 
     private boolean useShortcut(CameraKeys.Action action) {
+        if (playback && hasRearControls() && (action == CameraKeys.Action.ZOOM_IN || action == CameraKeys.Action.ZOOM_OUT)) {
+            var button = action == CameraKeys.Action.ZOOM_IN ? Z8RearButton.PLUS : Z8RearButton.MINUS;
+            if (available(button)) pressRear(button);
+            return true;
+        }
         switch (action) {
             case RAISE -> onClose();
             case VIEW -> switchView(!evf);
             case RELEASE -> shoot();
-            case FOCUS -> focus();
+            case FOCUS -> {
+                if (!playback && !settings.mediumFormat() && (page != Page.LIVE || openList != null)) showPage(Page.LIVE);
+                focus();
+            }
+            case Z8_QUICK -> {
+                if (settings.mediumFormat() || playback) return false;
+                openIMenu();
+            }
             case PLAYBACK -> togglePlayback();
-            case HISTOGRAM -> toggleHistogram();
             case SETTINGS -> openSettings();
             case ASSEMBLY -> controller.openAssembly(minecraft);
             default -> {
-                if (playback) return false;
+                if (playback || page != Page.LIVE || !settings.mediumFormat() && openList != null) return false;
                 switch (action) {
                     case SHUTTER_FASTER -> step(Parameter.SHUTTER,-1);
                     case SHUTTER_SLOWER -> step(Parameter.SHUTTER,1);
@@ -470,31 +1070,96 @@ final class Z8Screen extends Screen {
         for (var readout : readouts(view().width,exposure())) {
             if (readout.parameter != parameter || !readout.enabled) continue;
             var options = options(readout);
-            int target = options.current+step;
-            select(parameter,wrap ? Math.floorMod(target,options.items.size())
-                    : Math.clamp(target,0,options.items.size()-1));
+            stepChoice(options,step,wrap);
             return;
         }
     }
 
+    private void stepChoice(Options options, int step, boolean wrap) {
+        int target = options.current+step;
+        select(options.readout.parameter,wrap ? Math.floorMod(target,options.items.size())
+                : Math.clamp(target,0,options.items.size()-1));
+    }
+
     private void switchView(boolean toEvf) {
+        liveCrop.reset();
         evf = toEvf;
-        liftStart = System.nanoTime();
-        openList = null;
-        draggingView = draggingZoom = false;
-        setDragging(false);
+        showPage(Page.LIVE);
     }
 
     private void openSettings() {
         openList = null;
-        draggingView = draggingZoom = false;
+        draggingView = draggingZoom = draggingFocus = false;
         setDragging(false);
-        minecraft.gui.setScreen(new CameraSettingsScreen(controller,this));
+        CameraPlatform.show(minecraft,new CameraSettingsScreen(controller,this));
+    }
+
+    private boolean hasRearControls() {
+        return !evf && viewing() && lift() >= 1 && CameraEquipment.isHdBody(CameraClient.heldCameraStack(minecraft));
+    }
+
+    private boolean available(Z8RearButton button) {
+        return switch (button) {
+            case DELETE -> playback && playbackTexture != null && !albumLoading && controller.canDeleteAlbumPhoto();
+            case AF_ON -> !playback && hasLens() && settings.lens.supportsAutofocus();
+            case PLUS, MINUS -> playback ? playbackTexture != null && !albumLoading : page == Page.LIVE && openList == null;
+            case OK -> !playback && (page == Page.QUICK || openList != null);
+            case LEFT, RIGHT, UP, DOWN -> playback ? playbackCount() > 0 && !albumLoading
+                    : page == Page.QUICK || openList != null || liveCrop.enlarged() || hasLens();
+            default -> true;
+        };
+    }
+
+    private Z8RearButton rearAt(View view, double mx, double my) {
+        if (!hasRearControls() || controller.busy()) return null;
+        var a = view.area;
+        double x = Z8RearButton.LCD_X+(mx-a.x)*Z8RearButton.LCD_W/a.width;
+        double y = Z8RearButton.LCD_Y+(my-a.y)*Z8RearButton.LCD_H/a.height;
+        for (var button : Z8RearButton.BUTTONS) {
+            if (button.contains(x,y) && available(button)) return button;
+        }
+        return null;
+    }
+
+    private void pressRear(Z8RearButton button) {
+        if (button != Z8RearButton.DELETE) confirmDelete = false;
+        var crop = playback ? photoCrop : liveCrop;
+        switch (button) {
+            case DELETE -> {
+                if (confirmDelete) {
+                    confirmDelete = false;
+                    albumLoading = true;
+                    albumTicket = controller.deleteAlbumPhoto(albumTicket);
+                } else confirmDelete = true;
+            }
+            case AF_ON -> { showPage(Page.LIVE); focus(); }
+            case QUICK -> openIMenu();
+            case SETTINGS -> openSettings();
+            case ALBUM -> togglePlayback();
+            case PLUS, MINUS -> crop.zoom(button == Z8RearButton.PLUS ? 1 : -1,
+                    playback ? .5 : focusU,playback ? .5 : focusV);
+            case OK -> menuKey(InputConstants.KEY_RETURN);
+            case LEFT, RIGHT, UP, DOWN -> {
+                int key = switch (button) {
+                    case LEFT -> InputConstants.KEY_LEFT;
+                    case RIGHT -> InputConstants.KEY_RIGHT;
+                    case UP -> InputConstants.KEY_UP;
+                    default -> InputConstants.KEY_DOWN;
+                };
+                if (menuKey(key)) return;
+                if (crop.enlarged()) crop.pan(button.dx,button.dy);
+                else if (playback) browse(button.dx+button.dy);
+                else moveAfPoint(key);
+            }
+        }
     }
 
     @Override public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+        if (!settings.mediumFormat() && controller.busy()) return true;
         if (event.button() == InputConstants.MOUSE_BUTTON_RIGHT) {
-            if (playback) togglePlayback();
+            if (openList != null && !settings.mediumFormat()) openList = null;
+            else if (page == Page.QUICK) openIMenu();
+            else if (playback) togglePlayback();
             else if (evf) onClose();
             else switchView(true);
             return true;
@@ -504,15 +1169,18 @@ final class Z8Screen extends Screen {
                 if (controller.keys().get(action).matchesMouse(event) && useShortcut(action)) return true;
             }
         }
-        if (event.button() != InputConstants.MOUSE_BUTTON_LEFT || (!evf && lift() < 1)) {
+        if (event.button() != InputConstants.MOUSE_BUTTON_LEFT || lift() < 1) {
             return false;
         }
         View view = view();
         double x = view.x(event.x()), y = view.y(event.y());
+        pressedRear = rearAt(view,event.x(),event.y());
+        if (pressedRear != null) return true;
+        confirmDelete = false;
         if (playback) {
             return playbackClick(x,y,view.width);
         }
-        List<Readout> readouts = readouts(view.width,exposure());
+        List<Readout> readouts = menuReadouts(readouts(view.width,exposure()),view.width);
         if (openList == Parameter.FOCAL) {
             Area rail = zoomRail(view.width);
             if (zoomHitArea(rail).contains(x,y)) {
@@ -528,12 +1196,7 @@ final class Z8Screen extends Screen {
             Popup popup = popup(readouts,view.width);
             if (popup != null) {
                 if (popup.pinnedLabel != null && popup.pinnedItem().contains(x,y)) {
-                    try {
-                        controller.setIsoExtension(!controller.preferences().extendedIso);
-                    } catch (java.io.IOException error) {
-                        feedback(I18n.get("screen.physical_camera.viewfinder.iso_save_failed"));
-                    }
-                    scroll = Math.clamp(scroll,0,Math.max(0,settings.isoCount()+1-Popup.VISIBLE));
+                    toggleIsoExtension();
                     return true;
                 }
                 for (int i = 0; i < popup.rows; i++) {
@@ -546,9 +1209,17 @@ final class Z8Screen extends Screen {
             openList = null;
             return true;
         }
-        if (liveDisp().contains(x,y)) {
-            toggleHistogram();
+        if (page != Page.LIVE) {
+            menuClick(x,y,view.width,readouts(view.width,exposure()));
             return true;
+        }
+        if (gear(view.width).contains(x,y)) {
+            openSettings();
+            return true;
+        }
+        if (!settings.mediumFormat()) {
+            if (iButton(view.width).contains(x,y)) { openIMenu(); return true; }
+            if (viewButton(view.width).contains(x,y)) { switchView(!evf); return true; }
         }
         if (hasLens() && focusRail(view.width).contains(x,y)) {
             moveFocus(x,view.width);
@@ -557,21 +1228,11 @@ final class Z8Screen extends Screen {
             return true;
         }
         for (Readout readout : readouts) {
-            if (readout.area.contains(x,y)) {
-                if (readout.enabled) {
-                    openList = readout.parameter;
-                    if (openList != Parameter.FOCAL) {
-                        var choices = options(readout);
-                        scroll = Math.clamp(choices.current-Popup.VISIBLE/2,0,
-                                Math.max(0,choices.items.size()-Popup.VISIBLE));
-                    }
-                }
+            if (!(readout.parameter == Parameter.SIZE && !settings.mediumFormat() && !settings.photoFormat.png)
+                    && readout.area.contains(x,y)) {
+                openChoice(readout);
                 return true;
             }
-        }
-        if (gear(view.width).contains(x,y)) {
-            openSettings();
-            return true;
         }
         if (sceneArea(view.width).contains(x,y) && y >= 16 && y < UI_HEIGHT-16) {
             pressX = event.x();
@@ -588,14 +1249,25 @@ final class Z8Screen extends Screen {
         if (playback || controller.busy() || dy == 0) return false;
         View view = view();
         double localX = view.x(x), localY = view.y(y);
-        if ((openList == null || openList == Parameter.FOCAL) && hasLens() && settings.lens.zoomable()
-                && (focalArea(view.width).contains(localX,localY) || openList == Parameter.FOCAL
-                        && zoomHitArea(zoomRail(view.width)).contains(localX,localY))) {
+        if (!settings.mediumFormat() && openList == null) {
+            for (var value : menuReadouts(readouts(view.width,exposure()),view.width)) {
+                if (!value.area.contains(localX,localY)) continue;
+                if (value.enabled) {
+                    int direction = dy > 0 ? 1 : -1;
+                    if (value.parameter == Parameter.FOCAL) setZoom(settings.lens.stepFocal(settings.focal,direction));
+                    else stepChoice(options(value),direction,false);
+                }
+                return true;
+            }
+        }
+        if (hasLens() && settings.lens.zoomable()
+                && (settings.mediumFormat() && openList == null && focalArea(view.width).contains(localX,localY)
+                        || openList == Parameter.FOCAL && zoomHitArea(zoomRail(view.width)).contains(localX,localY))) {
             setZoom(settings.lens.stepFocal(settings.focal,dy > 0 ? 1 : -1));
             return true;
         }
         if (openList == null || openList == Parameter.FOCAL) return false;
-        Popup popup = popup(readouts(view.width,exposure()),view.width);
+        Popup popup = popup(menuReadouts(readouts(view.width,exposure()),view.width),view.width);
         if (popup == null || !popup.bounds().contains(localX,localY)) {
             return false;
         }
@@ -605,6 +1277,16 @@ final class Z8Screen extends Screen {
     }
 
     @Override public boolean mouseReleased(MouseButtonEvent event) {
+        if (pressedRear != null && event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
+            var pressed = pressedRear;
+            pressedRear = null;
+            if (pressed == rearAt(view(),event.x(),event.y())) {
+                flashedRear = pressed;
+                flashUntil = System.nanoTime()+150_000_000;
+                pressRear(pressed);
+            }
+            return true;
+        }
         if (draggingFocus && event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
             draggingFocus = false;
             setDragging(false);
@@ -622,9 +1304,10 @@ final class Z8Screen extends Screen {
             var scene = sceneArea(view.width);
             double x = view.x(event.x()), y = view.y(event.y());
             if (!movedView && Math.hypot(event.x()-pressX,event.y()-pressY) < 3
-                    && settings.lens.supportsAutofocus() && controller.preferences().touchFocus && scene.contains(x,y)) {
-                focusU = (x-scene.x)/scene.width;
-                focusV = (y-scene.y)/scene.height;
+                    && settings.lens.supportsAutofocus()
+                    && hasLens() && controller.preferences().touchFocus && scene.contains(x,y)) {
+                focusU = liveCrop.sourceX((x-scene.x)/scene.width);
+                focusV = liveCrop.sourceY((y-scene.y)/scene.height);
                 focus();
             }
             return true;
@@ -655,11 +1338,15 @@ final class Z8Screen extends Screen {
     }
 
     @Override public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float dt) {
-        if (!evf && lift() < 1) {
-            return;
+        if (!viewing() || lift() < 1) return;
+        if (evf && !settings.mediumFormat()) {
+            g.fill(0,0,width,height,0xff000000);
+            g.nextStratum();
         }
         View view = view();
         double x = view.x(mx), y = view.y(my);
+        if (!settings.mediumFormat()) g.enableScissor((int)Math.floor(view.area.x),(int)Math.floor(view.area.y),
+                (int)Math.ceil(view.area.x+view.area.width),(int)Math.ceil(view.area.y+view.area.height));
         g.pose().pushMatrix();
         float scale = (float)view.scale();
         g.pose().translate((float)view.area.x,(float)view.area.y).scale(scale);
@@ -670,30 +1357,51 @@ final class Z8Screen extends Screen {
             renderPlayback(g,view.width,x,y);
         } else {
             var exposure = exposure();
+            List<Readout> values = readouts(view.width,exposure);
             drawScene(g,view.width,exposure);
             g.nextStratum();
-            List<Readout> readouts = readouts(view.width,exposure);
-            renderLive(g,view.width,x,y,exposure,readouts);
-            if (statusTicks > 0) {
-                g.centeredText(font,status,view.width/2,29,WHITE);
+            renderLive(g,view.width,x,y,exposure,values);
+            if (page == Page.QUICK && !settings.mediumFormat()) {
+                g.nextStratum();
+                drawQuick(g,view.width,x,y,values);
             }
+            values = menuReadouts(values,view.width);
             if (openList == Parameter.FOCAL) {
                 g.nextStratum();
                 renderZoom(g,view.width);
             } else {
-                var popup = popup(readouts,view.width);
+                var popup = popup(values,view.width);
                 if (popup != null) {
                     g.nextStratum();
                     renderPopup(g,popup,x,y);
                 }
             }
+            if (statusTicks > 0) {
+                g.nextStratum();
+                int statusY = page == Page.LIVE ? 31 : 120;
+                if (settings.mediumFormat()) g.centeredText(font,status,view.width/2,29,WHITE);
+                else lcdText(g,status,new Area(6,statusY,view.width-12,13),22,Align.CENTER,LCD_YELLOW,true);
+            }
         }
         g.pose().popMatrix();
+        if (!settings.mediumFormat()) g.disableScissor();
+        if (hasRearControls() && !controller.busy()) {
+            var hovered = rearAt(view,mx,my);
+            boolean flash = flashedRear != null && System.nanoTime() < flashUntil;
+            var button = flash ? flashedRear : hovered;
+            if (button != null) {
+                g.nextStratum();
+                var a = view.area;
+                button.highlight(g,a.x,a.y,a.width,a.height,
+                        flash || button == pressedRear ? 0xbe70ff80 : 0x802cdf55);
+            }
+        }
     }
 
     private String zoomLabel() { return settings.lens.snapFocal(settings.focal)+" mm"; }
 
     private Area zoomRail(int width) {
+        if (!settings.mediumFormat()) return slot(width,102,410,218,6);
         var focal = focalArea(width);
         int length = Math.min(56,width/6);
         return new Area(focal.x-length-6,focal.y+6,length,2);
@@ -701,7 +1409,9 @@ final class Z8Screen extends Screen {
 
     private static Area zoomHitArea(Area rail) { return new Area(rail.x-4,rail.y-5,rail.width+8,12); }
 
-    private static Area focusRail(int width) {
+
+    private Area focusRail(int width) {
+        if (!settings.mediumFormat()) return slot(width,360,497,320,30);
         return new Area(width/2-width/7,UI_HEIGHT-27,2*(width/7),9);
     }
 
@@ -726,6 +1436,10 @@ final class Z8Screen extends Screen {
 
     private void renderZoom(GuiGraphicsExtractor g, int width) {
         Area rail = zoomRail(width);
+        if (!settings.mediumFormat()) {
+            fill(g,new Area(rail.x-5,rail.y-17,rail.width+10,27),0xf317202a);
+            center(g,zoomLabel(),new Area(rail.x,rail.y-15,rail.width,11),WHITE);
+        }
         fill(g,new Area(rail.x-3,rail.y-3,rail.width+6,8),0xb0101215);
         fill(g,rail,0xffa3aba1);
         if (settings.lens.hasBuiltInConverter()) {
@@ -742,7 +1456,9 @@ final class Z8Screen extends Screen {
         g.fill(0,0,width,UI_HEIGHT,BLACK);
         frame.draw(g,(int)area.x,(int)area.y,(int)area.width,(int)area.height,
                 settings.photoSize,exposure,!hasLens(),settings.lens,settings.focal,settings.distance(),
-                controller.preferences().previewWorkers(),controller.preferences().starlightView,showLiveHistogram());
+                controller.preferences().previewWorkers(),controller.preferences().starlightView,liveCrop);
+        if (liveCrop.enlarged() && page == Page.LIVE)
+            g.text(font,liveCrop.magnification()+"×",(int)area.x+6,40,WHITE);
     }
 
     private Area sceneArea(int width) {
@@ -757,20 +1473,16 @@ final class Z8Screen extends Screen {
 
     private void renderLive(GuiGraphicsExtractor g, int w, double mx, double my, Z8Settings.Exposure exp,
                             List<Readout> readouts) {
+        if (!settings.mediumFormat()) {
+            drawLiveZ8(g,w,mx,my,exp,readouts);
+            return;
+        }
         g.fill(0,0,w,16,BAR);
         g.fill(0,UI_HEIGHT-16,w,UI_HEIGHT,BAR);
         if (settings.mediumFormat()) {
             g.fill(0,15,w,16,0xff9e571d);
             indicator(g,"4:3",w,.72,4,WHITE);
-        } else {
-            indicator(g,"[S]",w,.17,4,PLACEHOLDER);
-            indicator(g,"[+]",w,.40,4,PLACEHOLDER);
-            indicator(g,"⚡",w,.49,4,PLACEHOLDER);
-            indicator(g,"WB A0",w,.61,4,PLACEHOLDER);
-            indicator(g,"ADL OFF",w,.74,4,PLACEHOLDER);
-            indicator(g,"PC A",w,.85,4,PLACEHOLDER);
-            indicator(g,"FX",w,.96,4,WHITE);
-            indicator(g,"SL",w,.06,UI_HEIGHT-48,PLACEHOLDER);
+
         }
 
         int cx = w/2, cy = UI_HEIGHT/2;
@@ -784,19 +1496,18 @@ final class Z8Screen extends Screen {
             }
         }
         if (settings.horizon) {
-            float pitch = minecraft.gameRenderer.mainCamera().xRot();
+            float pitch = CameraPlatform.camera(minecraft).xRot();
             int y = cy-Math.clamp((int)(pitch*.7),-44,44);
             int color = Math.abs(pitch)<2 ? GREEN : WHITE;
             g.fill(cx-36,y,cx-12,y+1,color);
             g.fill(cx+12,y,cx+36,y+1,color);
         }
         drawMeter(g,exp.ev(),w-9,cy);
-        if (showLiveHistogram() && frame.histogram() != null) {
+        if (frame.histogram() != null) {
             var scene = sceneArea(w);
             int right = (int)(scene.x+scene.width);
             renderHistogram(g,frame.histogram(),right-76,UI_HEIGHT-58,32,WHITE);
         }
-        renderDisp(g,liveDisp(),mx,my,showLiveHistogram(),!controller.preferences().starlightView);
         if (hasLens()) {
             int focus = settings.confirmed() ? GREEN : RED;
             var area = sceneArea(w);
@@ -827,38 +1538,46 @@ final class Z8Screen extends Screen {
             center(g,value.label,value.area,value.enabled || hasLens() && (value.parameter == Parameter.FOCUS
                     || value.parameter == Parameter.FOCAL) ? WHITE : PLACEHOLDER);
         }
-        Area gear = gear(w);
-        if (gear.contains(mx,my) && openList == null) {
-            fill(g,gear,0xe0394944);
-        }
+        drawSettingsGear(g,w,mx,my,WHITE);
+    }
+
+    private void drawSettingsGear(GuiGraphicsExtractor g, int width, double mx, double my, int color) {
+        Area gear = gear(width);
+        fill(g,gear,gear.contains(mx,my) && openList == null ? 0xa8444b49 : 0x72000000);
         int gx = (int)(gear.x+gear.width/2), gy = (int)(gear.y+gear.height/2);
-        g.outline(gx-3,gy-3,7,7,WHITE);
-        g.fill(gx-1,gy-5,gx+2,gy-2,WHITE);
-        g.fill(gx-1,gy+3,gx+2,gy+6,WHITE);
-        g.fill(gx-5,gy-1,gx-2,gy+2,WHITE);
-        g.fill(gx+3,gy-1,gx+6,gy+2,WHITE);
+        g.outline(gx-3,gy-3,7,7,color);
+        g.fill(gx-1,gy-5,gx+2,gy-2,color);
+        g.fill(gx-1,gy+3,gx+2,gy+6,color);
+        g.fill(gx-5,gy-1,gx-2,gy+2,color);
+        g.fill(gx+3,gy-1,gx+6,gy+2,color);
     }
 
     private void renderPopup(GuiGraphicsExtractor g, Popup popup, double x, double y) {
-        fill(g,popup.bounds(),0xff151a1c);
-        outline(g,popup.bounds(),0xffa3aba1);
-        g.fill(popup.x+1,popup.y+1,popup.x+popup.width-1,popup.y+13,0xff303634);
+        boolean nikon = !settings.mediumFormat();
+        fill(g,popup.bounds(),nikon ? 0xf50b0b0b : 0xff151a1c);
+        outline(g,popup.bounds(),nikon ? 0xff888888 : 0xffa3aba1);
+        g.fill(popup.x+1,popup.y+1,popup.x+popup.width-1,popup.y+13,nikon ? 0xff252525 : 0xff303634);
         var parameter = popup.options.readout.parameter;
-        g.text(font,parameter.label(),popup.x+5,popup.y+3,WHITE,false);
+        g.text(font,readoutFont(parameter.label()),popup.x+5,popup.y+3,WHITE,false);
         if (popup.pinnedLabel != null) {
             Area row = popup.pinnedItem();
-            fill(g,row,row.contains(x,y) ? 0xff4c6557 : 0xff303634);
-            g.text(font,popup.pinnedLabel,(int)row.x+4,(int)row.y+2,
-                    controller.preferences().extendedIso ? GREEN : WHITE,false);
+            boolean active = !settings.mediumFormat() && choiceIndex == -1;
+            fill(g,row,nikon && (row.contains(x,y) || active) ? LCD_YELLOW
+                    : row.contains(x,y) || active ? 0xff4c6557 : 0xff303634);
+            g.text(font,readoutFont(popup.pinnedLabel.getString()),(int)row.x+4,(int)row.y+2,
+                    nikon && (active || row.contains(x,y)) ? 0xff000000
+                            : controller.preferences().extendedIso ? GREEN : WHITE,false);
         }
         for (int i = 0; i < popup.rows; i++) {
             Area row = popup.item(i);
             int index = popup.scroll+i;
             boolean selected = popup.options.current == index;
-            if (row.contains(x,y) || selected) {
-                fill(g,row,row.contains(x,y) ? 0xff4c6557 : 0xff293b34);
+            boolean active = !settings.mediumFormat() && choiceIndex == index;
+            boolean highlighted = row.contains(x,y) || active;
+            if (highlighted || selected) {
+                fill(g,row,nikon ? highlighted ? LCD_YELLOW : 0xff555555 : highlighted ? 0xff4c6557 : 0xff293b34);
             }
-            g.text(font,popup.options.items.get(index),(int)row.x+4,(int)row.y+2,selected ? GREEN : WHITE,false);
+            g.text(font,readoutFont(popup.options.items.get(index)),(int)row.x+4,(int)row.y+2,nikon ? highlighted ? 0xff000000 : LCD_WHITE : selected ? GREEN : WHITE,false);
         }
         int extra = popup.options.items.size()-popup.rows;
         if (extra > 0) {
@@ -887,30 +1606,6 @@ final class Z8Screen extends Screen {
         }
     }
 
-    private boolean showLiveHistogram() {
-        return settings.histogram && !controller.preferences().starlightView;
-    }
-
-    private void toggleHistogram() {
-        if (controller.busy()) return;
-        if (playback) {
-            if (playbackTexture != null) settings.playbackHistogram = !settings.playbackHistogram;
-        } else if (controller.preferences().starlightView) {
-            feedback(I18n.get("screen.physical_camera.viewfinder.starlight_histogram"));
-        } else {
-            settings.histogram = !settings.histogram;
-        }
-    }
-
-    private static Area liveDisp() { return new Area(7,49,33,14); }
-
-    private static Area playbackDisp(int width) { return new Area(width-38,1,33,13); }
-
-    private void renderDisp(GuiGraphicsExtractor g, Area area, double mx, double my, boolean active, boolean enabled) {
-        if (enabled && area.contains(mx,my) && openList == null) fill(g,area,0xe0394944);
-        center(g,"DISP",area,active ? GREEN : enabled ? WHITE : PLACEHOLDER);
-    }
-
     private static void renderHistogram(GuiGraphicsExtractor g, ToneHistogram.Curve curve, int x, int y,
                                         int height, int color) {
         int width = ToneHistogram.BINS;
@@ -931,14 +1626,20 @@ final class Z8Screen extends Screen {
         if (curve.whiteClipped()) g.fill(x+width-1,y+2,x+width+2,y+4,0xffffc264);
     }
 
-    private static Area gear(int width) { return new Area(width*.88,UI_HEIGHT-15,width*.105,14); }
+    private Area gear(int width) {
+        return settings.mediumFormat() ? new Area(width*.88,UI_HEIGHT-15,width*.105,14) : slot(width,948,620,52,51);
+    }
 
     private void indicator(GuiGraphicsExtractor g, String label, int w, double fraction, int y, int color) {
         g.centeredText(font,label,(int)(w*fraction),y,color);
     }
 
     private void center(GuiGraphicsExtractor g, String label, Area area, int color) {
-        g.centeredText(font,label,(int)(area.x+area.width/2),(int)(area.y+(area.height-8)/2),color);
+        g.centeredText(font,readoutFont(label),(int)(area.x+area.width/2),(int)(area.y+(area.height-8)/2),color);
+    }
+
+    private Component readoutFont(String value) {
+        return settings.mediumFormat() ? Component.literal(value) : condensed(value);
     }
 
     private static void fill(GuiGraphicsExtractor g, Area a, int color) {
@@ -962,29 +1663,77 @@ final class Z8Screen extends Screen {
     }
 
     private void togglePlayback() {
+        photoCrop.reset();
+        confirmDelete = false;
+        page = Page.LIVE;
         openList = null;
         playback = !playback;
         if (playback) {
-            photoIndex = Math.max(0,controller.photos().size()-1);
-            loadPhoto();
+            if (controller.usesWorldAlbum()) {
+                albumCount = 0;
+                requestAlbum(-1);
+            } else {
+                photoIndex = Math.max(0,controller.photos().size()-1);
+                loadPhoto();
+            }
         } else {
+            albumLoading = false;
             clearPhoto();
         }
     }
 
     private void browse(int step) {
-        int size = controller.photos().size();
+        int size = playbackCount();
         if (size > 0) {
-            photoIndex = Math.floorMod(photoIndex+step,size);
-            loadPhoto();
+            int index = Math.floorMod(photoIndex+step,size);
+            if (controller.usesWorldAlbum()) {
+                if (!albumLoading) requestAlbum(index);
+            } else {
+                photoIndex = index;
+                loadPhoto();
+            }
+        }
+    }
+
+    private int playbackCount() { return controller.usesWorldAlbum() ? albumCount : controller.photos().size(); }
+
+    private void requestAlbum(int index) {
+        confirmDelete = false;
+        albumLoading = true;
+        albumError = false;
+        albumTicket = controller.requestAlbumPhoto(index);
+    }
+
+    void albumSaved() {
+        if (playback && controller.usesWorldAlbum()) requestAlbum(-1);
+    }
+
+    void showAlbumPhoto(CameraAlbumPacket.Page page) {
+        if (!playback || !albumLoading || page.ticket() != albumTicket) return;
+        albumLoading = false;
+        clearPhoto();
+        if (page.count() < 0) {
+            albumError = true;
+            return;
+        }
+        albumCount = page.count();
+        photoIndex = page.index();
+        if (albumCount == 0) return;
+        try {
+            var photo = AlbumPhoto.decode(page.jpeg());
+            int width = photo.getWidth(), height = photo.getHeight();
+            var pixels = photo.getRGB(0,0,width,height,null,0,width);
+            var image = new NativeImage(width,height,false);
+            for (int y = 0; y < height; y++) {
+                for (int x = 0; x < width; x++) image.setPixel(x,y,pixels[y*width+x]);
+            }
+            displayPhoto(image);
+        } catch (IOException error) {
+            albumError = true;
         }
     }
 
     private boolean playbackClick(double x, double y, int w) {
-        if (playbackTexture != null && playbackDisp(w).contains(x,y)) {
-            toggleHistogram();
-            return true;
-        }
         if (y < UI_HEIGHT-16 || y >= UI_HEIGHT || x < 0 || x >= w) {
             return false;
         }
@@ -1008,17 +1757,22 @@ final class Z8Screen extends Screen {
         rawPlayback = !Files.isRegularFile(file) && Files.isRegularFile(CameraClient.photoFile(stem,"dng"));
         if (rawPlayback) return;
         try (var input = Files.newInputStream(file)) {
-            NativeImage image = NativeImage.read(input);
-            playbackWidth = image.getWidth();
-            playbackHeight = image.getHeight();
-            playbackTexture = new DynamicTexture(() -> "Z 8 playback",image);
-            minecraft.getTextureManager().register(PLAYBACK,playbackTexture);
+            displayPhoto(NativeImage.read(input));
         } catch (IOException error) {
             feedback(I18n.get("screen.physical_camera.viewfinder.read_failed"));
         }
     }
 
+    private void displayPhoto(NativeImage image) {
+        playbackWidth = image.getWidth();
+        playbackHeight = image.getHeight();
+        playbackTexture = new DynamicTexture(() -> "Camera playback",image);
+        minecraft.getTextureManager().register(PLAYBACK,playbackTexture);
+    }
+
     private void clearPhoto() {
+        confirmDelete = false;
+        photoCrop.reset();
         if (playbackTexture != null) {
             minecraft.getTextureManager().release(PLAYBACK);
             playbackTexture = null;
@@ -1029,20 +1783,28 @@ final class Z8Screen extends Screen {
     private void renderPlayback(GuiGraphicsExtractor g, int w, double mx, double my) {
         g.fill(0,0,w,UI_HEIGHT,BLACK);
         if (playbackTexture != null) {
-            boolean showHistogram = settings.playbackHistogram;
-            int imageSpace = showHistogram ? w-83 : w;
+            int imageSpace = w-83;
             int width = Math.min(imageSpace,(UI_HEIGHT-28)*playbackWidth/playbackHeight);
             int height = width*playbackHeight/playbackWidth;
-            g.blit(RenderPipelines.GUI_TEXTURED,PLAYBACK,(imageSpace-width)/2,(UI_HEIGHT-8-height)/2,0,0,
-                    width,height,playbackWidth,playbackHeight,playbackWidth,playbackHeight);
-            g.text(font,(photoIndex+1)+" / "+controller.photos().size(),6,3,WHITE);
-            renderDisp(g,playbackDisp(w),mx,my,showHistogram,true);
-            if (showHistogram) renderPhotoHistogram(g,w);
+            int sourceWidth = Math.max(1,playbackWidth/photoCrop.magnification());
+            int sourceHeight = Math.max(1,playbackHeight/photoCrop.magnification());
+            g.blit(RenderPipelines.GUI_TEXTURED,PLAYBACK,(imageSpace-width)/2,(UI_HEIGHT-8-height)/2,
+                    (float)(photoCrop.sourceX(0)*playbackWidth),(float)(photoCrop.sourceY(0)*playbackHeight),
+                    width,height,sourceWidth,sourceHeight,playbackWidth,playbackHeight);
+            g.text(font,(photoIndex+1)+" / "+playbackCount()+(photoCrop.enlarged() ? "   "+photoCrop.magnification()+"×" : ""),6,3,WHITE);
+            renderPhotoHistogram(g,w);
+            if (confirmDelete) {
+                g.nextStratum();
+                g.centeredText(font,ui("confirm_delete"),w/2,UI_HEIGHT-30,LCD_YELLOW);
+            }
         } else {
-            g.centeredText(font,controller.photos().isEmpty() ? I18n.get("screen.physical_camera.viewfinder.no_photos")
-                            : rawPlayback ? I18n.get("screen.physical_camera.viewfinder.raw_external")
-                                          : I18n.get("screen.physical_camera.viewfinder.no_preview"),
-                    w/2,UI_HEIGHT/2,WHITE);
+            String key;
+            if (controller.usesWorldAlbum()) {
+                key = albumLoading ? "album_loading" : albumError ? "read_failed" : "album_empty";
+            } else {
+                key = controller.photos().isEmpty() ? "no_photos" : rawPlayback ? "raw_external" : "no_preview";
+            }
+            g.centeredText(font,I18n.get("screen.physical_camera.viewfinder."+key),w/2,UI_HEIGHT/2,WHITE);
         }
         String[] labels = {"‹","›",I18n.get("screen.physical_camera.viewfinder.back")};
         for (int i = 0; i < labels.length; i++) {

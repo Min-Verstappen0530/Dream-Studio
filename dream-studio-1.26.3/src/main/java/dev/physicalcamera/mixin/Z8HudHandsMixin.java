@@ -8,6 +8,7 @@ import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.pipeline.TextureTarget;
 import com.mojang.blaze3d.resource.GraphicsResourceAllocator;
 import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
 import dev.physicalcamera.CameraClient;
 import dev.physicalcamera.GroundEquipmentPass;
@@ -196,6 +197,11 @@ abstract class Z8HudHandsMixin {
             physicalCamera$irisPhotoTarget = null;
             target.destroyBuffers();
         }
+    }
+
+    @Inject(method = "bobView", at = @At("HEAD"), cancellable = true)
+    private void physicalCamera$steadyView(CameraRenderState camera,PoseStack pose,CallbackInfo info) {
+        if (CameraClient.hasZ8View()) info.cancel();
     }
 
     @Inject(method = "close", at = @At("HEAD"), require = 0)

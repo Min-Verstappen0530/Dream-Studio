@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "QGQ",
+    "SCS",
+    "EME"
+  ],
+  "key": {
+    "Q": {
+      "item": "minecraft:quartz_block"
+    },
+    "G": {
+      "item": "physical_camera:optical_glass"
+    },
+    "S": {
+      "item": "physical_camera:structural_components"
+    },
+    "C": {
+      "item": "minecraft:cauldron"
+    },
+    "E": {
+      "item": "physical_camera:electronic_components"
+    },
+    "M": {
+      "item": "minecraft:magma_block"
+    }
+  },
+  "result": {
+    "id": "physical_camera:high_temperature_coater",
+    "count": 1
+  }
+}

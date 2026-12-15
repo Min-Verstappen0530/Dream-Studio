@@ -58,7 +58,7 @@ final class Optics {
         private Paraxial forwardParaxial(double slope) {
             double height = 1;
             double index = 1;
-            double previous = surfaces.getLast().offset;
+            double previous = surfaces.get(surfaces.size() - 1).offset;
             for (int i = surfaces.size() - 1; i >= 0; i--) {
                 Surface surface = surfaces.get(i);
                 height += slope * (previous - surface.offset);
@@ -107,7 +107,7 @@ final class Optics {
                 }
                 double n1 = before.index(wavelength);
                 double n2 = surface.after.index(wavelength);
-                double cosIncident = Math.clamp(-normal.dot(ray.direction), 0, 1);
+                double cosIncident = CameraMath.clamp(-normal.dot(ray.direction), 0, 1);
                 double ratio = n1 / n2;
                 double cosSquared = 1 - ratio * ratio * (1 - cosIncident * cosIncident);
                 if (cosSquared <= 0) {

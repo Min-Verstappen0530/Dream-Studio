@@ -1,0 +1,6933 @@
+{
+  "ambientocclusion": true,
+  "textures": {
+    "machine": "physical_camera:block/lens_grinding_station",
+    "particle": "#machine"
+  },
+  "elements": [
+    {
+      "name": "Left isolated rubber shoe",
+      "from": [
+        9.0,
+        0,
+        2.1
+      ],
+      "to": [
+        15.25,
+        0.72,
+        14.88
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.125,
+            0.125,
+            0.625,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            0.125,
+            0.125,
+            0.625,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            0.125,
+            0.125,
+            1.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            0.125,
+            0.125,
+            1.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            0.125,
+            0.125,
+            0.625,
+            1.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            0.125,
+            0.125,
+            0.625,
+            1.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Right isolated rubber shoe",
+      "from": [
+        0.75,
+        0,
+        2.1
+      ],
+      "to": [
+        7.0,
+        0.72,
+        14.88
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.125,
+            0.125,
+            0.625,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            0.125,
+            0.125,
+            0.625,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            0.125,
+            0.125,
+            1.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            0.125,
+            0.125,
+            1.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            0.125,
+            0.125,
+            0.625,
+            1.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            0.125,
+            0.125,
+            0.625,
+            1.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Cast base skid",
+      "from": [
+        0.44,
+        0.72,
+        1.47
+      ],
+      "to": [
+        15.56,
+        2.03,
+        15.42
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.125,
+            0.125,
+            5.5,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            4.125,
+            0.125,
+            5.5,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            4.125,
+            0.125,
+            5.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            4.125,
+            0.125,
+            5.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            4.125,
+            0.125,
+            5.5,
+            1.375
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            4.125,
+            0.125,
+            5.5,
+            1.375
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Base upper edge",
+      "from": [
+        0.73,
+        2.03,
+        1.86
+      ],
+      "to": [
+        15.27,
+        2.55,
+        15.17
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.125,
+            0.125,
+            11.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            10.125,
+            0.125,
+            11.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            10.125,
+            0.125,
+            11.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            10.125,
+            0.125,
+            11.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            10.125,
+            0.125,
+            11.375,
+            1.375
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            10.125,
+            0.125,
+            11.375,
+            1.375
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Coolant cabinet main skin",
+      "from": [
+        1.16,
+        2.38,
+        2.32
+      ],
+      "to": [
+        14.84,
+        10.0,
+        14.73
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.125,
+            0.125,
+            7.375,
+            0.75
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            6.125,
+            0.125,
+            7.375,
+            0.75
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            6.125,
+            0.125,
+            7.25,
+            0.75
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            6.125,
+            0.125,
+            7.25,
+            0.75
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            6.125,
+            0.125,
+            7.375,
+            1.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            6.125,
+            0.125,
+            7.375,
+            1.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Front cabinet seal",
+      "from": [
+        2.01,
+        3.04,
+        2.01
+      ],
+      "to": [
+        13.99,
+        9.23,
+        2.34
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.125,
+            0.125,
+            3.25,
+            0.625
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            2.125,
+            0.125,
+            3.25,
+            0.625
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            2.125,
+            0.125,
+            2.25,
+            0.625
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            2.125,
+            0.125,
+            2.25,
+            0.625
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            2.125,
+            0.125,
+            3.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            2.125,
+            0.125,
+            3.25,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Front cabinet panel",
+      "from": [
+        2.32,
+        3.33,
+        1.76
+      ],
+      "to": [
+        13.68,
+        8.94,
+        2.03
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.125,
+            0.125,
+            5.125,
+            0.625
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            4.125,
+            0.125,
+            5.125,
+            0.625
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.625
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.625
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            4.125,
+            0.125,
+            5.125,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            4.125,
+            0.125,
+            5.125,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Sliding sediment drawer recess",
+      "from": [
+        5.14,
+        3.8,
+        1.56
+      ],
+      "to": [
+        12.85,
+        7.75,
+        1.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.125,
+            0.125,
+            0.875,
+            0.5
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            0.125,
+            0.125,
+            0.875,
+            0.5
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            0.125,
+            0.125,
+            0.25,
+            0.5
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            0.125,
+            0.125,
+            0.25,
+            0.5
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            0.125,
+            0.125,
+            0.875,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            0.125,
+            0.125,
+            0.875,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Sliding sediment drawer",
+      "from": [
+        5.43,
+        4.03,
+        1.35
+      ],
+      "to": [
+        12.53,
+        7.54,
+        1.57
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.125,
+            0.125,
+            6.75,
+            0.5
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            6.125,
+            0.125,
+            6.75,
+            0.5
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            6.125,
+            0.125,
+            6.25,
+            0.5
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            6.125,
+            0.125,
+            6.25,
+            0.5
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            6.125,
+            0.125,
+            6.75,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            6.125,
+            0.125,
+            6.75,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Drawer grab rail",
+      "from": [
+        7.43,
+        6.07,
+        1.07
+      ],
+      "to": [
+        10.49,
+        6.64,
+        1.36
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            14.125,
+            0.125,
+            14.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            14.125,
+            0.125,
+            14.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            14.125,
+            0.125,
+            14.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            14.125,
+            0.125,
+            14.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            14.125,
+            0.125,
+            14.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            14.125,
+            0.125,
+            14.375,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Coolant gauge trim",
+      "from": [
+        2.91,
+        4.2,
+        1.44
+      ],
+      "to": [
+        4.59,
+        7.79,
+        1.77
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.5
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.5
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.5
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.5
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Coolant level slot",
+      "from": [
+        3.31,
+        4.53,
+        1.28
+      ],
+      "to": [
+        4.2,
+        7.44,
+        1.45
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.125,
+            4.125,
+            0.25,
+            4.375
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            0.125,
+            4.125,
+            0.25,
+            4.375
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            0.125,
+            4.125,
+            0.25,
+            4.375
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            0.125,
+            4.125,
+            0.25,
+            4.375
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            0.125,
+            4.125,
+            0.25,
+            4.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            0.125,
+            4.125,
+            0.25,
+            4.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Coolant level blue strip",
+      "from": [
+        3.5,
+        4.71,
+        1.22
+      ],
+      "to": [
+        4,
+        6.26,
+        1.29
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.125,
+            2.125,
+            12.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            12.125,
+            2.125,
+            12.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            12.125,
+            2.125,
+            12.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            12.125,
+            2.125,
+            12.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            12.125,
+            2.125,
+            12.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            12.125,
+            2.125,
+            12.25,
+            2.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Rear cabinet service cover",
+      "from": [
+        3.0,
+        3.34,
+        14.71
+      ],
+      "to": [
+        12.96,
+        8.72,
+        15.19
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.125,
+            0.125,
+            5.0,
+            0.625
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            4.125,
+            0.125,
+            5.0,
+            0.625
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.625
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.625
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            4.125,
+            0.125,
+            5.0,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            4.125,
+            0.125,
+            5.0,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Rear cabinet covered grip",
+      "from": [
+        6.2,
+        7.42,
+        15.18
+      ],
+      "to": [
+        9.82,
+        7.94,
+        15.54
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.125,
+            0.125,
+            10.5,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            10.125,
+            0.125,
+            10.5,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            10.125,
+            0.125,
+            10.5,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            10.125,
+            0.125,
+            10.5,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Wet grinding table slab",
+      "from": [
+        0.44,
+        9.85,
+        1.39
+      ],
+      "to": [
+        15.55,
+        11.43,
+        15.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.125,
+            0.125,
+            11.5,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            10.125,
+            0.125,
+            11.5,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            10.125,
+            0.125,
+            11.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            10.125,
+            0.125,
+            11.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            10.125,
+            0.125,
+            11.5,
+            1.375
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            10.125,
+            0.125,
+            11.5,
+            1.375
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Trim along wet table front",
+      "from": [
+        0.82,
+        10.82,
+        0.99
+      ],
+      "to": [
+        15.2,
+        11.35,
+        1.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.125,
+            0.125,
+            9.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            8.125,
+            0.125,
+            9.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            8.125,
+            0.125,
+            8.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            8.125,
+            0.125,
+            8.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            8.125,
+            0.125,
+            9.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            8.125,
+            0.125,
+            9.375,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Drain cup below table",
+      "from": [
+        5.3,
+        8.83,
+        5.44
+      ],
+      "to": [
+        9.97,
+        10.2,
+        9.28
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.125,
+            0.125,
+            4.5,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            4.125,
+            0.125,
+            4.5,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            4.125,
+            0.125,
+            4.5,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            4.125,
+            0.125,
+            4.5,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            4.125,
+            0.125,
+            4.5,
+            0.5
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            4.125,
+            0.125,
+            4.5,
+            0.5
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Rear drainage connector",
+      "from": [
+        5.71,
+        8.8,
+        14.46
+      ],
+      "to": [
+        8.53,
+        9.71,
+        15.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.125,
+            0.125,
+            10.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            10.125,
+            0.125,
+            10.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            10.125,
+            0.125,
+            10.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            10.125,
+            0.125,
+            10.375,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Pump enclosure side louver 0",
+      "from": [
+        0.86,
+        4.42,
+        5.12
+      ],
+      "to": [
+        1.18,
+        7.85,
+        5.61
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.375
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.375
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.375
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.375
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Pump enclosure side louver 1",
+      "from": [
+        0.86,
+        4.42,
+        6.76
+      ],
+      "to": [
+        1.18,
+        7.85,
+        7.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.375
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.375
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.375
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.375
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Pump enclosure side louver 2",
+      "from": [
+        0.86,
+        4.42,
+        8.4
+      ],
+      "to": [
+        1.18,
+        7.85,
+        8.89
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.375
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.375
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.375
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.375
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Pump enclosure side louver 3",
+      "from": [
+        0.86,
+        4.42,
+        10.04
+      ],
+      "to": [
+        1.18,
+        7.85,
+        10.53
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.375
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.375
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.375
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.375
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "C-frame broad shoe",
+      "from": [
+        3.2,
+        11.41,
+        10.05
+      ],
+      "to": [
+        12.8,
+        13.38,
+        14.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.125,
+            0.125,
+            5.0,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            4.125,
+            0.125,
+            5.0,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            4.125,
+            0.125,
+            4.5,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            4.125,
+            0.125,
+            4.5,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            4.125,
+            0.125,
+            5.0,
+            0.5
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            4.125,
+            0.125,
+            5.0,
+            0.5
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "C-frame upright",
+      "from": [
+        3.6,
+        13.32,
+        10.89
+      ],
+      "to": [
+        12.4,
+        16,
+        14.68
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.125,
+            1.003475,
+            6.875,
+            1.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            6.125,
+            1.003475,
+            6.875,
+            1.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            6.125,
+            1.003475,
+            6.5,
+            1.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            6.125,
+            1.003475,
+            6.5,
+            1.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            6.125,
+            0.125,
+            6.875,
+            0.5
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Rear load bridge",
+      "from": [
+        4.0,
+        13.9,
+        14.56
+      ],
+      "to": [
+        12.02,
+        16,
+        15.22
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.125,
+            0.940789,
+            4.875,
+            1.125
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            4.125,
+            0.940789,
+            4.875,
+            1.125
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            4.125,
+            0.940789,
+            4.25,
+            1.125
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            4.125,
+            0.940789,
+            4.25,
+            1.125
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            4.125,
+            0.125,
+            4.875,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Upright inset near side",
+      "from": [
+        3.31,
+        14.12,
+        11.68
+      ],
+      "to": [
+        3.65,
+        16,
+        14.16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.125,
+            0.94697,
+            4.25,
+            1.125
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            4.125,
+            0.94697,
+            4.25,
+            1.125
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            4.125,
+            0.94697,
+            4.375,
+            1.125
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            4.125,
+            0.94697,
+            4.375,
+            1.125
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.375
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Upright inset far side",
+      "from": [
+        12.36,
+        14.12,
+        11.68
+      ],
+      "to": [
+        12.7,
+        16,
+        14.16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.125,
+            0.94697,
+            4.25,
+            1.125
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            4.125,
+            0.94697,
+            4.25,
+            1.125
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            4.125,
+            0.94697,
+            4.375,
+            1.125
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            4.125,
+            0.94697,
+            4.375,
+            1.125
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.375
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Octagonal lower sump casting 0",
+      "from": [
+        5.0,
+        11.43,
+        1.67
+      ],
+      "to": [
+        11.0,
+        12.07,
+        3.43
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.125,
+            0.125,
+            4.625,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            4.125,
+            0.125,
+            4.625,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            4.125,
+            0.125,
+            4.625,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            4.125,
+            0.125,
+            4.625,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Octagonal lower sump casting 1",
+      "from": [
+        3.5,
+        11.43,
+        3.43
+      ],
+      "to": [
+        12.5,
+        12.07,
+        5.19
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.125,
+            0.125,
+            4.875,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            4.125,
+            0.125,
+            4.875,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            4.125,
+            0.125,
+            4.875,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            4.125,
+            0.125,
+            4.875,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Octagonal lower sump casting 2",
+      "from": [
+        2.75,
+        11.43,
+        5.19
+      ],
+      "to": [
+        13.25,
+        12.07,
+        6.95
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.125,
+            0.125,
+            5.125,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            4.125,
+            0.125,
+            5.125,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            4.125,
+            0.125,
+            5.125,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            4.125,
+            0.125,
+            5.125,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Octagonal lower sump casting 3",
+      "from": [
+        2.75,
+        11.43,
+        6.95
+      ],
+      "to": [
+        13.25,
+        12.07,
+        8.71
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.125,
+            0.125,
+            5.125,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            4.125,
+            0.125,
+            5.125,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            4.125,
+            0.125,
+            5.125,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            4.125,
+            0.125,
+            5.125,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Octagonal lower sump casting 4",
+      "from": [
+        3.5,
+        11.43,
+        8.71
+      ],
+      "to": [
+        12.5,
+        12.07,
+        10.47
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.125,
+            0.125,
+            4.875,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            4.125,
+            0.125,
+            4.875,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            4.125,
+            0.125,
+            4.875,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            4.125,
+            0.125,
+            4.875,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Octagonal lower sump casting 5",
+      "from": [
+        5.0,
+        11.43,
+        10.47
+      ],
+      "to": [
+        11.0,
+        12.07,
+        12.23
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.125,
+            0.125,
+            4.625,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            4.125,
+            0.125,
+            4.625,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            4.125,
+            0.125,
+            4.625,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            4.125,
+            0.125,
+            4.625,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Sloped coolant collecting bed 0",
+      "from": [
+        5.25,
+        12.07,
+        1.8
+      ],
+      "to": [
+        10.75,
+        12.39,
+        3.5167
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.125,
+            2.125,
+            6.625,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            6.125,
+            2.125,
+            6.625,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            6.125,
+            2.125,
+            6.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            6.125,
+            2.125,
+            6.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            6.125,
+            2.125,
+            6.625,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            6.125,
+            2.125,
+            6.625,
+            2.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Sloped coolant collecting bed 1",
+      "from": [
+        3.5,
+        12.07,
+        3.5167
+      ],
+      "to": [
+        12.5,
+        12.39,
+        5.2333
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.125,
+            2.125,
+            6.875,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            6.125,
+            2.125,
+            6.875,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            6.125,
+            2.125,
+            6.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            6.125,
+            2.125,
+            6.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            6.125,
+            2.125,
+            6.875,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            6.125,
+            2.125,
+            6.875,
+            2.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Sloped coolant collecting bed 2",
+      "from": [
+        3.0,
+        12.07,
+        5.2333
+      ],
+      "to": [
+        13.0,
+        12.39,
+        6.95
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.125,
+            2.125,
+            7.0,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            6.125,
+            2.125,
+            7.0,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            6.125,
+            2.125,
+            6.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            6.125,
+            2.125,
+            6.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            6.125,
+            2.125,
+            7.0,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            6.125,
+            2.125,
+            7.0,
+            2.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Sloped coolant collecting bed 3",
+      "from": [
+        3.0,
+        12.07,
+        6.95
+      ],
+      "to": [
+        13.0,
+        12.39,
+        8.6667
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.125,
+            2.125,
+            7.0,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            6.125,
+            2.125,
+            7.0,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            6.125,
+            2.125,
+            6.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            6.125,
+            2.125,
+            6.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            6.125,
+            2.125,
+            7.0,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            6.125,
+            2.125,
+            7.0,
+            2.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Sloped coolant collecting bed 4",
+      "from": [
+        3.5,
+        12.07,
+        8.6667
+      ],
+      "to": [
+        12.5,
+        12.39,
+        10.3833
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.125,
+            2.125,
+            6.875,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            6.125,
+            2.125,
+            6.875,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            6.125,
+            2.125,
+            6.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            6.125,
+            2.125,
+            6.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            6.125,
+            2.125,
+            6.875,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            6.125,
+            2.125,
+            6.875,
+            2.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Sloped coolant collecting bed 5",
+      "from": [
+        5.25,
+        12.07,
+        10.3833
+      ],
+      "to": [
+        10.75,
+        12.39,
+        12.1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.125,
+            2.125,
+            6.625,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            6.125,
+            2.125,
+            6.625,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            6.125,
+            2.125,
+            6.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            6.125,
+            2.125,
+            6.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            6.125,
+            2.125,
+            6.625,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            6.125,
+            2.125,
+            6.625,
+            2.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Recessed coolant ring 0/0",
+      "from": [
+        5.5,
+        12.39,
+        2.33
+      ],
+      "to": [
+        10.5,
+        12.52,
+        3.87
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.125,
+            2.125,
+            8.625,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            8.125,
+            2.125,
+            8.625,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            8.125,
+            2.125,
+            8.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            8.125,
+            2.125,
+            8.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            8.125,
+            2.125,
+            8.625,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            8.125,
+            2.125,
+            8.625,
+            2.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Recessed coolant ring 1/0",
+      "from": [
+        4.0,
+        12.39,
+        3.87
+      ],
+      "to": [
+        12.0,
+        12.52,
+        5.41
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.125,
+            2.125,
+            8.875,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            8.125,
+            2.125,
+            8.875,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            8.125,
+            2.125,
+            8.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            8.125,
+            2.125,
+            8.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            8.125,
+            2.125,
+            8.875,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            8.125,
+            2.125,
+            8.875,
+            2.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Recessed coolant ring 2/0",
+      "from": [
+        3.5,
+        12.39,
+        5.41
+      ],
+      "to": [
+        6.0,
+        12.52,
+        6.95
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.125,
+            2.125,
+            8.375,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            8.125,
+            2.125,
+            8.375,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            8.125,
+            2.125,
+            8.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            8.125,
+            2.125,
+            8.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            8.125,
+            2.125,
+            8.375,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            8.125,
+            2.125,
+            8.375,
+            2.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Recessed coolant ring 2/1",
+      "from": [
+        10.0,
+        12.39,
+        5.41
+      ],
+      "to": [
+        12.5,
+        12.52,
+        6.95
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.125,
+            2.125,
+            8.375,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            8.125,
+            2.125,
+            8.375,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            8.125,
+            2.125,
+            8.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            8.125,
+            2.125,
+            8.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            8.125,
+            2.125,
+            8.375,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            8.125,
+            2.125,
+            8.375,
+            2.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Recessed coolant ring 3/0",
+      "from": [
+        3.5,
+        12.39,
+        6.95
+      ],
+      "to": [
+        6.0,
+        12.52,
+        8.49
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.125,
+            2.125,
+            8.375,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            8.125,
+            2.125,
+            8.375,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            8.125,
+            2.125,
+            8.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            8.125,
+            2.125,
+            8.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            8.125,
+            2.125,
+            8.375,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            8.125,
+            2.125,
+            8.375,
+            2.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Recessed coolant ring 3/1",
+      "from": [
+        10.0,
+        12.39,
+        6.95
+      ],
+      "to": [
+        12.5,
+        12.52,
+        8.49
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.125,
+            2.125,
+            8.375,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            8.125,
+            2.125,
+            8.375,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            8.125,
+            2.125,
+            8.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            8.125,
+            2.125,
+            8.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            8.125,
+            2.125,
+            8.375,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            8.125,
+            2.125,
+            8.375,
+            2.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Recessed coolant ring 4/0",
+      "from": [
+        4.0,
+        12.39,
+        8.49
+      ],
+      "to": [
+        12.0,
+        12.52,
+        10.03
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.125,
+            2.125,
+            8.875,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            8.125,
+            2.125,
+            8.875,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            8.125,
+            2.125,
+            8.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            8.125,
+            2.125,
+            8.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            8.125,
+            2.125,
+            8.875,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            8.125,
+            2.125,
+            8.875,
+            2.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Recessed coolant ring 5/0",
+      "from": [
+        5.5,
+        12.39,
+        10.03
+      ],
+      "to": [
+        10.5,
+        12.52,
+        11.57
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.125,
+            2.125,
+            8.625,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            8.125,
+            2.125,
+            8.625,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            8.125,
+            2.125,
+            8.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            8.125,
+            2.125,
+            8.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            8.125,
+            2.125,
+            8.625,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            8.125,
+            2.125,
+            8.625,
+            2.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Raised continuous basin wall 0/0",
+      "from": [
+        4.81,
+        12.4,
+        1.76
+      ],
+      "to": [
+        11.19,
+        13.24,
+        2.76
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.125,
+            0.125,
+            4.75,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            4.125,
+            0.125,
+            4.75,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            4.125,
+            0.125,
+            4.75,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            4.125,
+            0.125,
+            4.75,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Raised continuous basin wall 1/0",
+      "from": [
+        3.81,
+        12.4,
+        2.76
+      ],
+      "to": [
+        5.46,
+        13.24,
+        3.76
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Raised continuous basin wall 1/1",
+      "from": [
+        10.54,
+        12.4,
+        2.76
+      ],
+      "to": [
+        12.19,
+        13.24,
+        3.76
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Raised continuous basin wall 2/0",
+      "from": [
+        2.81,
+        12.4,
+        3.76
+      ],
+      "to": [
+        4.05,
+        13.24,
+        10.14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            4.125,
+            0.125,
+            4.75,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            4.125,
+            0.125,
+            4.75,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.75
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.75
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Raised continuous basin wall 2/1",
+      "from": [
+        11.95,
+        12.4,
+        3.76
+      ],
+      "to": [
+        13.19,
+        13.24,
+        10.14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            4.125,
+            0.125,
+            4.75,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            4.125,
+            0.125,
+            4.75,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.75
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.75
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Raised continuous basin wall 3/0",
+      "from": [
+        3.81,
+        12.4,
+        10.14
+      ],
+      "to": [
+        5.46,
+        13.24,
+        11.14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Raised continuous basin wall 3/1",
+      "from": [
+        10.54,
+        12.4,
+        10.14
+      ],
+      "to": [
+        12.19,
+        13.24,
+        11.14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Raised continuous basin wall 4/0",
+      "from": [
+        4.81,
+        12.4,
+        11.14
+      ],
+      "to": [
+        11.19,
+        13.24,
+        12.14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.125,
+            0.125,
+            4.75,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            4.125,
+            0.125,
+            4.75,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            4.125,
+            0.125,
+            4.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            4.125,
+            0.125,
+            4.75,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            4.125,
+            0.125,
+            4.75,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Continuous satin basin lip 0/0",
+      "from": [
+        4.69,
+        13.23,
+        1.64
+      ],
+      "to": [
+        11.31,
+        13.56,
+        2.64
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.125,
+            0.125,
+            12.75,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            12.125,
+            0.125,
+            12.75,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            12.125,
+            0.125,
+            12.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            12.125,
+            0.125,
+            12.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            12.125,
+            0.125,
+            12.75,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            12.125,
+            0.125,
+            12.75,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Continuous satin basin lip 1/0",
+      "from": [
+        3.69,
+        13.23,
+        2.64
+      ],
+      "to": [
+        5.34,
+        13.56,
+        3.64
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.125,
+            0.125,
+            12.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            12.125,
+            0.125,
+            12.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            12.125,
+            0.125,
+            12.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            12.125,
+            0.125,
+            12.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            12.125,
+            0.125,
+            12.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            12.125,
+            0.125,
+            12.25,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Continuous satin basin lip 1/1",
+      "from": [
+        10.66,
+        13.23,
+        2.64
+      ],
+      "to": [
+        12.31,
+        13.56,
+        3.64
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.125,
+            0.125,
+            12.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            12.125,
+            0.125,
+            12.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            12.125,
+            0.125,
+            12.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            12.125,
+            0.125,
+            12.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            12.125,
+            0.125,
+            12.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            12.125,
+            0.125,
+            12.25,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Continuous satin basin lip 2/0",
+      "from": [
+        2.69,
+        13.23,
+        3.64
+      ],
+      "to": [
+        3.93,
+        13.56,
+        10.26
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.125,
+            0.125,
+            12.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            12.125,
+            0.125,
+            12.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            12.125,
+            0.125,
+            12.75,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            12.125,
+            0.125,
+            12.75,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            12.125,
+            0.125,
+            12.25,
+            0.75
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            12.125,
+            0.125,
+            12.25,
+            0.75
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Continuous satin basin lip 2/1",
+      "from": [
+        12.07,
+        13.23,
+        3.64
+      ],
+      "to": [
+        13.31,
+        13.56,
+        10.26
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.125,
+            0.125,
+            12.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            12.125,
+            0.125,
+            12.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            12.125,
+            0.125,
+            12.75,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            12.125,
+            0.125,
+            12.75,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            12.125,
+            0.125,
+            12.25,
+            0.75
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            12.125,
+            0.125,
+            12.25,
+            0.75
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Continuous satin basin lip 3/0",
+      "from": [
+        3.69,
+        13.23,
+        10.26
+      ],
+      "to": [
+        5.34,
+        13.56,
+        11.26
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.125,
+            0.125,
+            12.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            12.125,
+            0.125,
+            12.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            12.125,
+            0.125,
+            12.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            12.125,
+            0.125,
+            12.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            12.125,
+            0.125,
+            12.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            12.125,
+            0.125,
+            12.25,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Continuous satin basin lip 3/1",
+      "from": [
+        10.66,
+        13.23,
+        10.26
+      ],
+      "to": [
+        12.31,
+        13.56,
+        11.26
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.125,
+            0.125,
+            12.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            12.125,
+            0.125,
+            12.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            12.125,
+            0.125,
+            12.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            12.125,
+            0.125,
+            12.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            12.125,
+            0.125,
+            12.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            12.125,
+            0.125,
+            12.25,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Continuous satin basin lip 4/0",
+      "from": [
+        4.69,
+        13.23,
+        11.26
+      ],
+      "to": [
+        11.31,
+        13.56,
+        12.26
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.125,
+            0.125,
+            12.75,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            12.125,
+            0.125,
+            12.75,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            12.125,
+            0.125,
+            12.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            12.125,
+            0.125,
+            12.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            12.125,
+            0.125,
+            12.75,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            12.125,
+            0.125,
+            12.75,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Turntable pedestal 0",
+      "from": [
+        6.25,
+        12.4,
+        4.71
+      ],
+      "to": [
+        9.75,
+        13.72,
+        6.2033
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.125,
+            0.125,
+            10.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            10.125,
+            0.125,
+            10.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            10.125,
+            0.125,
+            10.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            10.125,
+            0.125,
+            10.375,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Turntable pedestal 1",
+      "from": [
+        5.75,
+        12.4,
+        6.2033
+      ],
+      "to": [
+        10.25,
+        13.72,
+        7.6967
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.125,
+            0.125,
+            10.5,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            10.125,
+            0.125,
+            10.5,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            10.125,
+            0.125,
+            10.5,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            10.125,
+            0.125,
+            10.5,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Turntable pedestal 2",
+      "from": [
+        6.25,
+        12.4,
+        7.6967
+      ],
+      "to": [
+        9.75,
+        13.72,
+        9.19
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.125,
+            0.125,
+            10.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            10.125,
+            0.125,
+            10.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            10.125,
+            0.125,
+            10.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            10.125,
+            0.125,
+            10.375,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Lens locating stage 0",
+      "from": [
+        6.25,
+        13.72,
+        4.0
+      ],
+      "to": [
+        9.75,
+        14.37,
+        5.18
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.125,
+            0.125,
+            12.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            12.125,
+            0.125,
+            12.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            12.125,
+            0.125,
+            12.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            12.125,
+            0.125,
+            12.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            12.125,
+            0.125,
+            12.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            12.125,
+            0.125,
+            12.375,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Lens locating stage 1",
+      "from": [
+        5.25,
+        13.72,
+        5.18
+      ],
+      "to": [
+        10.75,
+        14.37,
+        6.36
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.125,
+            0.125,
+            12.625,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            12.125,
+            0.125,
+            12.625,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            12.125,
+            0.125,
+            12.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            12.125,
+            0.125,
+            12.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            12.125,
+            0.125,
+            12.625,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            12.125,
+            0.125,
+            12.625,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Lens locating stage 2",
+      "from": [
+        5.0,
+        13.72,
+        6.36
+      ],
+      "to": [
+        11.0,
+        14.37,
+        7.54
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.125,
+            0.125,
+            12.625,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            12.125,
+            0.125,
+            12.625,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            12.125,
+            0.125,
+            12.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            12.125,
+            0.125,
+            12.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            12.125,
+            0.125,
+            12.625,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            12.125,
+            0.125,
+            12.625,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Lens locating stage 3",
+      "from": [
+        5.25,
+        13.72,
+        7.54
+      ],
+      "to": [
+        10.75,
+        14.37,
+        8.72
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.125,
+            0.125,
+            12.625,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            12.125,
+            0.125,
+            12.625,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            12.125,
+            0.125,
+            12.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            12.125,
+            0.125,
+            12.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            12.125,
+            0.125,
+            12.625,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            12.125,
+            0.125,
+            12.625,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Lens locating stage 4",
+      "from": [
+        6.25,
+        13.72,
+        8.72
+      ],
+      "to": [
+        9.75,
+        14.37,
+        9.9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.125,
+            0.125,
+            12.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            12.125,
+            0.125,
+            12.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            12.125,
+            0.125,
+            12.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            12.125,
+            0.125,
+            12.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            12.125,
+            0.125,
+            12.375,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            12.125,
+            0.125,
+            12.375,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Three-jaw nest ring 0/0",
+      "from": [
+        6.25,
+        14.37,
+        4.03
+      ],
+      "to": [
+        9.75,
+        14.72,
+        5.198
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.125,
+            2.125,
+            0.375,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            0.125,
+            2.125,
+            0.375,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            0.125,
+            2.125,
+            0.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            0.125,
+            2.125,
+            0.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            0.125,
+            2.125,
+            0.375,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            0.125,
+            2.125,
+            0.375,
+            2.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Three-jaw nest ring 1/0",
+      "from": [
+        5.25,
+        14.37,
+        5.198
+      ],
+      "to": [
+        6.0,
+        14.72,
+        6.366
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.125,
+            2.125,
+            0.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            0.125,
+            2.125,
+            0.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            0.125,
+            2.125,
+            0.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            0.125,
+            2.125,
+            0.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            0.125,
+            2.125,
+            0.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            0.125,
+            2.125,
+            0.25,
+            2.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Three-jaw nest ring 1/1",
+      "from": [
+        10.0,
+        14.37,
+        5.198
+      ],
+      "to": [
+        10.75,
+        14.72,
+        6.366
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.125,
+            2.125,
+            0.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            0.125,
+            2.125,
+            0.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            0.125,
+            2.125,
+            0.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            0.125,
+            2.125,
+            0.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            0.125,
+            2.125,
+            0.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            0.125,
+            2.125,
+            0.25,
+            2.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Three-jaw nest ring 2/0",
+      "from": [
+        5.0,
+        14.37,
+        6.366
+      ],
+      "to": [
+        5.75,
+        14.72,
+        7.534
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.125,
+            2.125,
+            0.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            0.125,
+            2.125,
+            0.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            0.125,
+            2.125,
+            0.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            0.125,
+            2.125,
+            0.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            0.125,
+            2.125,
+            0.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            0.125,
+            2.125,
+            0.25,
+            2.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Three-jaw nest ring 2/1",
+      "from": [
+        10.25,
+        14.37,
+        6.366
+      ],
+      "to": [
+        11.0,
+        14.72,
+        7.534
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.125,
+            2.125,
+            0.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            0.125,
+            2.125,
+            0.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            0.125,
+            2.125,
+            0.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            0.125,
+            2.125,
+            0.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            0.125,
+            2.125,
+            0.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            0.125,
+            2.125,
+            0.25,
+            2.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Three-jaw nest ring 3/0",
+      "from": [
+        5.25,
+        14.37,
+        7.534
+      ],
+      "to": [
+        6.0,
+        14.72,
+        8.702
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.125,
+            2.125,
+            0.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            0.125,
+            2.125,
+            0.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            0.125,
+            2.125,
+            0.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            0.125,
+            2.125,
+            0.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            0.125,
+            2.125,
+            0.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            0.125,
+            2.125,
+            0.25,
+            2.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Three-jaw nest ring 3/1",
+      "from": [
+        10.0,
+        14.37,
+        7.534
+      ],
+      "to": [
+        10.75,
+        14.72,
+        8.702
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.125,
+            2.125,
+            0.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            0.125,
+            2.125,
+            0.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            0.125,
+            2.125,
+            0.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            0.125,
+            2.125,
+            0.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            0.125,
+            2.125,
+            0.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            0.125,
+            2.125,
+            0.25,
+            2.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Three-jaw nest ring 4/0",
+      "from": [
+        6.25,
+        14.37,
+        8.702
+      ],
+      "to": [
+        9.75,
+        14.72,
+        9.87
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.125,
+            2.125,
+            0.375,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            0.125,
+            2.125,
+            0.375,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            0.125,
+            2.125,
+            0.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            0.125,
+            2.125,
+            0.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            0.125,
+            2.125,
+            0.375,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            0.125,
+            2.125,
+            0.375,
+            2.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Lens blank dark beveled edge 0",
+      "from": [
+        6.75,
+        14.54,
+        4.79
+      ],
+      "to": [
+        9.25,
+        15.21,
+        5.51
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.125,
+            2.125,
+            8.375,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            8.125,
+            2.125,
+            8.375,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            8.125,
+            2.125,
+            8.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            8.125,
+            2.125,
+            8.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            8.125,
+            2.125,
+            8.375,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            8.125,
+            2.125,
+            8.375,
+            2.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Lens blank dark beveled edge 1",
+      "from": [
+        6.25,
+        14.54,
+        5.51
+      ],
+      "to": [
+        9.75,
+        15.21,
+        6.23
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.125,
+            2.125,
+            8.375,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            8.125,
+            2.125,
+            8.375,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            8.125,
+            2.125,
+            8.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            8.125,
+            2.125,
+            8.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            8.125,
+            2.125,
+            8.375,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            8.125,
+            2.125,
+            8.375,
+            2.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Lens blank dark beveled edge 2",
+      "from": [
+        5.75,
+        14.54,
+        6.23
+      ],
+      "to": [
+        10.25,
+        15.21,
+        6.95
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.125,
+            2.125,
+            8.5,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            8.125,
+            2.125,
+            8.5,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            8.125,
+            2.125,
+            8.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            8.125,
+            2.125,
+            8.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            8.125,
+            2.125,
+            8.5,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            8.125,
+            2.125,
+            8.5,
+            2.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Lens blank dark beveled edge 3",
+      "from": [
+        5.75,
+        14.54,
+        6.95
+      ],
+      "to": [
+        10.25,
+        15.21,
+        7.67
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.125,
+            2.125,
+            8.5,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            8.125,
+            2.125,
+            8.5,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            8.125,
+            2.125,
+            8.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            8.125,
+            2.125,
+            8.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            8.125,
+            2.125,
+            8.5,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            8.125,
+            2.125,
+            8.5,
+            2.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Lens blank dark beveled edge 4",
+      "from": [
+        6.25,
+        14.54,
+        7.67
+      ],
+      "to": [
+        9.75,
+        15.21,
+        8.39
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.125,
+            2.125,
+            8.375,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            8.125,
+            2.125,
+            8.375,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            8.125,
+            2.125,
+            8.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            8.125,
+            2.125,
+            8.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            8.125,
+            2.125,
+            8.375,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            8.125,
+            2.125,
+            8.375,
+            2.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Lens blank dark beveled edge 5",
+      "from": [
+        6.75,
+        14.54,
+        8.39
+      ],
+      "to": [
+        9.25,
+        15.21,
+        9.11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.125,
+            2.125,
+            8.375,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            8.125,
+            2.125,
+            8.375,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            8.125,
+            2.125,
+            8.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            8.125,
+            2.125,
+            8.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            8.125,
+            2.125,
+            8.375,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            8.125,
+            2.125,
+            8.375,
+            2.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Optical blank cool translucent color 0",
+      "from": [
+        6.75,
+        15.18,
+        4.98
+      ],
+      "to": [
+        9.25,
+        15.62,
+        5.768
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.125,
+            2.125,
+            10.375,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            10.125,
+            2.125,
+            10.375,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            10.125,
+            2.125,
+            10.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            10.125,
+            2.125,
+            10.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            10.125,
+            2.125,
+            10.375,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            10.125,
+            2.125,
+            10.375,
+            2.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Optical blank cool translucent color 1",
+      "from": [
+        6.25,
+        15.18,
+        5.768
+      ],
+      "to": [
+        9.75,
+        15.62,
+        6.556
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.125,
+            2.125,
+            10.375,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            10.125,
+            2.125,
+            10.375,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            10.125,
+            2.125,
+            10.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            10.125,
+            2.125,
+            10.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            10.125,
+            2.125,
+            10.375,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            10.125,
+            2.125,
+            10.375,
+            2.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Optical blank cool translucent color 2",
+      "from": [
+        6.0,
+        15.18,
+        6.556
+      ],
+      "to": [
+        10.0,
+        15.62,
+        7.344
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.125,
+            2.125,
+            10.5,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            10.125,
+            2.125,
+            10.5,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            10.125,
+            2.125,
+            10.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            10.125,
+            2.125,
+            10.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            10.125,
+            2.125,
+            10.5,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            10.125,
+            2.125,
+            10.5,
+            2.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Optical blank cool translucent color 3",
+      "from": [
+        6.25,
+        15.18,
+        7.344
+      ],
+      "to": [
+        9.75,
+        15.62,
+        8.132
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.125,
+            2.125,
+            10.375,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            10.125,
+            2.125,
+            10.375,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            10.125,
+            2.125,
+            10.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            10.125,
+            2.125,
+            10.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            10.125,
+            2.125,
+            10.375,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            10.125,
+            2.125,
+            10.375,
+            2.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Optical blank cool translucent color 4",
+      "from": [
+        6.75,
+        15.18,
+        8.132
+      ],
+      "to": [
+        9.25,
+        15.62,
+        8.92
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.125,
+            2.125,
+            10.375,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            10.125,
+            2.125,
+            10.375,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            10.125,
+            2.125,
+            10.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            10.125,
+            2.125,
+            10.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            10.125,
+            2.125,
+            10.375,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            10.125,
+            2.125,
+            10.375,
+            2.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Optical blank raised polished face 0",
+      "from": [
+        7.0,
+        15.61,
+        5.28
+      ],
+      "to": [
+        9.0,
+        15.81,
+        5.948
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.125,
+            2.125,
+            12.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            12.125,
+            2.125,
+            12.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            12.125,
+            2.125,
+            12.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            12.125,
+            2.125,
+            12.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            12.125,
+            2.125,
+            12.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            12.125,
+            2.125,
+            12.25,
+            2.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Optical blank raised polished face 1",
+      "from": [
+        6.5,
+        15.61,
+        5.948
+      ],
+      "to": [
+        9.5,
+        15.81,
+        6.616
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.125,
+            2.125,
+            12.375,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            12.125,
+            2.125,
+            12.375,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            12.125,
+            2.125,
+            12.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            12.125,
+            2.125,
+            12.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            12.125,
+            2.125,
+            12.375,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            12.125,
+            2.125,
+            12.375,
+            2.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Optical blank raised polished face 2",
+      "from": [
+        6.25,
+        15.61,
+        6.616
+      ],
+      "to": [
+        9.75,
+        15.81,
+        7.284
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.125,
+            2.125,
+            12.375,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            12.125,
+            2.125,
+            12.375,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            12.125,
+            2.125,
+            12.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            12.125,
+            2.125,
+            12.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            12.125,
+            2.125,
+            12.375,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            12.125,
+            2.125,
+            12.375,
+            2.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Optical blank raised polished face 3",
+      "from": [
+        6.5,
+        15.61,
+        7.284
+      ],
+      "to": [
+        9.5,
+        15.81,
+        7.952
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.125,
+            2.125,
+            12.375,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            12.125,
+            2.125,
+            12.375,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            12.125,
+            2.125,
+            12.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            12.125,
+            2.125,
+            12.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            12.125,
+            2.125,
+            12.375,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            12.125,
+            2.125,
+            12.375,
+            2.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Optical blank raised polished face 4",
+      "from": [
+        7.0,
+        15.61,
+        7.952
+      ],
+      "to": [
+        9.0,
+        15.81,
+        8.62
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.125,
+            2.125,
+            12.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            12.125,
+            2.125,
+            12.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            12.125,
+            2.125,
+            12.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            12.125,
+            2.125,
+            12.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            12.125,
+            2.125,
+            12.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            12.125,
+            2.125,
+            12.25,
+            2.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Radial lens locating jaw 0",
+      "from": [
+        5.12,
+        13.93,
+        6.54
+      ],
+      "to": [
+        5.94,
+        14.73,
+        7.38
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            14.125,
+            0.125,
+            14.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            14.125,
+            0.125,
+            14.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            14.125,
+            0.125,
+            14.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            14.125,
+            0.125,
+            14.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            14.125,
+            0.125,
+            14.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            14.125,
+            0.125,
+            14.25,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Radial lens locating jaw 1",
+      "from": [
+        10.06,
+        13.93,
+        6.54
+      ],
+      "to": [
+        10.88,
+        14.73,
+        7.38
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            14.125,
+            0.125,
+            14.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            14.125,
+            0.125,
+            14.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            14.125,
+            0.125,
+            14.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            14.125,
+            0.125,
+            14.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            14.125,
+            0.125,
+            14.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            14.125,
+            0.125,
+            14.25,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Radial lens locating jaw 2",
+      "from": [
+        7.58,
+        13.93,
+        4.08
+      ],
+      "to": [
+        8.42,
+        14.73,
+        4.9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            14.125,
+            0.125,
+            14.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            14.125,
+            0.125,
+            14.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            14.125,
+            0.125,
+            14.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            14.125,
+            0.125,
+            14.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            14.125,
+            0.125,
+            14.25,
+            0.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            14.125,
+            0.125,
+            14.25,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Rear coolant return line",
+      "from": [
+        8.9,
+        9.6,
+        14.82
+      ],
+      "to": [
+        9.56,
+        16,
+        15.34
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.125,
+            0.531308,
+            10.25,
+            1.125
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            10.125,
+            0.531308,
+            10.25,
+            1.125
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            10.125,
+            0.531308,
+            10.25,
+            1.125
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            10.125,
+            0.531308,
+            10.25,
+            1.125
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            10.125,
+            0.125,
+            10.25,
+            0.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    },
+    {
+      "name": "Return line chassis retainer",
+      "from": [
+        8.61,
+        14.8,
+        14.93
+      ],
+      "to": [
+        9.9,
+        15.51,
+        15.49
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.125,
+            2.125,
+            0.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            0.125,
+            2.125,
+            0.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            0.125,
+            2.125,
+            0.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            0.125,
+            2.125,
+            0.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            0.125,
+            2.125,
+            0.25,
+            2.25
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            0.125,
+            2.125,
+            0.25,
+            2.25
+          ],
+          "texture": "#machine"
+        }
+      }
+    }
+  ]
+}

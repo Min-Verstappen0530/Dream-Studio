@@ -4,12 +4,17 @@
   "package": "dev.physicalcamera.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
+    "HdLensGeometryMixin",
+    "HdLensGlassRendererMixin",
+    "HdInventoryPortraitMixin",
     "MinecraftTargetAccess",
     "Z8GameRendererMixin",
     "Z8HandsMixin",
+    "PlayerCameraModelMixin", "PlayerCameraItemMixin", "PlayerCameraRendererMixin",
     "Z8HideHudMixin",
     "Z8ModelRotationMixin",
     "Z8IrisHandPassMixin",
+    "IrisRayWorkstationLightingMixin",
     "DroppedCameraLightMixin",
     "FramedCameraMixin"
   ],

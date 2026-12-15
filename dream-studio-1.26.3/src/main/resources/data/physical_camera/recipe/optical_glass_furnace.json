@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CHC",
+    "BFB",
+    "SMS"
+  ],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "H": "minecraft:hopper",
+    "B": "minecraft:bricks",
+    "F": "minecraft:blast_furnace",
+    "S": "minecraft:smooth_stone",
+    "M": "minecraft:magma_block"
+  },
+  "result": {
+    "id": "physical_camera:optical_glass_furnace",
+    "count": 1
+  }
+}

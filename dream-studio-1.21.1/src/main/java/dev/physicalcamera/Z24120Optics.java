@@ -160,20 +160,20 @@ final class Z24120Optics {
             for (int band = 0; band < channels.length; band++) {
                 Matrix focused = train[band].rebaseInput(principalPlane).travel(sensor);
                 double airy = DIFFRACTION_AIRY*Optics.WAVELENGTH_NM[band]*1e-6*fNumber;
-                double slope = Math.clamp((focused.b-reference.b)/reference.b,-.002,.002)*chromaticWeight;
+                double slope = CameraMath.clamp((focused.b-reference.b)/reference.b,-.002,.002)*chromaticWeight;
                 double focalError = (focused.a+focused.b*inverseFocus)*chromaticWeight;
-                double axial = Math.clamp(focalError,-axialLimit,axialLimit);
+                double axial = CameraMath.clamp(focalError,-axialLimit,axialLimit);
                 if (lens == ZoomLens.Z58_NOCT && band != 1) {
                     // The Noct's near/far test crops establish the sign and the
                     // strong stop-down trend. Retain a small traced variation.
                     double measured = band == 0 ? .00033 : .00044;
-                    double calibrated = Math.clamp(focalError,-measured*.08,measured*.08);
+                    double calibrated = CameraMath.clamp(focalError,-measured*.08,measured*.08);
                     axial = (measured+calibrated)*Math.pow(opening,2.5);
                 }
                 double b = reference.b*(1+slope);
                 double a = axial-b*inverseFocus;
                 double lateralLimit = lens == ZoomLens.Z24_120 ? .000062 : .00012;
-                double lateral = Math.clamp(-slope,-lateralLimit,lateralLimit);
+                double lateral = CameraMath.clamp(-slope,-lateralLimit,lateralLimit);
                 channels[band] = new Channel(a,b,lateral,airy);
             }
         }
@@ -232,7 +232,7 @@ final class Z24120Optics {
     }
 
     static Exposure focus(ZoomLens lens, double focal, double metres, double fNumber) {
-        double mark = lens.hasBuiltInConverter() ? lens.snapFocal(focal) : Math.clamp(focal,lens.wide,lens.tele);
+        double mark = lens.hasBuiltInConverter() ? lens.snapFocal(focal) : CameraMath.clamp(focal,lens.wide,lens.tele);
         Matrix[] train = prescription(lens,mark).at(mark,lens.opticalFocal(mark));
         return new Exposure(lens,train,mark,Math.max(metres,lens.minFocus(mark)),fNumber);
     }

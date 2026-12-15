@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=north,part=0,working=false": {
+      "model": "physical_camera:block/lens_grinding_station_0"
+    },
+    "facing=north,part=0,working=true": {
+      "model": "physical_camera:block/lens_grinding_station_0_working"
+    },
+    "facing=east,part=0,working=false": {
+      "model": "physical_camera:block/lens_grinding_station_0",
+      "y": 90
+    },
+    "facing=east,part=0,working=true": {
+      "model": "physical_camera:block/lens_grinding_station_0_working",
+      "y": 90
+    },
+    "facing=south,part=0,working=false": {
+      "model": "physical_camera:block/lens_grinding_station_0",
+      "y": 180
+    },
+    "facing=south,part=0,working=true": {
+      "model": "physical_camera:block/lens_grinding_station_0_working",
+      "y": 180
+    },
+    "facing=west,part=0,working=false": {
+      "model": "physical_camera:block/lens_grinding_station_0",
+      "y": 270
+    },
+    "facing=west,part=0,working=true": {
+      "model": "physical_camera:block/lens_grinding_station_0_working",
+      "y": 270
+    },
+    "facing=north,part=1,working=false": {
+      "model": "physical_camera:block/lens_grinding_station_1"
+    },
+    "facing=north,part=1,working=true": {
+      "model": "physical_camera:block/lens_grinding_station_1_working"
+    },
+    "facing=east,part=1,working=false": {
+      "model": "physical_camera:block/lens_grinding_station_1",
+      "y": 90
+    },
+    "facing=east,part=1,working=true": {
+      "model": "physical_camera:block/lens_grinding_station_1_working",
+      "y": 90
+    },
+    "facing=south,part=1,working=false": {
+      "model": "physical_camera:block/lens_grinding_station_1",
+      "y": 180
+    },
+    "facing=south,part=1,working=true": {
+      "model": "physical_camera:block/lens_grinding_station_1_working",
+      "y": 180
+    },
+    "facing=west,part=1,working=false": {
+      "model": "physical_camera:block/lens_grinding_station_1",
+      "y": 270
+    },
+    "facing=west,part=1,working=true": {
+      "model": "physical_camera:block/lens_grinding_station_1_working",
+      "y": 270
+    }
+  }
+}

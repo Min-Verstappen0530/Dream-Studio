@@ -32,7 +32,7 @@ final class Z8Settings {
     int compensationThirds;
     boolean autofocus = true, autoIso, focusLimit;
     private boolean extendedIso;
-    boolean grid, horizon, histogram, playbackHistogram;
+    boolean grid, horizon;
     Z8PhotoSize photoSize = Z8PhotoSize.HD;
     PhotoFormat photoFormat = PhotoFormat.BOTH;
     private double lockedDistance = 2;

@@ -2,6 +2,7 @@ package dev.physicalcamera.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.mojang.blaze3d.vertex.PoseStack;
 import dev.physicalcamera.CameraClient;
 import dev.physicalcamera.CameraRender1211;
 import net.minecraft.client.Camera;
@@ -16,6 +17,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(GameRenderer.class)
 abstract class Z8GameRendererMixin {
+    @Inject(method = "bobView", at = @At("HEAD"), cancellable = true)
+    private void physicalCamera$steadyView(PoseStack pose,float partialTick,CallbackInfo info) {
+        if (CameraClient.hasZ8View()) info.cancel();
+    }
+
     @Inject(method = "getFov", at = @At("RETURN"), cancellable = true)
     private void physicalCamera$projection(Camera camera, float delta, boolean world, CallbackInfoReturnable<Double> ci) {
         ci.setReturnValue(CameraRender1211.fov(ci.getReturnValue(),world));

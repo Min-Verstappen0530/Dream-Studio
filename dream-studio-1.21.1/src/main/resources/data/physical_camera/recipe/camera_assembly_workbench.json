@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SIS",
+    "EWE",
+    "PPP"
+  ],
+  "key": {
+    "S": {
+      "item": "physical_camera:structural_components"
+    },
+    "E": {
+      "item": "physical_camera:electronic_components"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "W": {
+      "item": "minecraft:crafting_table"
+    },
+    "P": {
+      "item": "minecraft:smooth_stone"
+    }
+  },
+  "result": {
+    "id": "physical_camera:camera_assembly_workbench",
+    "count": 1
+  }
+}

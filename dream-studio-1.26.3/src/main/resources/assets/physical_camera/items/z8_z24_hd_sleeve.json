@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "physical_camera:item/z8_z24_hd_sleeve",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": 14018803
+      }
+    ]
+  }
+}

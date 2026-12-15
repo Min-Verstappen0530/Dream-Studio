@@ -47,7 +47,7 @@ final class WorldScene implements Capture.Scene {
         }
         int light = Math.max(level.getMaxLocalRawBrightness(pos.relative(hit.getDirection())),
                 state.getLightEmission());
-        double illumination = Math.pow(Math.clamp(light / 15.0, 0, 1), 2);
+        double illumination = Math.pow(CameraMath.clamp(light / 15.0, 0, 1), 2);
         double face = switch (hit.getDirection()) {
             case UP -> 1;
             case DOWN -> 0.5;
@@ -58,7 +58,7 @@ final class WorldScene implements Capture.Scene {
     }
 
     private static long pack(int rgb, double illumination) {
-        return (Math.round(Math.clamp(illumination,0,1)*65535) << 24) | (rgb & 0xffffffL);
+        return (Math.round(CameraMath.clamp(illumination,0,1)*65535) << 24) | (rgb & 0xffffffL);
     }
 
     private Vec3 toWorld(Optics.Vector vector) {

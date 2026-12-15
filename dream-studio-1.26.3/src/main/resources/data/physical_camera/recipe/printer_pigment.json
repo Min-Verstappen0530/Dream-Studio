@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CMY",
+    "BBB",
+    "III"
+  ],
+  "key": {
+    "C": "minecraft:cyan_dye",
+    "M": "minecraft:magenta_dye",
+    "Y": "minecraft:yellow_dye",
+    "B": "minecraft:glass_bottle",
+    "I": "minecraft:iron_nugget"
+  },
+  "result": {
+    "id": "physical_camera:printer_pigment",
+    "count": 1
+  }
+}

@@ -42,13 +42,13 @@ final class Z8DepthEdge {
         var values = depth.inverseMetres();
         double inverse = values[centre];
 
-        double pixelRadiusX = Math.clamp(.5*stepU*width,.18,1);
-        double pixelRadiusY = Math.clamp(.5*stepV*height,.18,1);
+        double pixelRadiusX = CameraMath.clamp(.5*stepU*width,.18,1);
+        double pixelRadiusY = CameraMath.clamp(.5*stepV*height,.18,1);
         // A conservative footprint also supplies a fallback for corners and thin silhouettes.
         double rx = Math.max(pixelRadiusX,.54);
         double ry = Math.max(pixelRadiusY,.54);
-        double left = Math.clamp(px-rx,0,width), right = Math.clamp(px+rx,0,width);
-        double top = Math.clamp(py-ry,0,height), bottom = Math.clamp(py+ry,0,height);
+        double left = CameraMath.clamp(px-rx,0,width), right = CameraMath.clamp(px+rx,0,width);
+        double top = CameraMath.clamp(py-ry,0,height), bottom = CameraMath.clamp(py+ry,0,height);
         int firstX = (int)left, lastX = Math.min(width-1,(int)right);
         int firstY = (int)top, lastY = Math.min(height-1,(int)bottom);
 
@@ -143,7 +143,7 @@ final class Z8DepthEdge {
     // Exact area of the sensor pixel on one side of a line in depth-texel coordinates.
     private static double halfPlaneCoverage(double distance, double x, double y) {
         double a = Math.max(x,y), b = Math.min(x,y);
-        if (b < 1e-6) return Math.clamp(.5+distance/(2*a),0,1);
+        if (b < 1e-6) return CameraMath.clamp(.5+distance/(2*a),0,1);
         double d = Math.abs(distance);
         double tail = Math.max(0,a+b-d);
         double upper = d <= a-b ? .5+d/(2*a) : 1-tail*tail/(8*a*b);

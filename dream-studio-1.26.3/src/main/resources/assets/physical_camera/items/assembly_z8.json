@@ -1,7 +1,1 @@
-{
-  "oversized_in_gui": true,
-  "model": {
-    "type": "minecraft:model",
-    "model": "physical_camera:item/assembly_z8"
-  }
-}
+{"model":{"type":"minecraft:select","property":"minecraft:display_context","fallback":{"type":"minecraft:model","model":"physical_camera:item/assembly_z8"},"cases":[{"when":"gui","model":{"type":"minecraft:model","model":"physical_camera:item/lens_icon_nikon_z8"}}]}}

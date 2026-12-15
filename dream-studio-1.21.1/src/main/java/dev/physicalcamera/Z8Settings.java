@@ -32,7 +32,7 @@ final class Z8Settings {
     int compensationThirds;
     boolean autofocus = true, autoIso, focusLimit;
     private boolean extendedIso;
-    boolean grid, horizon, histogram, playbackHistogram;
+    boolean grid, horizon;
     Z8PhotoSize photoSize = Z8PhotoSize.HD;
     PhotoFormat photoFormat = PhotoFormat.BOTH;
     private double lockedDistance = 2;
@@ -81,7 +81,7 @@ final class Z8Settings {
     double autofocusNear() { return usesFocusLimit() ? lens.focusLimitMeters() : lens.minFocus(focal); }
     int firstAperture() { return lens.firstAperture(focal); }
     int lastAperture() { return lens.lastAperture(focal); }
-    int apertureIndex() { return Math.clamp(aperture,firstAperture(),lastAperture()); }
+    int apertureIndex() { return CameraMath.clamp(aperture,firstAperture(),lastAperture()); }
     int firstDistance() {
         int i = Arrays.binarySearch(DISTANCES,lens.minFocus(focal));
         return i < 0 ? Math.max(0,-i-2) : i;
@@ -180,7 +180,7 @@ final class Z8Settings {
                 seconds = boundedStep(shutterSteps(),aim*f*f*RecordingMedia.BASE_ISO/(reference*maximum),true);
                 required = aim*f*f*RecordingMedia.BASE_ISO/(reference*seconds);
             }
-            effectiveIso = (int)Math.round(Math.clamp(required,baseIso,maximum));
+            effectiveIso = (int)Math.round(CameraMath.clamp(required,baseIso,maximum));
         }
         double ev = Math.log(reference*effectiveIso*seconds/(RecordingMedia.BASE_ISO*f*f*.18))/Math.log(2);
         return new Exposure(seconds,f,effectiveIso,ev);
@@ -198,7 +198,7 @@ final class Z8Settings {
     private static double boundedStep(double[] steps, double target, boolean roundUp) {
         int index = Arrays.binarySearch(steps,target);
         if (index < 0) index = -index-(roundUp ? 1 : 2);
-        return steps[Math.clamp(index,0,steps.length-1)];
+        return steps[CameraMath.clamp(index,0,steps.length-1)];
     }
 
     static String shutterLabel(double seconds) {

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "physical_camera:block/photo_printer"
+    },
+    "facing=east": {
+      "model": "physical_camera:block/photo_printer",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "physical_camera:block/photo_printer",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "physical_camera:block/photo_printer",
+      "y": 270
+    }
+  }
+}

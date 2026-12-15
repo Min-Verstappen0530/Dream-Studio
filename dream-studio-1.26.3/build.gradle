@@ -2,13 +2,93 @@ plugins {
     id 'net.fabricmc.fabric-loom' version '1.17.21'
 }
 
-version = '1.0.2'
+version = '2.0.1'
 group = 'dev.physicalcamera'
 
+def gameVersion = providers.gradleProperty('gameVersion').orElse('26.3').get()
+def fabricVersions = [
+    '26.1': '0.145.1+26.1',
+    '26.1.1': '0.145.4+26.1.1',
+    '26.1.2': '0.155.3+26.1.2',
+    '26.2': '0.161.0+26.2',
+    '26.3': '0.160.5+26.3'
+]
+if (!fabricVersions.containsKey(gameVersion)) {
+    throw new GradleException("Unsupported build target: ${gameVersion}")
+}
+def usesOlderRenderer = gameVersion != '26.3'
+def usesDirectItemRenderer = gameVersion.startsWith('26.1')
+
+if (usesOlderRenderer) {
+    base.archivesName = "dream-studio-for-${gameVersion}"
+    def layers = usesDirectItemRenderer
+            ? [file('src/mc261/java'), file('src/mc262/java'), file('src/main/java')]
+            : [file('src/mc262/java'), file('src/main/java')]
+    def portSources = tasks.register('preparePortSources', Sync) {
+        layers.eachWithIndex { source, index ->
+            from(source) {
+                exclude { entry -> layers.take(index).any { new File(it, entry.path).isFile() } }
+            }
+        }
+        exclude 'dev/physicalcamera/DreamStudioJei.java', 'dev/physicalcamera/DreamStudioRei.java'
+        if (usesDirectItemRenderer) exclude 'dev/physicalcamera/HdItemBuffers.java',
+                'dev/physicalcamera/mixin/HdItemBufferMixin.java', 'dev/physicalcamera/mixin/HdItemBufferTintMixin.java'
+        into layout.buildDirectory.dir("generated/${gameVersion}/java")
+    }
+    sourceSets.main.java.setSrcDirs([])
+    sourceSets.main.java.srcDir(portSources)
+}
+
+tasks.named('processResources') {
+    inputs.property('gameVersion', gameVersion)
+    doLast {
+        if (!usesOlderRenderer) return
+        def parser = new groovy.json.JsonSlurper()
+        def rewrite = { file, data ->
+            file.setText(groovy.json.JsonOutput.toJson(data) + '\n', 'UTF-8')
+        }
+        def metadata = new File(destinationDir, 'fabric.mod.json')
+        def mod = parser.parse(metadata, 'UTF-8')
+        mod.depends.minecraft = gameVersion
+        mod.depends['fabric-api'] = ">=${fabricVersions[gameVersion]}"
+        mod.remove('suggests')
+        mod.entrypoints.remove('rei_client')
+        mod.entrypoints.remove('jei_mod_plugin')
+        rewrite(metadata, mod)
+        if (usesDirectItemRenderer) {
+            def mixinFile = new File(destinationDir, 'physical_camera.mixins.json')
+            def mixins = parser.parse(mixinFile, 'UTF-8')
+            mixins.client.removeAll(['HdItemBufferMixin', 'HdItemBufferTintMixin'])
+            rewrite(mixinFile, mixins)
+        }
+        fileTree(destinationDir).matching { include 'data/physical_camera/advancement/**/*.json' }.each { file ->
+            def advancement = parser.parse(file, 'UTF-8')
+            advancement.criteria?.values()?.each { criterion ->
+                if (criterion.trigger == 'minecraft:recipe_unlocked' && criterion.conditions?.containsKey('recipes')) {
+                    criterion.conditions.recipe = criterion.conditions.remove('recipes')
+                }
+            }
+            rewrite(file, advancement)
+        }
+    }
+}
+
+repositories {
+    maven { url = 'https://api.modrinth.com/maven' }
+    maven { url = 'https://maven.shedaniel.me' }
+    maven { url = 'https://maven.architectury.dev' }
+}
+
 dependencies {
-    minecraft 'com.mojang:minecraft:26.3'
+    if (!usesOlderRenderer) {
+        compileOnly (findProperty('basicMathJar') ? files(property('basicMathJar')) : 'me.shedaniel.cloth:basic-math:0.6.1')
+        compileOnly (findProperty('jeiJar') ? files(property('jeiJar')) : 'maven.modrinth:jei:M6ByCb5N')
+        compileOnly (findProperty('reiJar') ? files(property('reiJar')) : 'me.shedaniel:RoughlyEnoughItems-fabric:26.3.824')
+        compileOnly (findProperty('architecturyJar') ? files(property('architecturyJar')) : 'dev.architectury:architectury-fabric:22.0.6')
+    }
+    minecraft "com.mojang:minecraft:${gameVersion}"
     implementation 'net.fabricmc:fabric-loader:0.19.3'
-    implementation 'net.fabricmc.fabric-api:fabric-api:0.160.5+26.3'
+    implementation "net.fabricmc.fabric-api:fabric-api:${fabricVersions[gameVersion]}"
     compileOnly 'io.github.llamalad7:mixinextras-common:0.5.5'
 }
 
@@ -26,4 +106,9 @@ tasks.register('cameraCheck', JavaExec) {
 
 tasks.named('check') {
     dependsOn cameraCheck
+}
+
+tasks.named('test') {
+    // CameraCheck is invoked by check as an executable regression suite.
+    failOnNoDiscoveredTests = false
 }

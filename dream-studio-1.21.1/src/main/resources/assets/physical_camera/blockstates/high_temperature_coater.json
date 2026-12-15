@@ -1,0 +1,244 @@
+{
+  "variants": {
+    "facing=north,part=0,active=false": {
+      "model": "physical_camera:block/high_temperature_coater_0"
+    },
+    "facing=north,part=0,active=true": {
+      "model": "physical_camera:block/high_temperature_coater_0"
+    },
+    "facing=east,part=0,active=false": {
+      "model": "physical_camera:block/high_temperature_coater_0",
+      "y": 90
+    },
+    "facing=east,part=0,active=true": {
+      "model": "physical_camera:block/high_temperature_coater_0",
+      "y": 90
+    },
+    "facing=south,part=0,active=false": {
+      "model": "physical_camera:block/high_temperature_coater_0",
+      "y": 180
+    },
+    "facing=south,part=0,active=true": {
+      "model": "physical_camera:block/high_temperature_coater_0",
+      "y": 180
+    },
+    "facing=west,part=0,active=false": {
+      "model": "physical_camera:block/high_temperature_coater_0",
+      "y": 270
+    },
+    "facing=west,part=0,active=true": {
+      "model": "physical_camera:block/high_temperature_coater_0",
+      "y": 270
+    },
+    "facing=north,part=1,active=false": {
+      "model": "physical_camera:block/high_temperature_coater_1"
+    },
+    "facing=north,part=1,active=true": {
+      "model": "physical_camera:block/high_temperature_coater_1_working"
+    },
+    "facing=east,part=1,active=false": {
+      "model": "physical_camera:block/high_temperature_coater_1",
+      "y": 90
+    },
+    "facing=east,part=1,active=true": {
+      "model": "physical_camera:block/high_temperature_coater_1_working",
+      "y": 90
+    },
+    "facing=south,part=1,active=false": {
+      "model": "physical_camera:block/high_temperature_coater_1",
+      "y": 180
+    },
+    "facing=south,part=1,active=true": {
+      "model": "physical_camera:block/high_temperature_coater_1_working",
+      "y": 180
+    },
+    "facing=west,part=1,active=false": {
+      "model": "physical_camera:block/high_temperature_coater_1",
+      "y": 270
+    },
+    "facing=west,part=1,active=true": {
+      "model": "physical_camera:block/high_temperature_coater_1_working",
+      "y": 270
+    },
+    "facing=north,part=2,active=false": {
+      "model": "physical_camera:block/high_temperature_coater_2"
+    },
+    "facing=north,part=2,active=true": {
+      "model": "physical_camera:block/high_temperature_coater_2"
+    },
+    "facing=east,part=2,active=false": {
+      "model": "physical_camera:block/high_temperature_coater_2",
+      "y": 90
+    },
+    "facing=east,part=2,active=true": {
+      "model": "physical_camera:block/high_temperature_coater_2",
+      "y": 90
+    },
+    "facing=south,part=2,active=false": {
+      "model": "physical_camera:block/high_temperature_coater_2",
+      "y": 180
+    },
+    "facing=south,part=2,active=true": {
+      "model": "physical_camera:block/high_temperature_coater_2",
+      "y": 180
+    },
+    "facing=west,part=2,active=false": {
+      "model": "physical_camera:block/high_temperature_coater_2",
+      "y": 270
+    },
+    "facing=west,part=2,active=true": {
+      "model": "physical_camera:block/high_temperature_coater_2",
+      "y": 270
+    },
+    "facing=north,part=3,active=false": {
+      "model": "physical_camera:block/high_temperature_coater_3"
+    },
+    "facing=north,part=3,active=true": {
+      "model": "physical_camera:block/high_temperature_coater_3"
+    },
+    "facing=east,part=3,active=false": {
+      "model": "physical_camera:block/high_temperature_coater_3",
+      "y": 90
+    },
+    "facing=east,part=3,active=true": {
+      "model": "physical_camera:block/high_temperature_coater_3",
+      "y": 90
+    },
+    "facing=south,part=3,active=false": {
+      "model": "physical_camera:block/high_temperature_coater_3",
+      "y": 180
+    },
+    "facing=south,part=3,active=true": {
+      "model": "physical_camera:block/high_temperature_coater_3",
+      "y": 180
+    },
+    "facing=west,part=3,active=false": {
+      "model": "physical_camera:block/high_temperature_coater_3",
+      "y": 270
+    },
+    "facing=west,part=3,active=true": {
+      "model": "physical_camera:block/high_temperature_coater_3",
+      "y": 270
+    },
+    "facing=north,part=4,active=false": {
+      "model": "physical_camera:block/high_temperature_coater_4"
+    },
+    "facing=north,part=4,active=true": {
+      "model": "physical_camera:block/high_temperature_coater_4"
+    },
+    "facing=east,part=4,active=false": {
+      "model": "physical_camera:block/high_temperature_coater_4",
+      "y": 90
+    },
+    "facing=east,part=4,active=true": {
+      "model": "physical_camera:block/high_temperature_coater_4",
+      "y": 90
+    },
+    "facing=south,part=4,active=false": {
+      "model": "physical_camera:block/high_temperature_coater_4",
+      "y": 180
+    },
+    "facing=south,part=4,active=true": {
+      "model": "physical_camera:block/high_temperature_coater_4",
+      "y": 180
+    },
+    "facing=west,part=4,active=false": {
+      "model": "physical_camera:block/high_temperature_coater_4",
+      "y": 270
+    },
+    "facing=west,part=4,active=true": {
+      "model": "physical_camera:block/high_temperature_coater_4",
+      "y": 270
+    },
+    "facing=north,part=5,active=false": {
+      "model": "physical_camera:block/high_temperature_coater_5"
+    },
+    "facing=north,part=5,active=true": {
+      "model": "physical_camera:block/high_temperature_coater_5_working"
+    },
+    "facing=east,part=5,active=false": {
+      "model": "physical_camera:block/high_temperature_coater_5",
+      "y": 90
+    },
+    "facing=east,part=5,active=true": {
+      "model": "physical_camera:block/high_temperature_coater_5_working",
+      "y": 90
+    },
+    "facing=south,part=5,active=false": {
+      "model": "physical_camera:block/high_temperature_coater_5",
+      "y": 180
+    },
+    "facing=south,part=5,active=true": {
+      "model": "physical_camera:block/high_temperature_coater_5_working",
+      "y": 180
+    },
+    "facing=west,part=5,active=false": {
+      "model": "physical_camera:block/high_temperature_coater_5",
+      "y": 270
+    },
+    "facing=west,part=5,active=true": {
+      "model": "physical_camera:block/high_temperature_coater_5_working",
+      "y": 270
+    },
+    "facing=north,part=6,active=false": {
+      "model": "physical_camera:block/high_temperature_coater_6"
+    },
+    "facing=north,part=6,active=true": {
+      "model": "physical_camera:block/high_temperature_coater_6"
+    },
+    "facing=east,part=6,active=false": {
+      "model": "physical_camera:block/high_temperature_coater_6",
+      "y": 90
+    },
+    "facing=east,part=6,active=true": {
+      "model": "physical_camera:block/high_temperature_coater_6",
+      "y": 90
+    },
+    "facing=south,part=6,active=false": {
+      "model": "physical_camera:block/high_temperature_coater_6",
+      "y": 180
+    },
+    "facing=south,part=6,active=true": {
+      "model": "physical_camera:block/high_temperature_coater_6",
+      "y": 180
+    },
+    "facing=west,part=6,active=false": {
+      "model": "physical_camera:block/high_temperature_coater_6",
+      "y": 270
+    },
+    "facing=west,part=6,active=true": {
+      "model": "physical_camera:block/high_temperature_coater_6",
+      "y": 270
+    },
+    "facing=north,part=7,active=false": {
+      "model": "physical_camera:block/high_temperature_coater_7"
+    },
+    "facing=north,part=7,active=true": {
+      "model": "physical_camera:block/high_temperature_coater_7"
+    },
+    "facing=east,part=7,active=false": {
+      "model": "physical_camera:block/high_temperature_coater_7",
+      "y": 90
+    },
+    "facing=east,part=7,active=true": {
+      "model": "physical_camera:block/high_temperature_coater_7",
+      "y": 90
+    },
+    "facing=south,part=7,active=false": {
+      "model": "physical_camera:block/high_temperature_coater_7",
+      "y": 180
+    },
+    "facing=south,part=7,active=true": {
+      "model": "physical_camera:block/high_temperature_coater_7",
+      "y": 180
+    },
+    "facing=west,part=7,active=false": {
+      "model": "physical_camera:block/high_temperature_coater_7",
+      "y": 270
+    },
+    "facing=west,part=7,active=true": {
+      "model": "physical_camera:block/high_temperature_coater_7",
+      "y": 270
+    }
+  }
+}

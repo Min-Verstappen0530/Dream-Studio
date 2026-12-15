@@ -52,7 +52,8 @@ enum ZoomLens {
             case Z100_400 -> .002*2.09/Math.max(1.3,metres);
             case Z58_NOCT -> .16*.79/Math.max(.5,metres);
             case Z600_TC -> .16*6.1/Math.max(4.3,metres);
-            case Z14_24 -> 0;
+            // CameraLabs measured -1% at 14 mm and -2% at 24 mm from infinity to 0.35 m.
+            case Z14_24 -> -.0035*(1+fraction(focal))/Math.max(.28,metres);
             // Estimate near-limit breathing from the datasheet's 1:8 and
             // 1:4 reproduction ratios and 0.40/0.50 m subject distances.
             case XCD35_100 -> (.10-.275*fraction(focal))*minFocus(focal)/Math.max(minFocus(focal),metres);

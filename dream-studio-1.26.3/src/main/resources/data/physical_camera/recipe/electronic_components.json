@@ -1,0 +1,18 @@
+{
+  "type": "physical_camera:electronics_assembly",
+  "category": "misc",
+  "pattern": [
+    " R ",
+    "CQC",
+    " R "
+  ],
+  "key": {
+    "R": "minecraft:redstone",
+    "C": "minecraft:copper_ingot",
+    "Q": "minecraft:quartz"
+  },
+  "result": {
+    "id": "physical_camera:electronic_components",
+    "count": 4
+  }
+}

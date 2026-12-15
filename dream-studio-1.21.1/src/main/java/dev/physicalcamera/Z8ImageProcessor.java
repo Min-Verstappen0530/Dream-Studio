@@ -1,6 +1,6 @@
 package dev.physicalcamera;
 
-import java.awt.image.BufferedImage;
+import java.awt.image.RenderedImage;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.IntStream;
@@ -27,7 +27,7 @@ record Z8ImageProcessor(Z8PhotoSize size, short[] mosaic, int white) {
         return new Z8ImageProcessor(size,mosaic,response.white());
     }
 
-    BufferedImage cmos() {
-        return RecordingMedia.demosaic(mosaic,size.width,size.height,true,white);
+    RenderedImage cmos() {
+        return new MosaicImage(mosaic,size.width,size.height,white);
     }
 }

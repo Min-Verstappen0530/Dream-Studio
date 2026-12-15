@@ -1,0 +1,41 @@
+{
+  "type": "physical_camera:camera_body_assembly",
+  "category": "equipment",
+  "pattern": [
+    "STS",
+    "ECE",
+    "SDS"
+  ],
+  "key": {
+    "S": {
+      "item": "physical_camera:structural_components"
+    },
+    "E": {
+      "item": "physical_camera:electronic_components"
+    },
+    "C": {
+      "item": "physical_camera:full_frame_cmos"
+    },
+    "T": {
+      "item": "minecraft:comparator"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    }
+  },
+  "result": {
+    "id": "physical_camera:nikon_z8",
+    "count": 1
+  },
+  "counts": [
+    3,
+    2,
+    3,
+    4,
+    1,
+    4,
+    3,
+    1,
+    3
+  ]
+}

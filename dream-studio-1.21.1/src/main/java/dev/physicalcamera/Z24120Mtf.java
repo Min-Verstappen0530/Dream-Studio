@@ -128,7 +128,7 @@ final class Z24120Mtf {
                 case XCD35_100 -> XCD[xcdInterval+1];
             };
             double zoomBlend = lens == ZoomLens.XCD35_100
-                    ? Math.clamp((focalLength-XCD_FOCALS[xcdInterval])/(XCD_FOCALS[xcdInterval+1]-XCD_FOCALS[xcdInterval]),0,1)
+                    ? CameraMath.clamp((focalLength-XCD_FOCALS[xcdInterval])/(XCD_FOCALS[xcdInterval+1]-XCD_FOCALS[xcdInterval]),0,1)
                     : zoom;
             double stops = Math.max(0,2*Math.log(aperture/lens.wideOpen(focalLength))/Math.log(2));
             // At short distances the built-in TC loses some acuity, especially wide open.
@@ -146,8 +146,30 @@ final class Z24120Mtf {
         }
     }
 
+    static double ultrawideContrast30(double markedFocal, double height, boolean radial) {
+        int high = 1;
+        while (high < HEIGHT_MM.length-1 && height > HEIGHT_MM[high]) high++;
+        int low = high-1;
+        double field = CameraMath.clamp((height-HEIGHT_MM[low])/(HEIGHT_MM[high]-HEIGHT_MM[low]),0,1);
+        return mtf(ULTRAWIDE_WIDE,ULTRAWIDE_TELE,radial ? 3 : 2,low,high,field,
+                ZoomLens.Z14_24.fraction(markedFocal),1);
+    }
+
+    static double superteleContrast30(double mark, double height, double aperture, double inverse, boolean radial) {
+        int high = 1;
+        while (high < HEIGHT_MM.length-1 && height > HEIGHT_MM[high]) high++;
+        int low = high-1;
+        double field = CameraMath.clamp((height-HEIGHT_MM[low])/(HEIGHT_MM[high]-HEIGHT_MM[low]),0,1);
+        var lens = ZoomLens.Z600_TC;
+        double zoom = lens.fraction(mark);
+        double stops = Math.max(0,2*Math.log(aperture/lens.wideOpen(mark))/Math.log(2));
+        double close = lens.converterEngaged(mark) ? .80*Math.pow(4.3*inverse,2)*Math.exp(-1.4*stops) : 0;
+        return CameraMath.clamp(mtf(SUPERTELE,SUPERTELE_TC,radial ? 3 : 2,low,high,field,zoom,
+                aberrationResidual(lens,zoom,height,stops)+close),.6,.998);
+    }
+
     private static double aberrationResidual(ZoomLens lens, double zoom, double height, double stops) {
-        double field = Math.clamp(height/21.6,0,1);
+        double field = CameraMath.clamp(height/21.6,0,1);
         // Fit only the relative stop-down trend seen in OpticalLimits (24–120) and the
         // 100/400 mm test crops by PetaPixel. Nikon's curves supply the wide-open baseline.
         double rate = switch (lens) {
@@ -162,13 +184,13 @@ final class Z24120Mtf {
         return .28+.72*Math.exp(-rate*stops);
     }
 
-    private static double loss(double frequency, double offset) { return 1-Math.cos(Math.TAU*frequency*offset); }
+    private static double loss(double frequency, double offset) { return 1-Math.cos(CameraMath.TAU*frequency*offset); }
 
     private static Kernel kernel(double[][] wide, double[][] tele, double zoom, double height, double residual) {
         int high = 1;
         while (high < HEIGHT_MM.length-1 && height > HEIGHT_MM[high]) high++;
         int low = high-1;
-        double field = Math.clamp((height-HEIGHT_MM[low])/(HEIGHT_MM[high]-HEIGHT_MM[low]),0,1);
+        double field = CameraMath.clamp((height-HEIGHT_MM[low])/(HEIGHT_MM[high]-HEIGHT_MM[low]),0,1);
         // The stripe normal sets the blur direction: radial for M and tangential for S.
         double[] radial = weights(mtf(wide,tele,1,low,high,field,zoom,residual),mtf(wide,tele,3,low,high,field,zoom,residual));
         double[] tangent = weights(mtf(wide,tele,0,low,high,field,zoom,residual),mtf(wide,tele,2,low,high,field,zoom,residual));
@@ -200,8 +222,8 @@ final class Z24120Mtf {
 
     private static double[] weights(double mtf10, double mtf30) {
         double loss10 = 1-mtf10, loss30 = 1-mtf30;
-        double halo = Math.clamp((loss10*CORE_30-loss30*CORE_10)/DETERMINANT,0,loss30/HALO_30);
-        double core = Math.clamp((loss30-halo*HALO_30)/CORE_30,0,1-halo);
+        double halo = CameraMath.clamp((loss10*CORE_30-loss30*CORE_10)/DETERMINANT,0,loss30/HALO_30);
+        double core = CameraMath.clamp((loss30-halo*HALO_30)/CORE_30,0,1-halo);
         return new double[]{1-core-halo,core,halo};
     }
 

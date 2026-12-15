@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CHK",
+    "PGB",
+    "SSF"
+  ],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "H": "minecraft:hopper",
+    "K": "minecraft:cauldron",
+    "P": "minecraft:piston",
+    "G": "physical_camera:optical_glass",
+    "B": "minecraft:bricks",
+    "S": "minecraft:smooth_stone",
+    "F": "minecraft:furnace"
+  },
+  "result": {
+    "id": "physical_camera:lens_casting_station",
+    "count": 1
+  }
+}

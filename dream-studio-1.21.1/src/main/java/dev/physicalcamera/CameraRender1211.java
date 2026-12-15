@@ -28,6 +28,7 @@ public final class CameraRender1211 {
     public static float handFov() { return handFov; }
 
     public static void beginFrame() {
+        HeldCameraBuffers.trim();
         FrameReadback.poll();
         remixColourReady = false;
         if (!CameraClient.hasZ8View() && !CameraClient.needsCleanWorldFrame()) REMIX_FRAME.close();
@@ -52,7 +53,7 @@ public final class CameraRender1211 {
     }
 
     public static boolean deferMonitorHands() {
-        return CameraClient.showZ8Monitor() && (RemixCompatibility.active()
+        return HeldCameraBuffers.deferHands() && (RemixCompatibility.active()
                 || IrisCompatibility.packState() == IrisCompatibility.PackState.ACTIVE);
     }
 
@@ -61,12 +62,18 @@ public final class CameraRender1211 {
         var client = Minecraft.getInstance();
         var player = client.player;
         if (player == null || client.options.hideGui || player.isSpectator()) return;
+        boolean hadDepth = GL11.glIsEnabled(GL11.GL_DEPTH_TEST);
+        boolean wroteDepth = GL11.glGetBoolean(GL11.GL_DEPTH_WRITEMASK);
+        int comparison = GL11.glGetInteger(GL11.GL_DEPTH_FUNC);
         var previousProjection = RenderSystem.getProjectionMatrix();
         var sorting = RenderSystem.getVertexSorting();
         var modelView = RenderSystem.getModelViewStack();
         modelView.pushMatrix().identity();
         try {
             client.getMainRenderTarget().bindWrite(true);
+            RenderSystem.enableDepthTest();
+            RenderSystem.depthMask(true);
+            RenderSystem.depthFunc(GL11.GL_LEQUAL);
             RenderSystem.clear(GL11.GL_DEPTH_BUFFER_BIT,Minecraft.ON_OSX);
             RenderSystem.applyModelViewMatrix();
             RenderSystem.setProjectionMatrix(client.gameRenderer.getProjectionMatrix(handFov),VertexSorting.DISTANCE_TO_ORIGIN);
@@ -77,6 +84,9 @@ public final class CameraRender1211 {
             CameraClient.drawDeferredHands(() -> client.gameRenderer.itemInHandRenderer
                     .renderHandsWithItems(time,new PoseStack(),buffers,player,light));
         } finally {
+            RenderSystem.depthMask(wroteDepth);
+            RenderSystem.depthFunc(comparison);
+            if (!hadDepth) RenderSystem.disableDepthTest();
             client.gameRenderer.lightTexture().turnOffLightLayer();
             modelView.popMatrix();
             RenderSystem.applyModelViewMatrix();

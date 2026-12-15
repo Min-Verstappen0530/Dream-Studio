@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IPI",
+    "GCG",
+    "BMB"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "P": "minecraft:piston",
+    "G": "minecraft:glass",
+    "C": "minecraft:cauldron",
+    "B": "minecraft:bricks",
+    "M": "minecraft:magma_block"
+  },
+  "result": {
+    "id": "physical_camera:crystal_growth_furnace",
+    "count": 1
+  }
+}

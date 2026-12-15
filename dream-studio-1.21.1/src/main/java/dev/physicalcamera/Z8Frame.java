@@ -14,12 +14,14 @@ record Z8Frame(int width, int height, int[] pixels, double halfTan, Z8Depth dept
 
     static float[] integrateFrames(int width, int height, int[][] frames, double[] weights, SceneRadiometry[] scenes) {
         float[] result = new float[3*width*height];
+        double[] gains = new double[frames.length];
+        for (int i = 0; i < frames.length; i++) gains[i] = weights[i]*scenes[i].scale();
         IntStream.range(0,height).parallel().forEach(y -> {
             for (int x = 0; x < width; x++) {
                 int index = y*width+x;
                 double red = 0, green = 0, blue = 0;
                 for (int i = 0; i < frames.length; i++) {
-                    double gain = weights[i]*scenes[i].scale();
+                    double gain = gains[i];
                     int rgb = frames[i][index];
                     red += gain*linearRgb(rgb,0);
                     green += gain*linearRgb(rgb,1);
@@ -34,7 +36,7 @@ record Z8Frame(int width, int height, int[] pixels, double halfTan, Z8Depth dept
     }
     static double[][] aperturePoints(int samples, int blades) {
         double[][] points = new double[2][samples];
-        double blade = Math.TAU/blades;
+        double blade = CameraMath.TAU/blades;
         for (int i = 0; i < samples; i++) {
             double angle = i*Math.PI*(3-Math.sqrt(5));
             double edge = Math.cos(blade/2)/Math.cos(Math.IEEEremainder(angle,blade));
@@ -93,6 +95,10 @@ record Z8Frame(int width, int height, int[] pixels, double halfTan, Z8Depth dept
         Crop crop = nativePhoto ? new Crop(.5,.5) : crop(halfTan,aspect,focal,size.aspect(),sensor);
         double du = 2*crop.halfWidth/size.width;
         double dv = 2*crop.halfHeight/size.height;
+        if (optics.lens == ZoomLens.Z24_120 || optics.lens == ZoomLens.Z14_24
+                || optics.lens == ZoomLens.Z100_400 || optics.lens == ZoomLens.Z600_TC) {
+            return physicalZoom(optics,size,sensor,samples,du,dv,aspect);
+        }
         double pixelsPerMm = 1/(du*2*focal*halfTan*aspect);
         double sensorMmPerPixel = sensor.gateWidth(size.aspect())/size.width;
         double lensSetting = optics.lens == ZoomLens.XCD35_100 ? optics.indicatedFocal() : focal;
@@ -128,6 +134,98 @@ record Z8Frame(int width, int height, int[] pixels, double halfTan, Z8Depth dept
                     kernel,ax,ay,fieldRadius,sensorMmPerPixel,edges,neighbour);
             return gain*Math.fma(other-centre,edge.neighbourCoverage(),centre);
         };
+    }
+
+    private PhotonSampler physicalZoom(Z24120Optics.Exposure optics, Z8PhotoSize size, SensorFormat sensor,
+                                       int samples, double du, double dv, double aspect) {
+        var model = PhysicalZoomImaging.at(optics.lens,optics.indicatedFocal(),optics.focusMeters(),optics.fNumber(),samples);
+        var field = Z24120Field.forCamera(optics.lens,optics.indicatedFocal(),optics.fNumber(),sensor,size.aspect());
+        double focusInverse = 1/optics.focusMeters();
+        double mmPerPixel = sensor.gateWidth(size.aspect())/size.width;
+        double flux = optics.throughput()*RecordingMedia.Z8_DAYLIGHT_WHITE_FLUX;
+        double uPerTangent = 1/(2*halfTan*aspect), vPerTangent = 1/(2*halfTan);
+        int maxSamples = CameraMath.clamp(samples,1,CameraPreferences.MAX_SAMPLES);
+        var edges = depth == null ? null : new Z8DepthEdge(depth);
+        var pyramid = new PhotoPyramid(this,focusInverse);
+        return (x,y,band) -> {
+            double px = x+.5-size.width*.5, py = y+.5-size.height*.5;
+            double fieldSquared = Z24120Field.radiusSquared(2*px/size.width,2*py/size.height,size.aspect());
+            double mapping = field.sourceScale(fieldSquared);
+            double u = px*du*mapping, v = py*dv*mapping;
+            int index = depth == null ? -1 : depth.indexAt(.5+u,.5+v);
+            double inverse = depth == null ? focusInverse : depth.inverseMetres()[index];
+            double height = Math.hypot(px,py);
+            var bundle = model.at(band,height*mmPerPixel);
+            double pupilField = height*mmPerPixel/PhysicalZoomImaging.CORNER_MM;
+            double directionX = height == 0 ? 1 : px/height, directionY = height == 0 ? 0 : py/height;
+            // The measured mapping sets the chief ray. The tracing table only
+            // contributes the spread around it, so lateral colour is applied once.
+            double bandMapping = band == 1 || field.measured() == null ? mapping : field.sourceScale(fieldSquared,band);
+            double sx = .5+px*du*bandMapping, sy = .5+py*dv*bandMapping;
+            double gain = flux*field.transmission(fieldSquared);
+            var edge = edges == null ? null : edges.split(index,.5+u,.5+v,du*mapping,dv*mapping);
+            double centre = tracedColour(bundle,sx,sy,inverse,directionX,directionY,uPerTangent,vPerTangent,
+                    band,maxSamples,edges,edge == null ? null : edge.centre(),pyramid,model.area,pupilField,focusInverse);
+            if (edge == null || edge.neighbour() == null) return gain*centre;
+            double other = tracedColour(bundle,sx,sy,edge.neighbour().inverseDepth(),directionX,directionY,
+                    uPerTangent,vPerTangent,band,maxSamples,edges,edge.neighbour(),pyramid,model.area,pupilField,focusInverse);
+            return gain*Math.fma(other-centre,edge.neighbourCoverage(),centre);
+        };
+    }
+
+    private double tracedColour(PhysicalZoomImaging.Bundle bundle, double u, double v, double inverse,
+                                double rx, double ry, double uPerTangent, double vPerTangent,
+                                int band, int maxSamples, Z8DepthEdge edges, Z8DepthEdge.Layer layer,
+                                PhotoPyramid pyramid, PupilArea area, double pupilField, double focusInverse) {
+        double radius = bundle.rms(inverse);
+        if (radius*uPerTangent*width >= 8 && radius > 4*bundle.rms(focusInverse)) {
+            double continuous = area.integrate(pyramid,band,pupilField,inverse > focusInverse,rx,ry,u,v,
+                    radius*uPerTangent,radius*vPerTangent,inverse);
+            if (continuous >= 0) return continuous;
+        }
+        // Budget from the input footprint, since tracing past its Nyquist limit
+        // cannot recover additional scene detail from the colour/depth buffers.
+        double footprint = (radius+bundle.airy)*uPerTangent*width;
+        if (footprint < .18 || bundle.transmittedRays == 0) return tracedFallback(u,v,inverse,band,layer);
+        int requested = footprint < .7 ? 8 : footprint < 2 ? 16 : footprint < 6 ? 32
+                : footprint < 18 ? 64 : bundle.rayCount();
+        int count = Math.min(requested,maxSamples);
+        var prefilter = layer == null ? pyramid.at(2.5*footprint/Math.sqrt(count)) : null;
+        if (prefilter != null && count > 16) {
+            count = Math.max(16,count/2);
+            prefilter = pyramid.at(2.5*footprint/Math.sqrt(count));
+        }
+        double threshold = inverse+Math.max(.008,inverse*.08);
+        double sum = 0;
+        int accepted = 0;
+        for (int i = 0; i < count; i++) {
+            double r = bundle.radial(i,inverse);
+            double t = bundle.tangent(i,inverse);
+            double x = u+(rx*r-ry*t)*uPerTangent, y = v+(ry*r+rx*t)*vPerTangent;
+            if (x < 0 || x > 1 || y < 0 || y > 1) continue;
+            double colour;
+            if (depth == null) {
+                colour = prefilter == null ? channel(x,y,band) : prefilter.sample(x,y,band,inverse);
+            } else {
+                int index = depth.indexAt(x,y);
+                double sampleDepth = depth.inverseMetres()[index];
+                if (sampleDepth > threshold) {
+                    double spread = 2*bundle.rms(sampleDepth)+bundle.airy;
+                    if (r*r+t*t > spread*spread) continue;
+                }
+                colour = prefilter == null ? -1 : prefilter.sample(x,y,band,sampleDepth);
+                if (colour < 0) colour = edges.near(index) ? scaleRadiance(interpolateOnSurface(width,height,
+                        pixels,integrated,depth,x,y,band,sampleDepth,x,y)) : channel(x,y,band);
+            }
+            sum += colour;
+            accepted++;
+        }
+        return accepted > 0 ? sum/accepted : tracedFallback(u,v,inverse,band,layer);
+    }
+
+    private double tracedFallback(double u, double v, double inverse, int band, Z8DepthEdge.Layer layer) {
+        return layer == null ? channel(u,v,band)
+                : scaleRadiance(interpolateOnSurface(width,height,pixels,integrated,depth,u,v,band,inverse,layer.u(),layer.v()));
     }
 
     private double integrate(double u, double v, double du, double dv, double inverse,
@@ -212,7 +310,7 @@ record Z8Frame(int width, int height, int[] pixels, double halfTan, Z8Depth dept
 
     static double interpolateOnSurface(int width, int height, int[] pixels, float[] integrated, Z8Depth depth,
                                        double u, double v, int band, double inverse, double fallbackU, double fallbackV) {
-        double x = Math.clamp(u*width-.5,0,width-1), y = Math.clamp(v*height-.5,0,height-1);
+        double x = CameraMath.clamp(u*width-.5,0,width-1), y = CameraMath.clamp(v*height-.5,0,height-1);
         int xi = (int)x, yi = (int)y;
         double fractionX = x-xi, fractionY = y-yi;
         double sum = 0, weight = 0;
@@ -229,14 +327,17 @@ record Z8Frame(int width, int height, int[] pixels, double halfTan, Z8Depth dept
     }
 
     private static double interpolate(int width, int height, int[] pixels, float[] integrated, double u, double v, int band) {
-        double x = Math.clamp(u*width-.5,0,width-1);
-        double y = Math.clamp(v*height-.5,0,height-1);
-        int xi = (int)x, yi = (int)y;
-        int nextX = Math.min(xi+1,width-1), nextY = Math.min(yi+1,height-1);
-        double a = linear(pixels,integrated,yi*width+xi,band);
-        double b = linear(pixels,integrated,yi*width+nextX,band);
-        double c = linear(pixels,integrated,nextY*width+xi,band);
-        double d = linear(pixels,integrated,nextY*width+nextX,band);
+        double x = u*width-.5, y = v*height-.5;
+        int dx = 1, dy = width;
+        if (x < 0) x = 0;
+        if (y < 0) y = 0;
+        if (x >= width-1) { x = width-1; dx = 0; }
+        if (y >= height-1) { y = height-1; dy = 0; }
+        int xi = (int)x, yi = (int)y, offset = yi*width+xi;
+        double a = linear(pixels,integrated,offset,band);
+        double b = linear(pixels,integrated,offset+dx,band);
+        double c = linear(pixels,integrated,offset+dy,band);
+        double d = linear(pixels,integrated,offset+dy+dx,band);
         double top = Math.fma(b-a,x-xi,a), bottom = Math.fma(d-c,x-xi,c);
         return Math.fma(bottom-top,y-yi,top);
     }

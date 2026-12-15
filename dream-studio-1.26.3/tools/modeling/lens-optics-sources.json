@@ -1,0 +1,72 @@
+{
+  "Z24_120": {
+    "prescription": "https://patents.google.com/patent/WO2022259649A1/en",
+    "prescriptionDetail": "Numerical example 5, table 5. The in-game zoom scale uses 24–120 mm. The example's endpoint focal lengths are 24.70 and 116.50 mm.",
+    "calibration": "https://github.com/lensfun/lensfun/blob/37238fcef563196fb798f6151cb9023968b26c40/data/db/mil-nikon.xml",
+    "calibrationModel": "Nikkor Z 24-120mm f/4 S",
+    "calibrationResource": "assets/physical_camera/optics/nikon-z24-120-lensfun.csv",
+    "calibrationUsage": "Measured FX PTLens distortion, poly3 lateral colour and PA shading. The vignetting entries at 10 m and 1000 m are identical, so no independently measured focus-distance curve is available.",
+    "bokehReference": {
+      "review": "https://www.cameralabs.com/nikon-z-24-120mm-f4-s-review/2/",
+      "samples": [
+        {
+          "focalMm": 120,
+          "fNumber": 4,
+          "image": "https://www.cameralabs.com/wp-content/uploads/2022/01/bokeh_NikonZ24-120f4S_120f4_90843crops-945x300.jpg",
+          "centerMinorToMajor": 0.99,
+          "fxCornerMinorToMajorRange": [0.56, 0.64]
+        },
+        {
+          "focalMm": 120,
+          "fNumber": 5.6,
+          "image": "https://www.cameralabs.com/wp-content/uploads/2022/01/bokeh_NikonZ24-120f4S_120f5-6_90844crops-945x300.jpg"
+        },
+        {
+          "focalMm": 120,
+          "fNumber": 8,
+          "image": "https://www.cameralabs.com/wp-content/uploads/2022/01/bokeh_NikonZ24-120f4S_120f8_90845crops-945x300.jpg"
+        }
+      ],
+      "method": "At f/4, measure one isolated highlight per field. The ratio is the square root of the minor-to-major eigenvalue ratio of the connected luminance mask. Sweep the mask threshold from 35% to 65% of local peak above background.",
+      "scope": "Approximate shape targets from processed JPEG samples. Exact object and focus distances are unverified. The samples do not provide linear intensity, chromatic PSF, or absolute blur radius for fitting.",
+      "modelUse": "At the long end, an effective front aperture limits physically traced rays. Its 24.4 mm radius at 120 mm is a fitted model parameter, not a measurement of the front element."
+    },
+    "status": "Physical photo tracing with measured image-space characteristics."
+  },
+  "Z14_24": {
+    "prescription": "https://patents.google.com/patent/WO2021117563A1/en",
+    "referenceSimulation": "https://github.com/anvcor/lens-bench/blob/main/data/lenses/nikon-z-14-24mm-f2-8-s.json",
+    "prescriptionDetail": "Example 4. The reference simulator provides zoom and focus configurations, with a caveat about clear apertures inferred from ray envelopes.",
+    "calibration": "https://github.com/lensfun/lensfun/blob/master/data/db/mil-nikon.xml",
+    "calibrationModel": "Nikkor Z 14-24mm f/2.8 S",
+    "status": "Reference recorded for future model validation."
+  },
+  "Z58_NOCT": {
+    "prescription": "https://patents.google.com/patent/WO2019229849A1/en",
+    "referenceSimulation": "https://github.com/anvcor/lens-bench/blob/main/data/lenses/nikon-z-58mm-f0-95-noct-s.json",
+    "prescriptionDetail": "Example 1. The reference has four focus configurations.",
+    "calibration": null,
+    "status": "Reference recorded for future model validation."
+  },
+  "Z100_400": {
+    "prescription": "https://patents.google.com/patent/JP2022092388A/en",
+    "referenceSimulation": "https://github.com/anvcor/lens-bench/blob/main/data/lenses/nikon-z-100-400mm-f4-5-5-6-vr-s.json",
+    "prescriptionDetail": "Example 1. The reference simulator provides zoom and focus configurations, with a caveat about clear apertures inferred from ray envelopes.",
+    "calibration": "https://github.com/lensfun/lensfun/blob/master/data/db/mil-nikon.xml",
+    "calibrationModel": "Nikkor Z 100-400mm f/4.5-5.6 VR S",
+    "status": "Reference recorded for future model validation."
+  },
+  "Z600_TC": {
+    "prescription": null,
+    "calibration": null,
+    "sourceCaution": "Lens Bench's file named nikon-z-600mm-f4-vr-s describes an 800mm f/6.3 PF design. Lensfun's Z 600mm f/6.3 VR S is also a different lens.",
+    "constructionAndMtf": "https://imaging.nikon.com/imaging/lineup/lens/z-mount/z_600mmf4_tc_vr_s/index.html",
+    "testedBehaviour": "https://www.cameralabs.com/nikon-z-600mm-f4-tc-vr-s-review/2/",
+    "status": "The sequential model uses an estimated shared optical train and a separate built-in converter fitted to Nikon's published geometry and MTF. CameraLabs supplies focus breathing and bokeh trends."
+  },
+  "XCD35_100": {
+    "prescription": null,
+    "calibration": null,
+    "status": "No matching profile found in either source."
+  }
+}

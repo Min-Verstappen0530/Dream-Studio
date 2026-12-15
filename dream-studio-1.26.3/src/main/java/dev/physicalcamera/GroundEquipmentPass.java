@@ -13,11 +13,13 @@ import net.minecraft.client.renderer.feature.FeatureRenderDispatcher;
 import org.joml.Matrix4f;
 import org.slf4j.LoggerFactory;
 
-/** Draw dropped and framed camera equipment with vanilla diffuse shading against the existing world depth. */
+/** Draw world camera equipment with diffuse shading against the existing world depth. */
 public final class GroundEquipmentPass implements AutoCloseable {
     public interface EquipmentState {
         void physicalCamera$equipment(boolean equipment);
         boolean physicalCamera$equipment();
+        void physicalCamera$diffuseItem(boolean diffuse);
+        boolean physicalCamera$diffuseItem();
     }
 
     private static final ThreadLocal<GroundEquipmentPass> CURRENT = new ThreadLocal<>();

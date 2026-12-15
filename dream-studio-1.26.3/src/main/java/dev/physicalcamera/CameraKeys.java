@@ -19,7 +19,8 @@ final class CameraKeys {
         EV_UP("ev_up",UNKNOWN.getValue()), EV_DOWN("ev_down",UNKNOWN.getValue()),
         EXPOSURE_MODE("mode",UNKNOWN.getValue()), FOCUS_MODE("focus_mode",UNKNOWN.getValue()),
         METER_MODE("meter",UNKNOWN.getValue()), PHOTO_SIZE("photo_size",UNKNOWN.getValue()),
-        GRID("grid",UNKNOWN.getValue()), LEVEL("level",UNKNOWN.getValue()), HISTOGRAM("histogram",KEY_H);
+        GRID("grid",UNKNOWN.getValue()), LEVEL("level",UNKNOWN.getValue()),
+        Z8_QUICK("z8_quick",KEY_I);
 
         final String id;
         final int defaultCode;
@@ -27,11 +28,19 @@ final class CameraKeys {
     }
 
     private final EnumMap<Action,KeyMapping> bindings = new EnumMap<>(Action.class);
+    private static final Action[] ACTIONS = Action.values();
 
     CameraKeys() {
         var category = KeyMapping.Category.register(Identifier.fromNamespaceAndPath("physical_camera","z8"));
-        for (var action : Action.values()) {
+        for (var action : ACTIONS) {
             bindings.put(action,KeyMappingHelper.registerKeyMapping(new KeyMapping(action.id,action.defaultCode,category)));
+        }
+    }
+
+    void clearClicks() {
+        for (var action : ACTIONS) {
+            var binding = get(action);
+            while (binding.consumeClick()) {}
         }
     }
 

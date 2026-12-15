@@ -2,9 +2,6 @@ package dev.physicalcamera;
 
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.renderpearl.api.GpuFormat;
-import com.mojang.renderpearl.api.buffers.GpuBuffer;
-import com.mojang.renderpearl.api.textures.FilterMode;
 import java.nio.ByteOrder;
 import java.util.HashMap;
 import java.util.Map;
@@ -22,6 +19,7 @@ final class Z8FrameBuffer implements AutoCloseable {
     private static final long PREVIEW_INTERVAL = 16_000_000;
     private static final long LIGHT_INTERVAL = 120_000_000;
     private static final int BLUR_TAPS = 8;
+    private static final ThreadLocal<double[]> PUPIL_OFFSETS = ThreadLocal.withInitial(() -> new double[2*BLUR_TAPS]);
     private static final int RESOLUTION_STEP = 96;
     private static final double[][] APERTURE = Z8Frame.aperturePoints(BLUR_TAPS,9);
     private static final double[][] NOCT_APERTURE = Z8Frame.aperturePoints(BLUR_TAPS,11);
@@ -73,7 +71,7 @@ final class Z8FrameBuffer implements AutoCloseable {
             slowFrames = fastFrames = 0;
         }
         if (light == null || time-lastLightReading >= LIGHT_INTERVAL) {
-            light = SceneRadiometry.measurePreview(client.level,client.gameRenderer.mainCamera(),croppedHalfTan,croppedAspect);
+            light = SceneRadiometry.measurePreview(client.level,CameraPlatform.camera(client),croppedHalfTan,croppedAspect);
             lastLightReading = time;
         }
         var radiometry = light;
@@ -105,7 +103,7 @@ final class Z8FrameBuffer implements AutoCloseable {
         var result = new CompletableFuture<int[]>();
         int width = region.width(), height = region.height();
         var texture = target.getColorTexture();
-        if (texture.getFormat() != GpuFormat.RGBA8_UNORM) {
+        if (!ViewfinderTarget.canReadColour(target)) {
             Screenshot.takeScreenshot(target,image -> {
                 try (image) {
                     if (result.isCancelled()) return;
@@ -121,11 +119,10 @@ final class Z8FrameBuffer implements AutoCloseable {
             return result;
         }
         var device = RenderSystem.getDevice();
-        var buffer = device.createBuffer(() -> "Dream Studio viewfinder colour",
-                GpuBuffer.USAGE_MAP_READ | GpuBuffer.USAGE_COPY_DST,(long)width*height*Integer.BYTES);
+        var buffer = ViewfinderTarget.colourBuffer(width,height);
         try {
             device.createCommandEncoder().copyTextureToBuffer(texture,buffer,0,() -> {
-                try (buffer; var mapping = result.isCancelled() ? null : buffer.map(true,false)) {
+                try (buffer; var mapping = result.isCancelled() ? null : ViewfinderTarget.mapRead(buffer)) {
                     if (mapping == null) return;
                     var rgba = mapping.data().order(ByteOrder.LITTLE_ENDIAN).asIntBuffer();
                     int[] pixels = new int[width*height];
@@ -180,7 +177,7 @@ final class Z8FrameBuffer implements AutoCloseable {
             return LiveViewMeter.measure(view.mode(),view.focusU(),view.focusV(),view.aspect(),
                     (u,v) -> light*OpenMount.throughput(view.sensor(),u,v)/center);
         }
-        var lens = view.lens().field(view.focal(),aperture);
+        var lens = Z24120Field.forCamera(view.lens(),view.focal(),aperture,view.sensor(),view.aspect());
         return LiveViewMeter.measure(view.mode(),view.focusU(),view.focusV(),view.aspect(),(u,v) -> {
             double x = 2*u-1, y = 2*v-1;
             double radius = Z24120Field.radiusSquared(x,y,view.aspect());
@@ -205,7 +202,7 @@ final class Z8FrameBuffer implements AutoCloseable {
 
     void draw(GuiGraphicsExtractor g, int x, int y, int w, int h, Z8PhotoSize size,
               Z8Settings.Exposure exposure, boolean openMount, ZoomLens lens, double focal, double distance,
-              int workerLimit, boolean starlightView, boolean showHistogram) {
+              int workerLimit, boolean starlightView, InspectionCrop inspection) {
         // Starlight changes only the live display gain, independently of capture exposure.
         double displayGain = starlightView ? Math.pow(2,Math.clamp(-exposure.ev()-1,0,12)) : 1;
         var transfer = new Transfer(exposure.seconds(),exposure.aperture(),exposure.iso(),size,openMount,lens,focal,distance,displayGain);
@@ -214,9 +211,8 @@ final class Z8FrameBuffer implements AutoCloseable {
             catch (CompletionException error) { log(error); }
             finally { developing = null; }
         }
-        if (!showHistogram) histogram = null;
         if (sample != null && developing == null
-                && (displayed != sample || !transfer.equals(lastTransfer) || showHistogram && histogram == null)) {
+                && (displayed != sample || !transfer.equals(lastTransfer))) {
             var current = sample;
             long activeGeneration = generation;
             int widthLimit = previewWidth;
@@ -228,13 +224,15 @@ final class Z8FrameBuffer implements AutoCloseable {
                     return worker;
                 },null,false);
             }
-            developing = CompletableFuture.supplyAsync(() -> develop(current,transfer,widthLimit,showHistogram,activeGeneration),workers);
+            developing = CompletableFuture.supplyAsync(() -> develop(current,transfer,widthLimit,activeGeneration),workers);
         }
         if (texture == null) return;
         var crop = Z8Frame.aspectCrop(displayed.aspect(),size.aspect());
         float u = (float)crop.halfWidth(), v = (float)crop.halfHeight();
-        var sampler = RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR);
-        g.blit(texture.getTextureView(),sampler,x,y,x+w,y+h,.5f-u,.5f+u,.5f-v,.5f+v);
+        var sampler = RenderSystem.getSamplerCache().getClampToEdge(ViewfinderTarget.PREVIEW_FILTER);
+        g.blit(texture.getTextureView(),sampler,x,y,x+w,y+h,
+                (float)(.5+(2*inspection.sourceX(0)-1)*u),(float)(.5+(2*inspection.sourceX(1)-1)*u),
+                (float)(.5+(2*inspection.sourceY(0)-1)*v),(float)(.5+(2*inspection.sourceY(1)-1)*v));
     }
 
     ToneHistogram.Curve histogram() { return histogram; }
@@ -246,7 +244,7 @@ final class Z8FrameBuffer implements AutoCloseable {
                 || texture.getPixels().getHeight() != preview.height()) {
             var replacement = new DynamicTexture("Dream Studio exposure preview",preview.width(),preview.height(),false);
             try {
-                uploadPixels(replacement,preview.rgba());
+                ViewfinderTarget.uploadPixels(replacement,preview.rgba());
             } catch (RuntimeException | Error error) {
                 replacement.close();
                 throw error;
@@ -254,7 +252,7 @@ final class Z8FrameBuffer implements AutoCloseable {
             if (texture != null) texture.close();
             texture = replacement;
         } else {
-            uploadPixels(texture,preview.rgba());
+            ViewfinderTarget.uploadPixels(texture,preview.rgba());
         }
         lastTransfer = preview.transfer();
         displayed = preview.sample();
@@ -281,13 +279,7 @@ final class Z8FrameBuffer implements AutoCloseable {
         }
     }
 
-    private static void uploadPixels(DynamicTexture texture, int[] rgba) {
-        // Each int stores R, G, B, A from most to least significant byte.
-        texture.getPixels().getPixelBytes().order(ByteOrder.BIG_ENDIAN).asIntBuffer().put(rgba);
-        texture.upload();
-    }
-
-    private Preview develop(Sample sample, Transfer transfer, int maxWidth, boolean showHistogram, long activeGeneration) {
+    private Preview develop(Sample sample, Transfer transfer, int maxWidth, long activeGeneration) {
         if (activeGeneration != generation) throw new CancellationException();
         int width = Math.min(sample.width(),maxWidth);
         int height = Math.max(1,(int)Math.round(width/sample.aspect()));
@@ -295,7 +287,7 @@ final class Z8FrameBuffer implements AutoCloseable {
         long started = System.nanoTime();
         developPixels(sample,transfer,width,height,rgba,activeGeneration);
         if (activeGeneration != generation) throw new CancellationException();
-        var tones = showHistogram ? ToneHistogram.live(width,height,rgba) : null;
+        var tones = ToneHistogram.live(width,height,rgba);
         return new Preview(sample,transfer,width,height,rgba,tones,System.nanoTime()-started);
     }
 
@@ -307,7 +299,7 @@ final class Z8FrameBuffer implements AutoCloseable {
         var readout = RecordingMedia.Readout.forIso(transfer.iso(),true);
         var diffuse = transfer.openMount() ? openRadiance(sample) : null;
         var crop = Z8Frame.aspectCrop(sample.aspect(),transfer.size().aspect());
-        var lens = transfer.lens().field(transfer.focal(),transfer.aperture());
+        var lens = Z24120Field.forCamera(transfer.lens(),transfer.focal(),transfer.aperture(),format,transfer.size().aspect());
         var optics = diffuse == null ? Z24120Optics.focus(
                 transfer.lens(),transfer.focal(),transfer.distance(),transfer.aperture()) : null;
         double pixelsPerMm = sample.width()*2*crop.halfWidth()/format.gateWidth(transfer.size().aspect());
@@ -323,10 +315,12 @@ final class Z8FrameBuffer implements AutoCloseable {
             if (activeGeneration != generation) return;
             double v = (y+.5)/height;
             double fy = (v-.5)/crop.halfHeight();
+            double[] offsets = PUPIL_OFFSETS.get();
             for (int x = 0; x < width; x++) {
                 double u = (x+.5)/width;
                 double fx = (u-.5)/crop.halfWidth();
-                double radius = Z24120Field.radiusSquared(fx,fy,transfer.size().aspect());
+                double radius = lens.measured() == null ? Z24120Field.radiusSquared(fx,fy,transfer.size().aspect())
+                        : Z24120Field.radiusSquared(2*u-1,2*v-1,transfer.size().aspect());
                 double scale = lens.sourceScale(radius);
                 double sx = .5+(u-.5)*scale, sy = .5+(v-.5)*scale;
                 int index = depth == null ? -1 : depth.indexAt(sx,sy);
@@ -345,21 +339,28 @@ final class Z8FrameBuffer implements AutoCloseable {
                         pupilClip = optics.pupilClipping(radius);
                     }
                 }
+                var neighbour = edge == null ? null : edge.neighbour();
+                var centre = edge == null ? null : edge.centre();
+                double[] taps = null;
                 int rgb = 0;
                 for (int band = 0; band < 3; band++) {
-                    double colourScale = noct ? optics.colourScale(band,radius) : 1;
-                    double bandBlur = noct && band != 1 ? optics.spreadAtInverseDistance(inverse,band)*pixelsPerMm : blur;
+                    double colourScale = 1;
+                    if (noct) colourScale = optics.colourScale(band,radius);
+                    else if (band != 1 && lens.measured() != null) colourScale = lens.sourceScale(radius,band)/scale;
                     double uBand = .5+(sx-.5)*colourScale, vBand = .5+(sy-.5)*colourScale;
+                    // Reuse geometry across RGB unless the Noct changes the radius or a second layer used the scratch array.
+                    if (band == 0 || noct || neighbour != null) {
+                        double bandBlur = noct && band != 1 ? optics.spreadAtInverseDistance(inverse,band)*pixelsPerMm : blur;
+                        taps = pupilOffsets(offsets,sample,pupil,bandBlur,footprint,radialX,radialY,pupilClip);
+                    }
                     double radiance = diffuse == null
-                            ? filtered(sample,uBand,vBand,band,inverse,bandBlur,footprint,pupil,
-                                    radialX,radialY,pupilClip,edges,edge == null ? null : edge.centre()) : diffuse[band];
-                    if (edge != null && edge.neighbour() != null) {
-                        var layer = edge.neighbour();
-                        double otherDepth = layer.inverseDepth();
+                            ? filtered(sample,uBand,vBand,band,inverse,footprint,taps,edges,centre) : diffuse[band];
+                    if (neighbour != null) {
+                        double otherDepth = neighbour.inverseDepth();
                         double otherRadius = optics.spreadAtInverseDistance(otherDepth,noct ? band : 1)*pixelsPerMm;
                         double otherClip = optics.radiusAtInverseDistance(otherDepth,1)*pixelsPerMm > .65*footprint ? pupilClip : 0;
-                        double other = filtered(sample,uBand,vBand,band,otherDepth,otherRadius,footprint,
-                                pupil,radialX,radialY,otherClip,edges,layer);
+                        var otherTaps = pupilOffsets(offsets,sample,pupil,otherRadius,footprint,radialX,radialY,otherClip);
+                        double other = filtered(sample,uBand,vBand,band,otherDepth,footprint,otherTaps,edges,neighbour);
                         radiance = Math.fma(other-radiance,edge.neighbourCoverage(),radiance);
                     }
                     double linear = sensor.expectedLinear(flux*radiance,band,seconds,readout);
@@ -370,21 +371,28 @@ final class Z8FrameBuffer implements AutoCloseable {
         });
     }
 
-    private static double filtered(Sample sample, double x, double y, int band,
-                                   double inverse, double radius, double footprint, double[][] pupil,
-                                   double radialX, double radialY, double pupilClip, Z8DepthEdge edges,
-                                   Z8DepthEdge.Layer layer) {
-        double sum = layer == null ? resample(sample,x,y,band,footprint)
-                : onSurface(sample,x,y,band,inverse,layer.u(),layer.v());
-        if (radius < .65*footprint) return sum;
+    private static double[] pupilOffsets(double[] offsets, Sample sample, double[][] pupil, double radius,
+                                         double footprint, double radialX, double radialY, double pupilClip) {
+        if (radius < .65*footprint) return null;
         radius = Math.min(12*footprint,radius);
-        int count = 1;
-        double threshold = Math.max(.0015,inverse*.18);
         for (int i = 0; i < BLUR_TAPS; i++) {
             double px = pupil[0][i], py = pupil[1][i];
             double inward = Z8Frame.pupilOffset(px,py,radialX,radialY,pupilClip);
-            double dx = (px+radialX*inward)*radius, dy = (py+radialY*inward)*radius;
-            double u = x+dx/sample.width(), v = y+dy/sample.height();
+            offsets[2*i] = (px+radialX*inward)*radius/sample.width();
+            offsets[2*i+1] = (py+radialY*inward)*radius/sample.height();
+        }
+        return offsets;
+    }
+
+    private static double filtered(Sample sample, double x, double y, int band, double inverse,
+                                   double footprint, double[] offsets, Z8DepthEdge edges, Z8DepthEdge.Layer layer) {
+        double sum = layer == null ? resample(sample,x,y,band,footprint)
+                : onSurface(sample,x,y,band,inverse,layer.u(),layer.v());
+        if (offsets == null) return sum;
+        int count = 1;
+        double threshold = Math.max(.0015,inverse*.18);
+        for (int i = 0; i < BLUR_TAPS; i++) {
+            double u = x+offsets[2*i], v = y+offsets[2*i+1];
             if (u < 0 || u > 1 || v < 0 || v > 1) continue;
             // Keep the small live filter on the same surface, especially around leaf edges.
             int index = edges == null ? -1 : sample.depth().indexAt(u,v);
@@ -415,7 +423,7 @@ final class Z8FrameBuffer implements AutoCloseable {
         double aspect = displayed == null ? fallbackAspect : displayed.aspect();
         double tangent = displayed == null ? Math.tan(Math.toRadians(camera.getFov()/2)) : displayed.halfTan();
         var crop = Z8Frame.aspectCrop(aspect,size.aspect());
-        double scale = lastTransfer == null ? 1 : lastTransfer.lens().field(lastTransfer.focal(),lastTransfer.aperture())
+        double scale = lastTransfer == null ? 1 : Z24120Field.forCamera(lastTransfer.lens(),lastTransfer.focal(),lastTransfer.aperture(),size.sensor(),size.aspect())
                 .sourceScale(Z24120Field.radiusSquared(2*u-1,2*v-1,size.aspect()));
         double right = (u-.5)*4*crop.halfWidth()*tangent*aspect*scale;
         double up = (.5-v)*4*crop.halfHeight()*tangent*scale;
@@ -429,7 +437,7 @@ final class Z8FrameBuffer implements AutoCloseable {
     double displayedFocusDistance(double u, double v, Z8PhotoSize size, ZoomLens lens, double focal) {
         if (displayed == null || displayed.depth() == null || lastTransfer.lens() != lens || lastTransfer.focal() != focal
                 || System.nanoTime()-displayed.capturedAt() > 250_000_000) return Double.POSITIVE_INFINITY;
-        double scale = lens.field(focal,lastTransfer.aperture())
+        double scale = Z24120Field.forCamera(lens,focal,lastTransfer.aperture(),size.sensor(),size.aspect())
                 .sourceScale(Z24120Field.radiusSquared(2*u-1,2*v-1,size.aspect()));
         var crop = Z8Frame.aspectCrop(displayed.aspect(),size.aspect());
         return 1/displayed.depth().at(.5+(2*u-1)*crop.halfWidth()*scale,.5+(2*v-1)*crop.halfHeight()*scale);

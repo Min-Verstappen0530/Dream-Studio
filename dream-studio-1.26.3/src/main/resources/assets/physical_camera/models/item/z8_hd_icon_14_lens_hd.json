@@ -1,0 +1,1 @@
+{"gui_light":"front","textures":{"icon":"physical_camera:item/z8_hd_icon_14_lens_hd","particle":"#icon"},"elements":[{"from":[0,0,8],"to":[16,16,8],"faces":{"south":{"uv":[0,0,16,16],"texture":"#icon"}}}]}

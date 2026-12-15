@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IGI",
+    "EDE",
+    "SBS"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "G": "minecraft:glass_pane",
+    "E": "physical_camera:electronic_components",
+    "D": "minecraft:dispenser",
+    "S": "physical_camera:structural_components",
+    "B": "minecraft:black_dye"
+  },
+  "result": {
+    "id": "physical_camera:photo_printer",
+    "count": 1
+  }
+}

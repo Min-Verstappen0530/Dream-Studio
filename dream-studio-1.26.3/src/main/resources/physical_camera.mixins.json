@@ -4,8 +4,11 @@
   "package": "dev.physicalcamera.mixin",
   "plugin": "dev.physicalcamera.mixin.CameraMixinPlugin",
   "compatibilityLevel": "JAVA_25",
-  "client": ["Z8HandsMixin", "Z8CameraFov", "Z8HudHandsMixin", "Z8IrisHandPassMixin", "Z8IrisHandFallbackMixin",
-    "DepthReadbackMixin", "Z8PhotoCullingMixin", "Z8IrisStillProjectionMixin", "PhotoTargetAttachments",
-    "DroppedCameraLightMixin", "DroppedCameraStateMixin", "FramedCameraMixin"],
+  "client": ["Z8HandsMixin",
+    "PlayerCameraModelMixin", "PlayerCameraItemMixin", "AvatarCameraRendererMixin", "AvatarCameraStateMixin", "Z8CameraFov", "Z8HudHandsMixin", "Z8IrisHandPassMixin", "Z8IrisHandFallbackMixin",
+    "DepthReadbackMixin", "Z8PhotoCullingMixin", "Z8IrisStillProjectionMixin", "IrisRayWorkstationLightingMixin", "PhotoTargetAttachments",
+    "DroppedCameraLightMixin", "DroppedCameraStateMixin", "FramedCameraMixin",
+    "HdLensGeometryMixin", "HdLensCoatingMixin", "HdLensBoundsMixin", "HdInventoryPortraitMixin",
+    "HdItemBufferMixin", "HdItemBufferTintMixin"],
   "injectors": {"defaultRequire": 1}
 }

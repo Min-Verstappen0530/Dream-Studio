@@ -1,0 +1,25 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "physical_camera:item/nikkor_z_100_400_hd",
+      "tints": [
+        {
+          "type": "minecraft:constant",
+          "value": 14018803
+        }
+      ]
+    },
+    "cases": [
+      {
+        "when": "gui",
+        "model": {
+          "type": "minecraft:model",
+          "model": "physical_camera:item/z100_hd_icon"
+        }
+      }
+    ]
+  }
+}

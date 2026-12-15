@@ -1,11 +1,16 @@
 package dev.physicalcamera;
 
 import java.awt.image.BufferedImage;
+import java.awt.image.RenderedImage;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.util.Random;
+import javax.imageio.IIOImage;
 import javax.imageio.ImageIO;
+import javax.imageio.ImageTypeSpecifier;
+import javax.imageio.metadata.IIOMetadataNode;
 
 final class Capture {
     @FunctionalInterface
@@ -87,17 +92,46 @@ final class Capture {
     }
 
     void writeCmosFiles(Path png, Path dng, int cmosIso) throws IOException {
+        writeCmosFiles(png,dng,cmosIso,0,null);
+    }
+
+    BufferedImage writeCmosFiles(Path png, Path dng, int cmosIso, int albumResolution, PhotoExif exif) throws IOException {
         if (pixel != width*height) {
             throw new IllegalStateException("Exposure is still in progress.");
         }
         var mosaic = RecordingMedia.cmosMosaic(exposure,width,height,seconds,cmosIso,new Random(seed ^ 19));
-        writeImage(RecordingMedia.demosaic(mosaic,width,height,false),png);
-        RawDng.write(dng,width,height,mosaic);
+        writeImage(RecordingMedia.demosaic(mosaic,width,height,false),png,exif);
+        RawDng.write(dng,width,height,mosaic,SensorFormat.Z8_FX,exif);
+        return albumResolution == 0 ? null : AlbumPhoto.fromMosaic(mosaic,width,height,RecordingMedia.ADC_MAX,albumResolution);
     }
 
-    static void writeImage(BufferedImage image, Path path) throws IOException {
-        if (!ImageIO.write(image,"png",path.toFile())) {
-            throw new IOException("No PNG writer available.");
+    static void writeImage(RenderedImage image, Path path, PhotoExif exif) throws IOException {
+        var writers = ImageIO.getImageWritersByFormatName("png");
+        if (!writers.hasNext()) throw new IOException("No PNG writer available.");
+        var writer = writers.next();
+        Path temporary = Files.createTempFile(path.toAbsolutePath().getParent(),"capture-",".tmp");
+        try {
+            try (var output = ImageIO.createImageOutputStream(temporary.toFile())) {
+                writer.setOutput(output);
+                var settings = writer.getDefaultWriteParam();
+                var metadata = writer.getDefaultImageMetadata(ImageTypeSpecifier.createFromRenderedImage(image),settings);
+                if (exif != null) {
+                    String format = metadata.getNativeMetadataFormatName();
+                    var root = new IIOMetadataNode(format);
+                    var chunks = new IIOMetadataNode("UnknownChunks");
+                    var chunk = new IIOMetadataNode("UnknownChunk");
+                    chunk.setAttribute("type","eXIf");
+                    chunk.setUserObject(exif.pngProfile());
+                    chunks.appendChild(chunk);
+                    root.appendChild(chunks);
+                    metadata.mergeTree(format,root);
+                }
+                writer.write(null,new IIOImage(image,null,metadata),settings);
+            }
+            Files.move(temporary,path,StandardCopyOption.REPLACE_EXISTING);
+        } finally {
+            writer.dispose();
+            Files.deleteIfExists(temporary);
         }
     }
 }

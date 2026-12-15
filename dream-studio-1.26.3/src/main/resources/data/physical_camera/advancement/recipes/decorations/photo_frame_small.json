@@ -1,0 +1,25 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "glass": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:glass_pane"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "glass"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "physical_camera:photo_frame_small"
+    ]
+  }
+}

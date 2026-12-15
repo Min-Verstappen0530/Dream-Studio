@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RRR",
+    "RGR",
+    "RRR"
+  ],
+  "key": {
+    "R": "minecraft:stick",
+    "G": "minecraft:glass_pane"
+  },
+  "result": {
+    "id": "physical_camera:photo_frame_small",
+    "count": 1
+  }
+}

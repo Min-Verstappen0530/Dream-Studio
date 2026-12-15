@@ -1,16 +1,16 @@
 package dev.physicalcamera;
 
+import static dev.physicalcamera.TiffDirectory.*;
+
 import java.io.BufferedOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 
 /** Uncompressed TIFF/DNG with packed 10-bit or native-order 16-bit CFA samples. */
@@ -19,15 +19,13 @@ final class RawDng {
     static final int WHITE = (1<<BITS)-1;
     private static final int ROWS_PER_STRIP = 64;
 
-    private record Tag(int id, int type, int count, byte[] data) {}
-
     private RawDng() {}
 
     static void write(Path path, int width, int height, short[] mosaic) throws IOException {
-        write(path,width,height,mosaic,SensorFormat.Z8_FX);
+        write(path,width,height,mosaic,SensorFormat.Z8_FX,null);
     }
 
-    static void write(Path path, int width, int height, short[] mosaic, SensorFormat sensor) throws IOException {
+    static void write(Path path, int width, int height, short[] mosaic, SensorFormat sensor, PhotoExif exif) throws IOException {
         if (width <= 0 || height <= 0 || (long)width*height != mosaic.length) {
             throw new IllegalArgumentException("RAW raster dimensions do not match the mosaic");
         }
@@ -42,7 +40,6 @@ final class RawDng {
         List<Tag> tags = new ArrayList<>(List.of(
                 longs(254,0), longs(256,width), longs(257,height), shorts(258,bitsPerSample),
                 shorts(259,1), shorts(262,32803), shorts(266,1), shorts(274,1),
-                ascii(271,"Dream Studio"), ascii(272,sensor.rawModel()),
                 shorts(277,1), longs(278,ROWS_PER_STRIP), longs(279,lengths), shorts(284,1),
                 shorts(339,1), shorts(33421,2,2), bytes(33422,0,1,1,2),
                 bytes(50706,1,4,0,0), bytes(50707,1,1,0,0),
@@ -53,34 +50,26 @@ final class RawDng {
                 longs(50829,0,0,height,width)));
         var offsetTag = longs(273,offsets);
         tags.add(offsetTag);
-        tags.sort(Comparator.comparingInt(Tag::id));
-        int directoryEnd = 8+2+12*tags.size()+4;
-        int start = directoryEnd;
-        for (Tag tag : tags) {
-            if (tag.data.length > 4) {
-                start += (tag.data.length+1)&~1;
-            }
+        List<Tag> photoTags = List.of();
+        int exifOffset = 0;
+        if (exif != null) {
+            tags.add(exif.artistTag());
+            int pointerIndex = tags.size();
+            tags.add(longs(EXIF_IFD_POINTER,0));
+            exifOffset = end(FIRST_IFD,tags);
+            tags.set(pointerIndex,longs(EXIF_IFD_POINTER,exifOffset));
+            photoTags = exif.captureTags();
         }
-        var stripTable = ByteBuffer.wrap(offsetTag.data).order(ByteOrder.LITTLE_ENDIAN);
+        int start = exif == null ? end(FIRST_IFD,tags) : end(exifOffset,photoTags);
+        var stripTable = ByteBuffer.wrap(offsetTag.data()).order(ByteOrder.LITTLE_ENDIAN);
         int cursor = start;
         for (int length : lengths) {
             stripTable.putInt(cursor);
             cursor = Math.addExact(cursor,length);
         }
-        ByteBuffer header = ByteBuffer.allocate(start).order(ByteOrder.LITTLE_ENDIAN);
-        header.put((byte)'I').put((byte)'I').putShort((short)42).putInt(8).putShort((short)tags.size());
-        int extra = directoryEnd;
-        for (Tag tag : tags) {
-            header.putShort((short)tag.id).putShort((short)tag.type).putInt(tag.count);
-            if (tag.data.length <= 4) {
-                header.put(tag.data).position(header.position()+4-tag.data.length);
-            } else {
-                header.putInt(extra);
-                System.arraycopy(tag.data,0,header.array(),extra,tag.data.length);
-                extra += (tag.data.length+1)&~1;
-            }
-        }
-        header.putInt(0);
+        var header = header(start);
+        TiffDirectory.write(header,FIRST_IFD,tags);
+        if (exif != null) TiffDirectory.write(header,exifOffset,photoTags);
         Path temporary = Files.createTempFile(path.toAbsolutePath().getParent(),"capture-",".tmp");
         try {
             try (var out = new BufferedOutputStream(Files.newOutputStream(temporary),256*1024)) {
@@ -121,44 +110,4 @@ final class RawDng {
         }
     }
 
-    private static Tag ascii(int id, String s) {
-        byte[] data = (s+"\0").getBytes(StandardCharsets.US_ASCII);
-        return new Tag(id,2,data.length,data);
-    }
-
-    private static Tag bytes(int id, int... values) {
-        byte[] data = new byte[values.length];
-        for (int i = 0; i < values.length; i++) {
-            data[i] = (byte)values[i];
-        }
-        return new Tag(id,1,values.length,data);
-    }
-
-    private static Tag shorts(int id, int... values) {
-        ByteBuffer data = buffer(2*values.length);
-        for (int value : values) {
-            data.putShort((short)value);
-        }
-        return new Tag(id,3,values.length,data.array());
-    }
-
-    private static Tag longs(int id, int... values) {
-        ByteBuffer data = buffer(4*values.length);
-        for (int value : values) {
-            data.putInt(value);
-        }
-        return new Tag(id,4,values.length,data.array());
-    }
-
-    private static Tag rationals(int id, boolean signed, int... numerators) {
-        ByteBuffer data = buffer(8*numerators.length);
-        for (int value : numerators) {
-            data.putInt(value).putInt(100000);
-        }
-        return new Tag(id,signed ? 10 : 5,numerators.length,data.array());
-    }
-
-    private static ByteBuffer buffer(int capacity) {
-        return ByteBuffer.allocate(capacity).order(ByteOrder.LITTLE_ENDIAN);
-    }
 }

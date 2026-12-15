@@ -106,6 +106,6 @@ public final class RemixQuadIndex {
 
     private static float sxFiniteDot(float x,float y,float z,float a,float b,float c) { return x*a+y*b+z*c; }
     private static int cell(double position,double minimum,double scale) {
-        return Math.clamp((int)((position-minimum)*scale),0,GRID-1);
+        return CameraMath.clamp((int)((position-minimum)*scale),0,GRID-1);
     }
 }

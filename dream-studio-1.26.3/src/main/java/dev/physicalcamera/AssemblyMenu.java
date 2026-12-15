@@ -56,6 +56,7 @@ public final class AssemblyMenu extends AbstractContainerMenu {
     boolean attached() { return getSlot(0).hasItem(); }
     ZoomLens lensType() { return CameraEquipment.lensType(getSlot(0).getItem()); }
     boolean mediumFormat() { return CameraEquipment.sensor(body) == SensorFormat.X2D_II; }
+    boolean hdBody() { return CameraEquipment.isHdBody(body); }
 
     @Override public boolean stillValid(Player player) {
         return !(player instanceof ServerPlayer) || inventory.getItem(bodySlot) == body && CameraEquipment.isBody(body)

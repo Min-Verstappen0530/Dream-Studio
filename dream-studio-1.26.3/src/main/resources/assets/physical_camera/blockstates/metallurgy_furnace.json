@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "facing=north,lid=0": {
+      "model": "physical_camera:block/metallurgy_furnace"
+    },
+    "facing=east,lid=0": {
+      "model": "physical_camera:block/metallurgy_furnace",
+      "y": 90
+    },
+    "facing=south,lid=0": {
+      "model": "physical_camera:block/metallurgy_furnace",
+      "y": 180
+    },
+    "facing=west,lid=0": {
+      "model": "physical_camera:block/metallurgy_furnace",
+      "y": 270
+    },
+    "facing=north,lid=1": {
+      "model": "physical_camera:block/metallurgy_furnace_closing"
+    },
+    "facing=east,lid=1": {
+      "model": "physical_camera:block/metallurgy_furnace_closing",
+      "y": 90
+    },
+    "facing=south,lid=1": {
+      "model": "physical_camera:block/metallurgy_furnace_closing",
+      "y": 180
+    },
+    "facing=west,lid=1": {
+      "model": "physical_camera:block/metallurgy_furnace_closing",
+      "y": 270
+    },
+    "facing=north,lid=2": {
+      "model": "physical_camera:block/metallurgy_furnace_hot"
+    },
+    "facing=east,lid=2": {
+      "model": "physical_camera:block/metallurgy_furnace_hot",
+      "y": 90
+    },
+    "facing=south,lid=2": {
+      "model": "physical_camera:block/metallurgy_furnace_hot",
+      "y": 180
+    },
+    "facing=west,lid=2": {
+      "model": "physical_camera:block/metallurgy_furnace_hot",
+      "y": 270
+    }
+  }
+}

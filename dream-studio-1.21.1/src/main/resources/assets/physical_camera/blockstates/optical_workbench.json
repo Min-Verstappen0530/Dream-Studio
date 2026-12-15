@@ -1,0 +1,244 @@
+{
+  "variants": {
+    "facing=north,part=0": {
+      "model": "physical_camera:block/optical_workbench_0"
+    },
+    "facing=east,part=0": {
+      "model": "physical_camera:block/optical_workbench_0",
+      "y": 90
+    },
+    "facing=south,part=0": {
+      "model": "physical_camera:block/optical_workbench_0",
+      "y": 180
+    },
+    "facing=west,part=0": {
+      "model": "physical_camera:block/optical_workbench_0",
+      "y": 270
+    },
+    "facing=north,part=1": {
+      "model": "physical_camera:block/optical_workbench_1"
+    },
+    "facing=east,part=1": {
+      "model": "physical_camera:block/optical_workbench_1",
+      "y": 90
+    },
+    "facing=south,part=1": {
+      "model": "physical_camera:block/optical_workbench_1",
+      "y": 180
+    },
+    "facing=west,part=1": {
+      "model": "physical_camera:block/optical_workbench_1",
+      "y": 270
+    },
+    "facing=north,part=2,motion=1": {
+      "model": "physical_camera:block/optical_workbench_2_motion_1"
+    },
+    "facing=north,part=2,motion=2": {
+      "model": "physical_camera:block/optical_workbench_2_motion_2"
+    },
+    "facing=north,part=2,motion=3": {
+      "model": "physical_camera:block/optical_workbench_2_motion_3"
+    },
+    "facing=north,part=2,motion=4": {
+      "model": "physical_camera:block/optical_workbench_2_motion_4"
+    },
+    "facing=north,part=2,motion=5": {
+      "model": "physical_camera:block/optical_workbench_2_motion_5"
+    },
+    "facing=north,part=2,motion=6": {
+      "model": "physical_camera:block/optical_workbench_2_motion_6"
+    },
+    "facing=north,part=2,motion=0": {
+      "model": "physical_camera:block/optical_workbench_2"
+    },
+    "facing=east,part=2,motion=1": {
+      "model": "physical_camera:block/optical_workbench_2_motion_1",
+      "y": 90
+    },
+    "facing=east,part=2,motion=2": {
+      "model": "physical_camera:block/optical_workbench_2_motion_2",
+      "y": 90
+    },
+    "facing=east,part=2,motion=3": {
+      "model": "physical_camera:block/optical_workbench_2_motion_3",
+      "y": 90
+    },
+    "facing=east,part=2,motion=4": {
+      "model": "physical_camera:block/optical_workbench_2_motion_4",
+      "y": 90
+    },
+    "facing=east,part=2,motion=5": {
+      "model": "physical_camera:block/optical_workbench_2_motion_5",
+      "y": 90
+    },
+    "facing=east,part=2,motion=6": {
+      "model": "physical_camera:block/optical_workbench_2_motion_6",
+      "y": 90
+    },
+    "facing=east,part=2,motion=0": {
+      "model": "physical_camera:block/optical_workbench_2",
+      "y": 90
+    },
+    "facing=south,part=2,motion=1": {
+      "model": "physical_camera:block/optical_workbench_2_motion_1",
+      "y": 180
+    },
+    "facing=south,part=2,motion=2": {
+      "model": "physical_camera:block/optical_workbench_2_motion_2",
+      "y": 180
+    },
+    "facing=south,part=2,motion=3": {
+      "model": "physical_camera:block/optical_workbench_2_motion_3",
+      "y": 180
+    },
+    "facing=south,part=2,motion=4": {
+      "model": "physical_camera:block/optical_workbench_2_motion_4",
+      "y": 180
+    },
+    "facing=south,part=2,motion=5": {
+      "model": "physical_camera:block/optical_workbench_2_motion_5",
+      "y": 180
+    },
+    "facing=south,part=2,motion=6": {
+      "model": "physical_camera:block/optical_workbench_2_motion_6",
+      "y": 180
+    },
+    "facing=south,part=2,motion=0": {
+      "model": "physical_camera:block/optical_workbench_2",
+      "y": 180
+    },
+    "facing=west,part=2,motion=1": {
+      "model": "physical_camera:block/optical_workbench_2_motion_1",
+      "y": 270
+    },
+    "facing=west,part=2,motion=2": {
+      "model": "physical_camera:block/optical_workbench_2_motion_2",
+      "y": 270
+    },
+    "facing=west,part=2,motion=3": {
+      "model": "physical_camera:block/optical_workbench_2_motion_3",
+      "y": 270
+    },
+    "facing=west,part=2,motion=4": {
+      "model": "physical_camera:block/optical_workbench_2_motion_4",
+      "y": 270
+    },
+    "facing=west,part=2,motion=5": {
+      "model": "physical_camera:block/optical_workbench_2_motion_5",
+      "y": 270
+    },
+    "facing=west,part=2,motion=6": {
+      "model": "physical_camera:block/optical_workbench_2_motion_6",
+      "y": 270
+    },
+    "facing=west,part=2,motion=0": {
+      "model": "physical_camera:block/optical_workbench_2",
+      "y": 270
+    },
+    "facing=north,part=3,motion=1": {
+      "model": "physical_camera:block/optical_workbench_3_motion_1"
+    },
+    "facing=north,part=3,motion=2": {
+      "model": "physical_camera:block/optical_workbench_3_motion_2"
+    },
+    "facing=north,part=3,motion=3": {
+      "model": "physical_camera:block/optical_workbench_3_motion_3"
+    },
+    "facing=north,part=3,motion=4": {
+      "model": "physical_camera:block/optical_workbench_3_motion_4"
+    },
+    "facing=north,part=3,motion=5": {
+      "model": "physical_camera:block/optical_workbench_3_motion_5"
+    },
+    "facing=north,part=3,motion=6": {
+      "model": "physical_camera:block/optical_workbench_3_motion_6"
+    },
+    "facing=north,part=3,motion=0": {
+      "model": "physical_camera:block/optical_workbench_3"
+    },
+    "facing=east,part=3,motion=1": {
+      "model": "physical_camera:block/optical_workbench_3_motion_1",
+      "y": 90
+    },
+    "facing=east,part=3,motion=2": {
+      "model": "physical_camera:block/optical_workbench_3_motion_2",
+      "y": 90
+    },
+    "facing=east,part=3,motion=3": {
+      "model": "physical_camera:block/optical_workbench_3_motion_3",
+      "y": 90
+    },
+    "facing=east,part=3,motion=4": {
+      "model": "physical_camera:block/optical_workbench_3_motion_4",
+      "y": 90
+    },
+    "facing=east,part=3,motion=5": {
+      "model": "physical_camera:block/optical_workbench_3_motion_5",
+      "y": 90
+    },
+    "facing=east,part=3,motion=6": {
+      "model": "physical_camera:block/optical_workbench_3_motion_6",
+      "y": 90
+    },
+    "facing=east,part=3,motion=0": {
+      "model": "physical_camera:block/optical_workbench_3",
+      "y": 90
+    },
+    "facing=south,part=3,motion=1": {
+      "model": "physical_camera:block/optical_workbench_3_motion_1",
+      "y": 180
+    },
+    "facing=south,part=3,motion=2": {
+      "model": "physical_camera:block/optical_workbench_3_motion_2",
+      "y": 180
+    },
+    "facing=south,part=3,motion=3": {
+      "model": "physical_camera:block/optical_workbench_3_motion_3",
+      "y": 180
+    },
+    "facing=south,part=3,motion=4": {
+      "model": "physical_camera:block/optical_workbench_3_motion_4",
+      "y": 180
+    },
+    "facing=south,part=3,motion=5": {
+      "model": "physical_camera:block/optical_workbench_3_motion_5",
+      "y": 180
+    },
+    "facing=south,part=3,motion=6": {
+      "model": "physical_camera:block/optical_workbench_3_motion_6",
+      "y": 180
+    },
+    "facing=south,part=3,motion=0": {
+      "model": "physical_camera:block/optical_workbench_3",
+      "y": 180
+    },
+    "facing=west,part=3,motion=1": {
+      "model": "physical_camera:block/optical_workbench_3_motion_1",
+      "y": 270
+    },
+    "facing=west,part=3,motion=2": {
+      "model": "physical_camera:block/optical_workbench_3_motion_2",
+      "y": 270
+    },
+    "facing=west,part=3,motion=3": {
+      "model": "physical_camera:block/optical_workbench_3_motion_3",
+      "y": 270
+    },
+    "facing=west,part=3,motion=4": {
+      "model": "physical_camera:block/optical_workbench_3_motion_4",
+      "y": 270
+    },
+    "facing=west,part=3,motion=5": {
+      "model": "physical_camera:block/optical_workbench_3_motion_5",
+      "y": 270
+    },
+    "facing=west,part=3,motion=6": {
+      "model": "physical_camera:block/optical_workbench_3_motion_6",
+      "y": 270
+    },
+    "facing=west,part=3,motion=0": {
+      "model": "physical_camera:block/optical_workbench_3",
+      "y": 270
+    }
+  }
+}

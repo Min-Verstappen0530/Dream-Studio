@@ -1,0 +1,41 @@
+{
+  "type": "physical_camera:camera_body_assembly",
+  "category": "equipment",
+  "pattern": [
+    "STS",
+    "ECE",
+    "SDS"
+  ],
+  "key": {
+    "S": {
+      "item": "physical_camera:structural_components"
+    },
+    "E": {
+      "item": "physical_camera:electronic_components"
+    },
+    "C": {
+      "item": "physical_camera:medium_format_4433_cmos"
+    },
+    "T": {
+      "item": "minecraft:netherite_scrap"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    }
+  },
+  "result": {
+    "id": "physical_camera:hasselblad_x2d_ii",
+    "count": 1
+  },
+  "counts": [
+    4,
+    2,
+    4,
+    6,
+    1,
+    6,
+    4,
+    2,
+    4
+  ]
+}

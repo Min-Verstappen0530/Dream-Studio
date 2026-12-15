@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IPI",
+    "EDE",
+    "BWB"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_block"
+    },
+    "P": {
+      "item": "minecraft:piston"
+    },
+    "E": {
+      "item": "physical_camera:electronic_components"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "B": {
+      "item": "minecraft:polished_andesite"
+    },
+    "W": {
+      "item": "minecraft:smithing_table"
+    }
+  },
+  "result": {
+    "id": "physical_camera:five_axis_cnc",
+    "count": 1
+  }
+}

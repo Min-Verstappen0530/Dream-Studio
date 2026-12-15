@@ -126,6 +126,19 @@ public final class AssemblyScreen extends AbstractContainerScreen<AssemblyMenu> 
             case XCD35_100 -> CameraEquipment.id("textures/gui/assembly_preview_xcd35_100.png");
             case null -> menu.mediumFormat() ? CameraEquipment.id("textures/gui/assembly_preview_x2d_ii.png") : BODY_PREVIEW;
         };
+        if (lens != null && CameraEquipment.usesImportedLens(menu.getSlot(0).getItem())) {
+            var settings = CameraClient.assemblySettings();
+            int focal = settings.lens == lens && lens != ZoomLens.Z14_24 && settings.focalLength() == lens.tele
+                    ? lens.tele : lens.wide;
+            String base = menu.hdBody() ? "assembly_preview_z8_hd_" : "assembly_preview_imported_";
+            preview = CameraEquipment.id("textures/gui/"+base+focal+".png");
+        } else if (menu.hdBody()) {
+            String suffix = lens == null ? "" : "_"+lens.wide
+                    +(CameraEquipment.isHdLens(menu.getSlot(0).getItem()) ? "_lens_hd" : "");
+            preview = CameraEquipment.id("textures/gui/assembly_preview_z8_hd"+suffix+".png");
+        } else if (lens != null && CameraEquipment.isHdLens(menu.getSlot(0).getItem())) {
+            preview = CameraEquipment.id("textures/gui/assembly_preview_hd_"+lens.wide+".png");
+        }
         g.blit(RenderPipelines.GUI_TEXTURED,preview,9,21,0,0,160,88,640,352,640,352);
     }
 

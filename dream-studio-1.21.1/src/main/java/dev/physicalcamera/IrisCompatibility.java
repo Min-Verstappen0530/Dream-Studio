@@ -66,17 +66,17 @@ final class IrisCompatibility {
     static final BooleanSupplier SHADOW_PASS = findShadowPass();
 
     private static BooleanSupplier findShadowPass() {
-        if (!FabricLoader.getInstance().isModLoaded("iris")) return () -> true;
+        if (!FabricLoader.getInstance().isModLoaded("iris")) return () -> false;
         try {
             var api = Class.forName("net.irisshaders.iris.api.v0.IrisApi");
             var instance = api.getMethod("getInstance").invoke(null);
             var shadow = api.getMethod("isRenderingShadowPass");
             return () -> {
                 try { return Boolean.TRUE.equals(shadow.invoke(instance)); }
-                catch (ReflectiveOperationException | LinkageError error) { return true; }
+                catch (ReflectiveOperationException | LinkageError error) { return false; }
             };
         } catch (ReflectiveOperationException | LinkageError error) {
-            return () -> true;
+            return () -> false;
         }
     }
 

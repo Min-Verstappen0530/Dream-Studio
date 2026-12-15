@@ -1,0 +1,21 @@
+{
+  "type": "physical_camera:electronics_assembly",
+  "category": "misc",
+  "pattern": [
+    "GQG",
+    "EDE",
+    "COC"
+  ],
+  "key": {
+    "G": "minecraft:gold_ingot",
+    "Q": "physical_camera:high_purity_quartz_crystal",
+    "E": "physical_camera:electronic_components",
+    "D": "minecraft:diamond",
+    "C": "minecraft:copper_ingot",
+    "O": "physical_camera:optical_glass"
+  },
+  "result": {
+    "id": "physical_camera:full_frame_cmos",
+    "count": 1
+  }
+}

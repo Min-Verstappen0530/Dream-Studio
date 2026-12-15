@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ISI",
+    "PWP",
+    "BDB"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "S": "minecraft:spyglass",
+    "P": "minecraft:piston",
+    "W": "minecraft:crafting_table",
+    "B": "minecraft:smooth_stone",
+    "D": "minecraft:diamond"
+  },
+  "result": {
+    "id": "physical_camera:optical_workbench",
+    "count": 1
+  }
+}

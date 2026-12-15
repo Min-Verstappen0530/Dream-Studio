@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IGI",
+    "PWP",
+    "STS"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "G": "minecraft:grindstone",
+    "P": "minecraft:piston",
+    "W": "minecraft:crafting_table",
+    "S": "minecraft:smooth_stone",
+    "T": "minecraft:redstone_torch"
+  },
+  "result": {
+    "id": "physical_camera:lens_grinding_station",
+    "count": 1
+  }
+}

@@ -1,6 +1,8 @@
 package dev.physicalcamera;
 
+import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.OffsetDateTime;
 import java.util.Random;
 
 /** Exercises the optics and media without launching Minecraft. */
@@ -43,14 +45,20 @@ public final class CameraCheck {
         checkOpenMount();
         checkZoomDepthOfField();
         checkLensPrescriptions();
+        checkPhysicalStandardZoom();
+        checkMeasuredStandardZoom();
+        checkStandardZoomQuality();
+        checkPhysicalUltrawideZoom();
         checkZoomMtf();
         checkApertureResolution();
         checkNoct();
         checkOpticalCharacter();
         checkZoomSteps();
         checkSuperteleConverter();
+        checkSequentialSupertele();
         checkSensorArea();
         checkDepthEdges();
+        checkStripExport();
 
         Path output = Path.of(args[0]);
         render(camera, output.resolve("far-focus"));
@@ -58,6 +66,43 @@ public final class CameraCheck {
         renderIso(output.resolve("iso"));
         System.out.printf("Camera checks passed. Focal lengths %.2f / %.2f mm.%n",
                 lens.focalLength(), wideLens.focalLength());
+    }
+
+    private static void checkStripExport() throws Exception {
+        var exif = new PhotoExif(OffsetDateTime.parse("2026-12-14T19:30:15.452+08:00"),
+                "PhotoTest",1.0/500,100,5.6,100,3);
+        Path folder = Files.createTempDirectory("dream-studio-png-");
+        Path reference = folder.resolve("full.png"), actual = folder.resolve("strips.png");
+        try {
+            // Odd widths and partial strips exercise both Bayer phases and the 64-row boundaries.
+            for (int white : new int[]{1023,65535}) {
+                for (int height : new int[]{31,64,65,130,259}) {
+                    int width = 129;
+                    short[] mosaic = new short[width*height];
+                    Random random = new Random(1880);
+                    for (int i = 0; i < mosaic.length; i++) mosaic[i] = (short)random.nextInt(white+1);
+                    var image = new MosaicImage(mosaic,width,height,white);
+                    require(image.getTileHeight() <= 64,"bounded PNG strip");
+                    // Keep the original neighbourhood scan as an independent check of the RGGB fast path.
+                    var full = RecordingMedia.demosaic(mosaic,width,height,false,white);
+                    var srgb = RecordingMedia.srgbTable(white);
+                    for (int y = 0; y < height; y++) for (int x = 0; x < width; x++) {
+                        for (int band = 0; band < 3; band++) {
+                            int code = (int)Math.round(RecordingMedia.interpolate(mosaic,width,height,x,y,band));
+                            require(full.getRaster().getSample(x,y,band) == Short.toUnsignedInt(srgb[code]),
+                                    "RGGB neighbour average");
+                        }
+                    }
+                    Capture.writeImage(full,reference,exif);
+                    Capture.writeImage(image,actual,exif);
+                    require(Files.mismatch(reference,actual) == -1,"PNG and EXIF match at "+height+" rows, white "+white);
+                }
+            }
+        } finally {
+            Files.deleteIfExists(actual);
+            Files.deleteIfExists(reference);
+            Files.deleteIfExists(folder);
+        }
     }
 
     private static void checkDepthEdges() {
@@ -77,6 +122,34 @@ public final class CameraCheck {
         require(Z8Frame.interpolateOnSurface(4,2,pixels,null,depth,.49,.25,2,.5,.375,.25) == 0
                 && Z8Frame.interpolateOnSurface(4,2,pixels,null,depth,.51,.25,0,.025,.625,.25) == 0,
                 "edge colour is filtered independently on each surface");
+    }
+
+    private static void checkSequentialSupertele() {
+        var lens = ZoomLens.Z600_TC;
+        for (int mark : new int[]{600,840}) {
+            double aperture = lens.wideOpen(mark);
+            var infinity = Z600Prescription.at(mark,Double.POSITIVE_INFINITY,aperture);
+            var near = Z600Prescription.at(mark,4.3,aperture);
+            require(near.surfaces(550).length == (mark == 600 ? 36 : 47) && near.shift() > infinity.shift()+10,
+                    "Z 600 uses its separate converter train and moves its reconstructed focus groups");
+            require(Math.abs(near.stopRadius()-infinity.stopRadius()) < 1e-9,
+                    "the physical iris stays fixed through the focus sweep");
+            var full = PhysicalZoomImaging.at(lens,mark,4.3,aperture,128);
+            var closed = PhysicalZoomImaging.at(lens,mark,4.3,aperture*2,128);
+            double corner = PhysicalZoomImaging.CORNER_MM;
+            for (int band = 0; band < 3; band++) {
+                var centre = full.at(band,0);
+                var edge = full.at(band,corner);
+                require(centre.transmittedRays > 170 && edge.transmittedRays > 50
+                                && edge.transmittedRays < centre.transmittedRays
+                                && closed.at(band,corner).transmittedRays > edge.transmittedRays,
+                        "Z 600 keeps a populated clipped corner pupil that opens when stopped down");
+                require(centre.rms(1/4.3)*full.focal < .008
+                                && centre.rms(0)*full.focal > 6
+                                && closed.at(band,0).rms(0) < centre.rms(0)*.6,
+                        "Z 600 resolves its focus plane and retains large-aperture defocus");
+            }
+        }
     }
 
     private static void checkSuperteleConverter() {
@@ -380,6 +453,247 @@ public final class CameraCheck {
             System.out.printf("%.2f mm at 2 m: near %.3f m, far %.3f m at CoC 0.03 mm%n",
                     optics.focalLength(),limits.nearMeters(),limits.farMeters());
         }
+    }
+
+    private static void checkStandardZoomQuality() {
+        var standard = PhysicalZoomImaging.at(120,2,4,64);
+        var detailed = PhysicalZoomImaging.at(120,2,4,1000);
+        require(standard != detailed && standard == PhysicalZoomImaging.at(120,2,4,128)
+                        && detailed == PhysicalZoomImaging.at(120,2,4,1024),
+                "the cache separates and shares the respective optical quality tiers");
+        var axis = detailed.at(1,0);
+        require(axis.rayCount() == 1024 && axis.transmittedRays == 2048
+                        && Double.isFinite(axis.radial(999,0)) && axis.rms(0) > 0,
+                "the top quality tier traces and retains more usable pupil rays");
+    }
+
+    private static void checkPhysicalUltrawideZoom() {
+        var lens = ZoomLens.Z14_24;
+        var wide = PhysicalZoomImaging.at(lens,14,Double.POSITIVE_INFINITY,2.8,128);
+        var near = PhysicalZoomImaging.at(lens,24,.28,2.8,128);
+        require(Math.abs(wide.focal-14.422) < .02 && Math.abs(near.focal-23.346) < .02,
+                "ultrawide zoom tracks the public prescription's nominal endpoints");
+        require(PhysicalZoomImaging.at(lens,24,.28,2.8,128) == near
+                        && PhysicalZoomImaging.at(lens,24,2,4,128) != PhysicalZoomImaging.at(ZoomLens.Z24_120,24,2,4,128),
+                "shared ray cache keeps the two 24 mm prescriptions separate");
+
+        for (double mark : new double[]{14,18,24}) {
+            for (double focus : new double[]{.28,Double.POSITIVE_INFINITY}) {
+                var model = PhysicalZoomImaging.at(lens,mark,focus,2.8,128);
+                for (int band = 0; band < 3; band++) {
+                    var axis = model.at(band,0);
+                    var corner = model.at(band,21.55);
+                    require(axis.transmittedRays >= 240 && corner.transmittedRays >= 128
+                                    && axis.rms(1/focus)*model.focal < .022 && corner.rms(1/focus)*model.focal < .068,
+                            "ultrawide RGB bundles remain usable from center to corner, including macro distance");
+                }
+            }
+        }
+        require(wide.at(1,0).rms(0)*wide.focal < .006
+                        && near.at(1,0).rms(1/.28) < .06*near.at(1,0).rms(0),
+                "best focus controls wide-open spherical blur and separates the closest subject from infinity");
+
+        require(Math.abs(lens.projectionFocal(14,.35)/14-.99) < 1e-10
+                        && Math.abs(lens.projectionFocal(24,.35)/24-.98) < 1e-10
+                        && lens.projectionFocal(14,Double.POSITIVE_INFINITY) == 14,
+                "framing follows the measured low focus breathing at both endpoints");
+        var wideField = Z24120Field.forCamera(lens,14,2.8,SensorFormat.Z8_FX,1.5);
+        var stoppedField = Z24120Field.forCamera(lens,14,8,SensorFormat.Z8_FX,1.5);
+        var teleField = Z24120Field.forCamera(lens,24,2.8,SensorFormat.Z8_FX,1.5);
+        require(wideField.cornerEv() > 2 && wideField.cornerEv() < 2.12
+                        && stoppedField.cornerEv() < 1.12 && teleField.cornerEv() < 1.60,
+                "Lensfun darkening is applied once and responds to zoom and aperture");
+        require(wideField.sourceScale(1) > wideField.sourceScale(0)
+                        && teleField.sourceScale(1) < teleField.sourceScale(0)
+                        && Math.abs(wideField.sourceScale(1,0)-wideField.sourceScale(1)) < .00025,
+                "ultrawide field has the observed distortion sign change and limited lateral color");
+        for (int focal = 14; focal <= 24; focal++) {
+            var profile = Z24120Field.forCamera(lens,focal,4,SensorFormat.Z8_FX,1.5);
+            double lastRadius = 0;
+            for (int i = 1; i <= 128; i++) {
+                double field = i/128.0;
+                double radius = field*profile.sourceScale(field*field);
+                require(radius > lastRadius && radius <= 1.000001,"ultrawide inverse warp is monotone and stays in frame");
+                lastRadius = radius;
+            }
+        }
+
+        var size = Z8PhotoSize.HD;
+        int w = size.width/2, h = size.height/2;
+        var image = new int[w*h];
+        image[h/2*w+w/2] = 0xffffff;
+        var depth = new float[w*h];
+        java.util.Arrays.fill(depth,1f/30);
+        var optic = Z24120Optics.focus(lens,24,.28,2.8);
+        var frame = new Z8Frame(w,h,image,size.halfTan(optic.projectionFocal()),new Z8Depth(w,h,depth),
+                true,SceneRadiometry.UNCALIBRATED,null);
+        var sampler = frame.sampler(optic,size,64);
+        double min = Double.POSITIVE_INFINITY, max = 0;
+        for (int y = -5; y <= 5; y++) {
+            for (int x = -5; x <= 5; x++) {
+                double intensity = sampler.sample(size.width/2+x,size.height/2+y,1);
+                min = Math.min(min,intensity);
+                max = Math.max(max,intensity);
+            }
+        }
+        require(max > 0 && min > .65*max,"24 mm close focus reconstructs a filled background point-light disc");
+    }
+
+    private static void checkMeasuredStandardZoom() {
+        var sensor = SensorFormat.Z8_FX;
+        var wide = Z24120Characteristics.at(24,4,sensor,1.5);
+        var tele = Z24120Characteristics.at(120,4,sensor,1.5);
+        var stopped = Z24120Characteristics.at(24,8,sensor,1.5);
+        require(wide.transmission(0) == 1 && wide.transmission(1) > .20 && wide.transmission(1) < .22
+                        && stopped.transmission(1) > .40 && tele.transmission(1) > .31 && tele.transmission(1) < .34,
+                "PA shading matches the measured FX corner transmission at the zoom endpoints");
+        require(wide.sourceScale(1,1) > wide.sourceScale(0,1)+.03
+                        && tele.sourceScale(1,1) < tele.sourceScale(0,1)-.03,
+                "inverse PTLens mapping simulates wide barrel and tele pincushion distortion");
+        require(wide.sourceScale(.5,0) < wide.sourceScale(.5,1)
+                        && tele.sourceScale(.5,0) > tele.sourceScale(.5,1),
+                "measured lateral colour follows the red/green sign change across zoom");
+        for (int focal = 24; focal <= 120; focal += 4) {
+            var profile = Z24120Characteristics.at(focal,6.3,sensor,1.5);
+            for (int band = 0; band < 3; band++) {
+                double previous = 0;
+                for (int i = 1; i <= 128; i++) {
+                    double field = i/128.0;
+                    double scale = profile.sourceScale(field*field,band);
+                    double source = field*scale;
+                    require(source > previous && source <= 1.000001,"calibrated radial map stays monotonic and in frame");
+                    previous = source;
+                }
+            }
+        }
+    }
+
+    private static void checkPhysicalStandardZoom() {
+        var wide = Z24120Prescription.endpoint(false);
+        var tele = Z24120Prescription.endpoint(true);
+        require(Math.abs(wide[0]-24.70) < .01 && Math.abs(wide[1]-13.555) < .01
+                && Math.abs(tele[0]-116.50) < .01 && Math.abs(tele[1]-45.147) < .01,
+                "patent endpoint EFL and back focus");
+        for (double mark : new double[]{24,35,50,70,85,120}) {
+            var model = PhysicalZoomImaging.at(mark,2,4);
+            require(PhysicalZoomImaging.at(mark,2,4) == model,"repeat capture shares built ray table");
+            for (int band = 0; band < 3; band++) {
+                var axis = model.at(band,0);
+                var corner = model.at(band,21);
+                double focused = axis.rms(.5)*model.focal;
+                require(axis.transmittedRays >= PhysicalZoomImaging.MAX_RAYS && corner.transmittedRays >= 64
+                                && focused < .020 && corner.rms(.5)*model.focal < .060,
+                        "focused ray bundles across zoom and wavelength");
+                require(axis.rms(2)*model.focal > focused*3 && corner.chiefAngle > 0
+                                && corner.throughput > 0 && corner.throughput < axis.throughput,
+                        "defocus, field projection and oblique throughput");
+            }
+        }
+        var wideOpenModel = PhysicalZoomImaging.at(120,2,4);
+        var stoppedDownModel = PhysicalZoomImaging.at(120,2,8);
+        var wideOpen = wideOpenModel.at(1,0);
+        var stoppedDown = stoppedDownModel.at(1,0);
+        require(stoppedDown.rms(2) < wideOpen.rms(2)*.58 && stoppedDown.airy > wideOpen.airy,
+                "stopping down reduces geometric blur and increases diffraction");
+        var teleCorner = wideOpenModel.at(1,21.4);
+        double cornerAspect = bokehAspect(teleCorner,PhysicalZoomImaging.MAX_RAYS);
+        require(bokehAspect(wideOpen,PhysicalZoomImaging.MAX_RAYS) > .94
+                        && cornerAspect > .54 && cornerAspect < .69,
+                "telephoto background highlights change from round to cat-eye across the frame");
+        require(Math.abs(bokehAspect(teleCorner,16)-cornerAspect) < .12,
+                "lower sample count preserves the corner highlight shape");
+        require(bokehAspect(stoppedDownModel.at(1,21.4),PhysicalZoomImaging.MAX_RAYS) > cornerAspect
+                        && bokehAspect(stoppedDownModel.at(1,21.4),PhysicalZoomImaging.MAX_RAYS) < .85,
+                "stopping down reduces corner clipping while retaining it at f/8");
+        var near = PhysicalZoomImaging.at(120,.35,4).at(1,0);
+        require(near.rms(1/.35) < near.rms(0)*.03,"near focus moves the floating groups");
+        int w = 48, h = 32;
+        var data = new int[w*h];
+        var inverse = new float[data.length];
+        for (int i = 0; i < data.length; i++) {
+            data[i] = i%w < w/2 ? 0xffe0c0 : 0x4060ff;
+            inverse[i] = i%w < w/2 ? .5f : .05f;
+        }
+        var size = Z8PhotoSize.HD;
+        var optical = Z24120Optics.focus(50,2,4);
+        var frame = new Z8Frame(w,h,data,size.halfTan(optical.projectionFocal()),new Z8Depth(w,h,inverse),
+                true,SceneRadiometry.UNCALIBRATED,null);
+        var sampler = frame.sampler(optical,size,64);
+        require(sampler.sample(500,600,0) > sampler.sample(1400,600,0),
+                "new profile preserves the scene colours on both depth layers");
+        for (int x = 920; x < 1000; x++) {
+            double sample = sampler.sample(x,640,1);
+            require(Double.isFinite(sample) && sample > 0,"new profile yields finite irradiance across a depth edge");
+        }
+        checkContinuousHighlight();
+    }
+
+    private static void checkContinuousHighlight() {
+        var size = Z8PhotoSize.HD;
+        int w = size.width/2, h = size.height/2;
+        var source = new int[w*h];
+        source[h/2*w+w/2] = 0xffffff;
+        var depth = new float[w*h];
+        java.util.Arrays.fill(depth,1f/30);
+        var optic = Z24120Optics.focus(120,1.15,4);
+        var frame = new Z8Frame(w,h,source,size.halfTan(optic.projectionFocal()),new Z8Depth(w,h,depth),
+                true,SceneRadiometry.UNCALIBRATED,null);
+        var sample = frame.sampler(optic,size,64);
+        double minimum = Double.POSITIVE_INFINITY, maximum = 0;
+        for (int dy = -16; dy <= 16; dy++) {
+            for (int dx = -16; dx <= 16; dx++) {
+                double value = sample.sample(size.width/2+dx,size.height/2+dy,1);
+                minimum = Math.min(minimum,value);
+                maximum = Math.max(maximum,value);
+            }
+        }
+        require(maximum > 0 && minimum > .7*maximum,
+                "a rendered defocused point light illuminates the entire interior of the pupil");
+
+        // One bright pixel on its own depth, with a nearby closer silhouette
+        // crossing the pupil footprint. The bright region behind it is still continuous.
+        depth[h/2*w+w/2] = .2f;
+        for (int y = 0; y < h; y++) {
+            for (int x = w/2-54; x < w/2-45; x++) {
+                int index = y*w+x;
+                source[index] = 0xe01010;
+                depth[index] = 1.6f;
+            }
+        }
+        optic = Z24120Optics.focus(120,.35,4);
+        frame = new Z8Frame(w,h,source,size.halfTan(optic.projectionFocal()),new Z8Depth(w,h,depth),true,
+                SceneRadiometry.UNCALIBRATED,null);
+        sample = frame.sampler(optic,size,64);
+        minimum = Double.POSITIVE_INFINITY;
+        maximum = 0;
+        for (int y = size.height/2-30; y <= size.height/2+30; y++) {
+            for (int x = size.width/2+20; x <= size.width/2+80; x++) {
+                double value = sample.sample(x,y,1);
+                minimum = Math.min(minimum,value);
+                maximum = Math.max(maximum,value);
+                require(sample.sample(x,y,0) < 1.2*value,
+                        "area integration excludes the closer red silhouette from the background");
+            }
+        }
+        require(maximum > 0 && minimum > .65*maximum,
+                "strongly defocused highlights stay continuous across mixed background and foreground depths");
+    }
+
+    private static double bokehAspect(PhysicalZoomImaging.Bundle bundle, int count) {
+        double x = 0, y = 0, xx = 0, xy = 0, yy = 0;
+        for (int i = 0; i < count; i++) {
+            double u = bundle.radial(i,0), v = bundle.tangent(i,0);
+            x += u;
+            y += v;
+            xx += u*u;
+            xy += u*v;
+            yy += v*v;
+        }
+        xx -= x*x/count;
+        xy -= x*y/count;
+        yy -= y*y/count;
+        double difference = Math.hypot(xx-yy,2*xy);
+        return Math.sqrt(Math.max(0,(xx+yy-difference)/(xx+yy+difference)));
     }
 
     private static void checkLensPrescriptions() {

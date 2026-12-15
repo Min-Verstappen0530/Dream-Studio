@@ -17,8 +17,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Pseudo
 @Mixin(targets = "com.nvidia.rtxremix.minecraft.entity.RemixCapturingConsumer", remap = false)
 abstract class RemixCameraVerticesMixin {
-    // Includes the two largest lenses simultaneously held by one entity.
-    @Unique private static final int MAX_CAMERA_VERTICES = 262_144;
     @Unique private int physicalCamera$expandedLimit;
 
     @Shadow private int vertexCount;
@@ -46,8 +44,8 @@ abstract class RemixCameraVerticesMixin {
             constant = @Constant(intValue = 4096), require = 2)
     private int physicalCamera$captureCompleteEquipment(int defaultLimit) {
         int limit = physicalCamera$expandedLimit == 0 ? defaultLimit : physicalCamera$expandedLimit;
-        if (vertexCount >= limit && limit < MAX_CAMERA_VERTICES && RemixItemCapture.active()) {
-            int capacity = Math.max(px.length,Math.min(MAX_CAMERA_VERTICES,limit*2));
+        if (vertexCount >= limit && limit < RemixItemCapture.vertexLimit()) {
+            int capacity = Math.max(px.length,Math.min(RemixItemCapture.vertexLimit(),limit*2));
             if (capacity > px.length) physicalCamera$grow(capacity);
             physicalCamera$expandedLimit = capacity;
             return capacity;

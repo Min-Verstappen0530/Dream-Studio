@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "NCN",
+    "IBI",
+    "NMN"
+  ],
+  "key": {
+    "N": "minecraft:nether_bricks",
+    "C": "minecraft:cauldron",
+    "I": "minecraft:iron_ingot",
+    "B": "minecraft:blast_furnace",
+    "M": "minecraft:magma_block"
+  },
+  "result": {
+    "id": "physical_camera:metallurgy_furnace",
+    "count": 1
+  }
+}
