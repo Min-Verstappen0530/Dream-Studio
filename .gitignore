@@ -22,3 +22,25 @@
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 replay_pid*
+
+# Local Python tools and caches
+*.[pP][yY]
+*.pyw
+*.py[cod]
+*.ipynb
+__pycache__/
+
+# Model and texture authoring files. Keep exported game assets in src/.
+*.blend
+*.blend[0-9]*
+*.bbmodel
+*.fbx
+*.stl
+*.obj
+*.mtl
+*.gltf
+*.glb
+*.psd
+*.xcf
+*.kra
+**/tools/modeling/lens-references/
